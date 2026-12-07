@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "catalog": "https://github.com/RapidAI/RapidOCR/blob/v3.4.2/python/rapidocr/default_models.yaml",
+  "license": "https://github.com/RapidAI/RapidOCR/blob/v3.4.2/LICENSE",
+  "models": {
+    "det": {
+      "path": "models/document/ch_PP-OCRv5_mobile_det.onnx",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_mobile_det.onnx",
+      "sha256": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "ocr_version": "PP-OCRv5"
+    },
+    "rec": {
+      "path": "models/document/ch_PP-OCRv5_rec_mobile_infer.onnx",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/onnx/PP-OCRv5/rec/ch_PP-OCRv5_rec_mobile_infer.onnx",
+      "sha256": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+      "ocr_version": "PP-OCRv5"
+    },
+    "keys": {
+      "path": "models/document/ppocrv5_dict.txt",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/paddle/PP-OCRv5/rec/ch_PP-OCRv5_rec_mobile_infer/ppocrv5_dict.txt",
+      "sha256": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b"
+    }
+  },
+  "pdf_tool_dir": "tools/poppler/Library/bin",
+  "pdf_distribution": {
+    "version": "26.09.0",
+    "inventory": "scripts/documentcheck/poppler-distribution.json",
+    "inventory_sha256": "a9594a9f815b26240a01e887f982ea77c51e212127311c4fcb730577b8d8091d",
+    "url": "https://github.com/oschwartz10612/poppler-windows/releases/download/v26.09.0-0/Release-26.09.0-0.zip",
+    "sha256": "7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0",
+    "tools": {
+      "pdfinfo": "0824a83354a331469be7d0c2ab3691af46bef6ed89799cbdc5fb532dc4886c72",
+      "pdftotext": "eedb0417a5a70eae7901151cb1a8902d7890187c4bd0535ca54e2c3924584db5",
+      "pdftoppm": "0c7853d56bc7a0679417b2f84d58608c1c381c4ec712b07c8e4e29d36582f67e",
+      "pdfimages": "be80837821a99cbfcbb2f3fcf4f81d575993bfd09ea96db4837067a204a23088"
+    }
+  },
+  "ocr": {
+    "threads": 2,
+    "det_limit_side_len": 736,
+    "det_limit_type": "min",
+    "det_threshold": 0.3,
+    "box_threshold": 0.5,
+    "unclip_ratio": 1.6,
+    "dilation": true,
+    "recognition_height": 48,
+    "recognition_min_width": 320,
+    "recognition_batch_size": 6,
+    "pdf_dpi": 200,
+    "blank_dark_fraction": 0.00001
+  },
+  "thresholds": {"overall_cer": 0.05, "page_cer": 0.10}
+}

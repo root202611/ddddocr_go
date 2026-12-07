@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "origin": "project-authored synthetic fixtures",
+  "cases": [
+    {
+      "id": "clear_chinese",
+      "path": "images/clear_chinese.png",
+      "kind": "image",
+      "category": "clear_chinese",
+      "sha256": "14aa0499999ebfe9cc9f2dcff0750dbe735b868fbe672b8a6be8da624d7493a2",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "english_spaces",
+      "path": "images/english_spaces.png",
+      "kind": "image",
+      "category": "english_spaces",
+      "sha256": "c545abd07dbb394d9419168e35c2ff14391c082c48c3e3f69ed188c784d6f06c",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "lines": [
+            "A quiet library gives every reader room to think.",
+            "Keep a short note about the book you read today.",
+            "Share one useful idea with a friend after class."
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "path": "images/mixed.png",
+      "kind": "image",
+      "category": "mixed_lines",
+      "sha256": "2ad0f23246861c0ab9e5462150aa4d8fa008b1ad975cd055f0bd46e418b663dc",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "lines": [
+            "观察日记 Field notes: 今天的天空格外明亮。",
+            "We planted three seeds, 然后给花盆浇了水。",
+            "下周再测量高度，并写下每一天的变化。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "punctuation",
+      "path": "images/punctuation.png",
+      "kind": "image",
+      "category": "punctuation",
+      "sha256": "ea521bf2ddcadedcc87a216894399cecbae4d12173d1ea5496d0d4d32153576b",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "老师问：“这片叶子为什么会变黄？”\nRead \"Small Gardens\", then ask: What changed?\n记录：温度 21.5 C；湿度 60%；样本（甲、乙）。",
+          "lines": [
+            "老师问：“这片叶子为什么会变黄？”",
+            "Read \"Small Gardens\", then ask: What changed?",
+            "记录：温度 21.5 C；湿度 60%；样本（甲、乙）。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "grayscale",
+      "path": "images/grayscale.png",
+      "kind": "image",
+      "category": "grayscale",
+      "sha256": "1f97c439970a126db8bf27046c36291cdbb94ea40563793058771324766b1569",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+          "lines": [
+            "雨后的石板路映着天空，远处传来鸟鸣。",
+            "A small stream runs beside the village school.",
+            "我们画出水流的方向，并标注桥的位置。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "jpeg",
+      "path": "images/classroom.jpg",
+      "kind": "image",
+      "category": "jpeg",
+      "sha256": "a2c8047e9264e1142472e30423f87068a53de2feb2d1839f9dd6679cbe240d45",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "lines": [
+            "午后的阅读角很安静，每个人都在认真翻书。",
+            "The story begins with a walk through the woods.",
+            "读完这一页，请用自己的话描述主人公。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "transparent",
+      "path": "images/transparent.png",
+      "kind": "image",
+      "category": "transparent",
+      "sha256": "1433380ef17dee19e1388d2cfa30fb4dbb939244de227a2a0dfa1d3394b07af9",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+          "lines": [
+            "地图上的细线连接着村庄、河流和山谷。",
+            "Follow the river east until you reach the old bridge.",
+            "出发前检查路线，回来后整理沿途的见闻。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "slight_skew",
+      "path": "images/slight_skew.png",
+      "kind": "image",
+      "category": "slight_skew",
+      "sha256": "cb74a81b2658ba3ddf96945690056ad5db8afa156db1d7011642dfcaf5e65ace",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+          "lines": [
+            "今天的小实验用到了清水、食盐和两个杯子。",
+            "Stir slowly and watch the salt dissolve in water.",
+            "比较前后的变化，不要急着写下结论。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "exif_orientation",
+      "path": "images/exif_orientation.jpg",
+      "kind": "image",
+      "category": "exif_orientation",
+      "sha256": "8a35df234ed850eebec8689d67cd94daf48b43c6bab15c50863a5a845829a5a3",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+          "lines": [
+            "周末的自然课从校园里的一棵老树开始。",
+            "Look up and count the branches above the path.",
+            "照片转正后，仍应从上到下阅读这三行。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "simhei",
+      "path": "images/simhei.png",
+      "kind": "image",
+      "category": "alternate_chinese_font",
+      "sha256": "d00dead5ee805a026c68366cba66ed2051c295e277d4cd43e6ed01f59e5e42c2",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the list before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+          "lines": [
+            "傍晚的操场渐渐安静，值日生收好运动器材。",
+            "Our team checks the list before leaving school.",
+            "把借来的书放回原处，是一种良好的习惯。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "light_contrast",
+      "path": "images/light_contrast.png",
+      "kind": "image",
+      "category": "light_contrast",
+      "sha256": "45a7c6ba5debe8f5b10d96fe221e9f82fa83f443a05c8fd8124ce7d9dc5778c0",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+          "lines": [
+            "冬天的早晨，玻璃上凝着一层薄薄的水汽。",
+            "Warm air meets the cold window and forms drops.",
+            "用干净的布擦去水滴，看看窗外的景色。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "native_text",
+      "path": "pdfs/native_text.pdf",
+      "kind": "pdf",
+      "category": "native_text",
+      "sha256": "8fd78146d70a8d2fcbb404099fc235391929b995925ee0dc3c0a2044a712a8c7",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+          "lines": [
+            "校园的小花园里，几株薄荷正在长出新叶。",
+            "Students measure each plant before the morning lesson.",
+            "把日期和高度写在同一张表格中，便于比较。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            "阅读地图时，先找到方向标和比例尺。",
+            "The blue line marks a river near the science museum.",
+            "沿着河岸向东走，过桥后就能看见图书馆。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "scanned",
+      "path": "pdfs/scanned.pdf",
+      "kind": "pdf",
+      "category": "scanned",
+      "sha256": "6175ea5ea2fe9f4f14c4bd889d6daf468f2ae829f6062f8fc64ffc5aa2e53e1a",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "same_page_mixed",
+      "path": "pdfs/same_page_mixed.pdf",
+      "kind": "pdf",
+      "category": "same_page_mixed",
+      "sha256": "a32bb094e7d88e5ce4332fb8f6e0924eb4580829b70beb8f7c9c632926412deb",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "lines": [
+            "小组先比较两份记录，再讨论观察到的差异。",
+            "Read the notes before answering each question.",
+            "观察日记 Field notes: 今天的天空格外明亮。",
+            "We planted three seeds, 然后给花盆浇了水。",
+            "下周再测量高度，并写下每一天的变化。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "mixed_pages",
+      "path": "pdfs/mixed_pages.pdf",
+      "kind": "pdf",
+      "category": "mixed_pages",
+      "sha256": "3ce31a2cf6a2e4aec7da43446f62afe7cc969112d3da9e5c20f2f3e89afe74b6",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            "阅读地图时，先找到方向标和比例尺。",
+            "The blue line marks a river near the science museum.",
+            "沿着河岸向东走，过桥后就能看见图书馆。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "lines": [
+            "A quiet library gives every reader room to think.",
+            "Keep a short note about the book you read today.",
+            "Share one useful idea with a friend after class."
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "blank_page",
+      "path": "pdfs/blank_page.pdf",
+      "kind": "pdf",
+      "category": "blank_page",
+      "sha256": "90c494c15dc8f996b8db1bd9bf635b483b8611bc8fd834646419cf68e4c23f0b",
+      "expect_error": "",
+      "pages": [
+        {
+          "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+          "lines": [
+            "这份练习在两页内容之间保留了一张空白页。",
+            "Use the empty page for a drawing after the lesson.",
+            "空白不表示文件结束，后面还有一页阅读材料。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "",
+          "lines": [],
+          "method": "text_layer",
+          "blank": true
+        },
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "id": "encrypted",
+      "path": "pdfs/encrypted.pdf",
+      "kind": "pdf",
+      "category": "encrypted",
+      "sha256": "44dc2ed001bcc1b1898e4e486b6dc2a07bd54566264b98ce931075a6de876b21",
+      "expect_error": "encrypted",
+      "pages": []
+    },
+    {
+      "id": "corrupt",
+      "path": "pdfs/corrupt.pdf",
+      "kind": "pdf",
+      "category": "corrupt",
+      "sha256": "203dbcade785eabfee03208197ac9cdbe2f779e2d7432ded070a68d9b7e1dfae",
+      "expect_error": "corrupt",
+      "pages": []
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Preserve byte hashes used by qualification on Windows checkouts.
+testdata/document/images/** binary
+testdata/document/pdfs/** binary
+testdata/document/manifest.json -text whitespace=cr-at-eol
+scripts/documentcheck/poppler-distribution.json -text whitespace=cr-at-eol

@@ -1,12 +1,12 @@
 # DeepTutor 多行 OCR 实施计划
 
-日期：2026-12-07。状态：待执行；本文件不代表功能已实现。
+日期：2026-12-07。状态：OCR-001 已完成本机选型验证，后续任务待执行；本文件不代表文档业务接口已实现。
 
 **Goal:** 在保留旧接口的基础上，提供图片/PDF 单栏中英文解析与 DeepTutor Tika 接入。
 
 **Architecture:** 应用持有唯一 ONNX Runtime 环境；旧识别器与文档识别器拥有独立会话。文档解析服务统一生成结构化结果，JSON 与 Markdown Handler 分别输出，PDF 后端通过独立适配器调用。
 
-**Tech Stack:** 当前 Go 1.25、Gin、onnxruntime_go、Go 图像处理；新增配套 ONNX 检测/识别模型与 PDF 后端由 OCR-001 验证固定。
+**Tech Stack:** 当前 Go 1.25、Gin、onnxruntime_go、Go 图像处理；OCR-001 已固定 PP-OCRv5 mobile det/rec、18383 项字典及 Poppler Windows 26.09.0-0，见模型契约与资源清单。
 
 执行依据：[需求规格](deeptutor-ocr-spec.md)。任务入口：[工单索引](../issues/README.md)。执行时可使用 `executing-plans` 或 `subagent-driven-development`，以各工单验收结果推进。
 
@@ -18,7 +18,7 @@
 
 ## 2. 文件与责任规划
 
-以下是实施时预计新增/调整的路径，本轮只创建文档与工单。
+以下是实施时新增/调整的路径规划。首次建档仅创建文档和工单；当前仅执行 OCR-001 的验证工具与样例，其余生产代码规划仍待实施。
 
 | 路径 | 责任 |
 |---|---|
@@ -52,11 +52,13 @@
 
 ### Task 1 / OCR-001：选型和固定验收集
 
-- [ ] 保存当前旧接口响应基线；建立样例参考文字、页序、来源和 CER 计算规则。
-- [ ] 为候选检测/识别模型记录下载地址、版本、SHA-256、许可证、ORT API/opset 兼容、输入形状/归一化、输出类型、字典和分数规则，使用真实 ORT 推理证明可用。
-- [ ] 验证 PDF 后端的原生中英抽字、页数尺寸、栅格内容检测、逐页渲染、加密错误及 Windows 分发依赖；选择单一首期后端。
-- [ ] 新增选型验证 CLI 和独立验证入口，完成 qualification 报告，附实际命令、机器信息与结果，不填假数据。
-- [ ] 质量门槛通过后，按报告更新后续任务的具体模型/PDF 实现细节和配置路径。
+- [x] 保存当前旧接口响应基线；建立样例参考文字、页序、来源和 CER 计算规则。
+- [x] 为候选检测/识别模型记录下载地址、版本、SHA-256、许可证、ORT API/opset 兼容、输入形状/归一化、输出类型、字典和分数规则，使用真实 ORT 推理证明可用。
+- [x] 验证 PDF 后端的原生中英抽字、页数尺寸、栅格内容检测、逐页渲染、加密错误及 Windows 分发依赖；选择单一首期后端。
+- [x] 新增选型验证 CLI 和独立验证入口，完成 qualification 报告，附实际命令、机器信息与结果，不填假数据。
+- [x] 质量门槛通过后，按报告更新后续任务的具体模型/PDF 实现细节和配置路径。
+
+执行证据：[自动报告](deeptutor-ocr-qualification.md)、[模型契约](deeptutor-ocr-model-contract.md)、[PDF 后端证据](deeptutor-ocr-pdf-backend.md)。实际数据为 11 图、7 PDF、1727 字符、12 编辑；总体 CER 0.6948%，最差页面 6.6667%，Go 原生真实张量重放通过。模型为 PP-OCRv5 mobile，不再按原始建议的 OCRv4/6623 项字典实现。
 
 验证入口在该工单中实现并固定为 `go run ./cmd/documentcheck --manifest testdata/document/manifest.json --report docs/deeptutor-ocr-qualification.md`。命令必须返回可区分成功/失败的退出码；无模型或 PDF 工具时应明确失败，不跳过宣称通过。
 

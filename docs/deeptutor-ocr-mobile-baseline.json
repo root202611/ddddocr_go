@@ -1,0 +1,1852 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "created_utc": "2026-12-07T17:23:22.652295+08:00",
+  "environment": {
+    "platform": "Windows-10-10.0.19044-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_physical_cores": 4,
+    "cpu_logical_cores": 8,
+    "memory_bytes": 34008727552,
+    "python": "3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)]",
+    "packages": {
+      "rapidocr": "3.4.2",
+      "onnxruntime": "1.19.2",
+      "onnx": "1.17.0",
+      "numpy": "1.24.4",
+      "Pillow": "10.4.0",
+      "psutil": "6.1.0",
+      "omegaconf": "2.3.0",
+      "pyclipper": "1.3.0.post5",
+      "Shapely": "2.0.7"
+    }
+  },
+  "resources": {
+    "det": {
+      "path": "D:\\GoP\\ocr_api\\models\\document\\ch_PP-OCRv4_det_infer.onnx",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/onnx/PP-OCRv4/det/ch_PP-OCRv4_det_infer.onnx",
+      "sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+      "bytes": 4745517,
+      "license": "Apache-2.0",
+      "opsets": [
+        {
+          "domain": "",
+          "version": 12
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "element_type": 1,
+          "shape": [
+            "p2o.DynamicDimension.0",
+            3,
+            "p2o.DynamicDimension.1",
+            "p2o.DynamicDimension.2"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sigmoid_0.tmp_0",
+          "element_type": 1,
+          "shape": [
+            "p2o.DynamicDimension.3",
+            1,
+            "p2o.DynamicDimension.4",
+            "p2o.DynamicDimension.5"
+          ]
+        }
+      ]
+    },
+    "rec": {
+      "path": "D:\\GoP\\ocr_api\\models\\document\\ch_PP-OCRv4_rec_infer.onnx",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/onnx/PP-OCRv4/rec/ch_PP-OCRv4_rec_infer.onnx",
+      "sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+      "bytes": 10857958,
+      "license": "Apache-2.0",
+      "opsets": [
+        {
+          "domain": "",
+          "version": 12
+        }
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "element_type": 1,
+          "shape": [
+            "p2o.DynamicDimension.0",
+            3,
+            "?",
+            "p2o.DynamicDimension.1"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax_11.tmp_0",
+          "element_type": 1,
+          "shape": [
+            "p2o.DynamicDimension.2",
+            "p2o.DynamicDimension.3",
+            6625
+          ]
+        }
+      ]
+    },
+    "keys": {
+      "path": "D:\\GoP\\ocr_api\\models\\document\\ppocr_keys_v1.txt",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v2.0.7/paddle/PP-OCRv4/rec/ch_PP-OCRv4_rec_infer/ppocr_keys_v1.txt",
+      "sha256": "28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7",
+      "bytes": 26249,
+      "license": "Apache-2.0",
+      "characters": 6623
+    }
+  },
+  "ocr_config": {
+    "threads": 2,
+    "det_limit_side_len": 736,
+    "det_limit_type": "min",
+    "det_threshold": 0.3,
+    "box_threshold": 0.5,
+    "unclip_ratio": 1.6,
+    "dilation": true,
+    "recognition_height": 48,
+    "recognition_min_width": 320,
+    "recognition_batch_size": 6,
+    "pdf_dpi": 200,
+    "blank_dark_fraction": 1E-05
+  },
+  "thresholds": {
+    "overall_cer": 0.05,
+    "page_cer": 0.1
+  },
+  "manifest_sha256": "fd3d2633f6120acbd18ffb0299c7ea5b3677f7ec95dd40b070d703c03a8b5b64",
+  "cases": [
+    {
+      "id": "clear_chinese",
+      "path": "images/clear_chinese.png",
+      "kind": "image",
+      "category": "clear_chinese",
+      "pages": [
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题",
+          "lines": [
+            {
+              "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+              "score": 0.9878,
+              "box": [
+                [
+                  67.0,
+                  59.0
+                ],
+                [
+                  755.0,
+                  59.0
+                ],
+                [
+                  755.0,
+                  91.0
+                ],
+                [
+                  67.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "同学们把昨天读过的故事写在卡片上。",
+              "score": 0.99124,
+              "box": [
+                [
+                  66.0,
+                  146.0
+                ],
+                [
+                  647.0,
+                  148.0
+                ],
+                [
+                  647.0,
+                  184.0
+                ],
+                [
+                  66.0,
+                  183.0
+                ]
+              ]
+            },
+            {
+              "text": "分享时先听别人说完，再提出自己的问题",
+              "score": 0.99344,
+              "box": [
+                [
+                  67.0,
+                  239.0
+                ],
+                [
+                  717.0,
+                  239.0
+                ],
+                [
+                  717.0,
+                  271.0
+                ],
+                [
+                  67.0,
+                  271.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.05779079861111111,
+          "page": 1,
+          "method": "ocr",
+          "expected": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "edits": 1,
+          "reference_chars": 56,
+          "cer": 0.017857142857142856,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 2998.181
+    },
+    {
+      "id": "english_spaces",
+      "path": "images/english_spaces.png",
+      "kind": "image",
+      "category": "english_spaces",
+      "pages": [
+        {
+          "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "lines": [
+            {
+              "text": "A quiet library gives every reader room to think.",
+              "score": 0.99264,
+              "box": [
+                [
+                  62.0,
+                  54.0
+                ],
+                [
+                  893.0,
+                  52.0
+                ],
+                [
+                  893.0,
+                  94.0
+                ],
+                [
+                  63.0,
+                  96.0
+                ]
+              ]
+            },
+            {
+              "text": "Keep a short note about the book you read today.",
+              "score": 0.98567,
+              "box": [
+                [
+                  64.0,
+                  141.0
+                ],
+                [
+                  930.0,
+                  143.0
+                ],
+                [
+                  930.0,
+                  187.0
+                ],
+                [
+                  63.0,
+                  184.0
+                ]
+              ]
+            },
+            {
+              "text": "Share one useful idea with a friend after class.",
+              "score": 0.97662,
+              "box": [
+                [
+                  64.0,
+                  235.0
+                ],
+                [
+                  854.0,
+                  235.0
+                ],
+                [
+                  854.0,
+                  270.0
+                ],
+                [
+                  64.0,
+                  270.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.04862196180555556,
+          "page": 1,
+          "method": "ocr",
+          "expected": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "edits": 0,
+          "reference_chars": 145,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1849.284
+    },
+    {
+      "id": "mixed",
+      "path": "images/mixed.png",
+      "kind": "image",
+      "category": "mixed_lines",
+      "pages": [
+        {
+          "text": "观察日记Fieldnotes：今天的天空格外明亮\nWeplantedthreeseeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "lines": [
+            {
+              "text": "观察日记Fieldnotes：今天的天空格外明亮",
+              "score": 0.98034,
+              "box": [
+                [
+                  67.0,
+                  59.0
+                ],
+                [
+                  757.0,
+                  59.0
+                ],
+                [
+                  757.0,
+                  91.0
+                ],
+                [
+                  67.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "Weplantedthreeseeds，然后给花盆浇了水。",
+              "score": 0.99054,
+              "box": [
+                [
+                  65.0,
+                  147.0
+                ],
+                [
+                  788.0,
+                  146.0
+                ],
+                [
+                  788.0,
+                  181.0
+                ],
+                [
+                  65.0,
+                  182.0
+                ]
+              ]
+            },
+            {
+              "text": "下周再测量高度，并写下每一天的变化。",
+              "score": 0.99491,
+              "box": [
+                [
+                  67.0,
+                  237.0
+                ],
+                [
+                  683.0,
+                  238.0
+                ],
+                [
+                  683.0,
+                  272.0
+                ],
+                [
+                  67.0,
+                  271.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.052686631944444444,
+          "page": 1,
+          "method": "ocr",
+          "expected": "观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "edits": 10,
+          "reference_chars": 79,
+          "cer": 0.12658227848101267,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "expected_error": "",
+      "elapsed_ms": 1802.702
+    },
+    {
+      "id": "punctuation",
+      "path": "images/punctuation.png",
+      "kind": "image",
+      "category": "punctuation",
+      "pages": [
+        {
+          "text": "老师问：\n这片叶子为什么会变黄？\nRead \"Small Gardens\", then ask: What changed?\n记录：温度21.5C；湿度60%；样本（甲、乙）。",
+          "lines": [
+            {
+              "text": "老师问：",
+              "score": 0.97903,
+              "box": [
+                [
+                  65.0,
+                  55.0
+                ],
+                [
+                  189.0,
+                  57.0
+                ],
+                [
+                  188.0,
+                  94.0
+                ],
+                [
+                  65.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "这片叶子为什么会变黄？",
+              "score": 0.99762,
+              "box": [
+                [
+                  241.0,
+                  57.0
+                ],
+                [
+                  620.0,
+                  57.0
+                ],
+                [
+                  620.0,
+                  91.0
+                ],
+                [
+                  241.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "Read \"Small Gardens\", then ask: What changed?",
+              "score": 0.99075,
+              "box": [
+                [
+                  65.0,
+                  143.0
+                ],
+                [
+                  894.0,
+                  146.0
+                ],
+                [
+                  894.0,
+                  182.0
+                ],
+                [
+                  65.0,
+                  178.0
+                ]
+              ]
+            },
+            {
+              "text": "记录：温度21.5C；湿度60%；样本（甲、乙）。",
+              "score": 0.98266,
+              "box": [
+                [
+                  64.0,
+                  232.0
+                ],
+                [
+                  853.0,
+                  235.0
+                ],
+                [
+                  853.0,
+                  275.0
+                ],
+                [
+                  64.0,
+                  272.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.046540798611111114,
+          "page": 1,
+          "method": "ocr",
+          "expected": "老师问：“这片叶子为什么会变黄？”\nRead \"Small Gardens\", then ask: What changed?\n记录：温度 21.5 C；湿度 60%；样本（甲、乙）。",
+          "edits": 5,
+          "reference_chars": 90,
+          "cer": 0.05555555555555555,
+          "order_passed": false,
+          "method_passed": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "expected_error": "",
+      "elapsed_ms": 2016.241
+    },
+    {
+      "id": "grayscale",
+      "path": "images/grayscale.png",
+      "kind": "image",
+      "category": "grayscale",
+      "pages": [
+        {
+          "text": "雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+          "lines": [
+            {
+              "text": "雨后的石板路映着天空，远处传来鸟鸣。",
+              "score": 0.99329,
+              "box": [
+                [
+                  66.0,
+                  58.0
+                ],
+                [
+                  686.0,
+                  58.0
+                ],
+                [
+                  686.0,
+                  92.0
+                ],
+                [
+                  66.0,
+                  92.0
+                ]
+              ]
+            },
+            {
+              "text": "A small stream runs beside the village school.",
+              "score": 0.99904,
+              "box": [
+                [
+                  64.0,
+                  145.0
+                ],
+                [
+                  850.0,
+                  146.0
+                ],
+                [
+                  850.0,
+                  181.0
+                ],
+                [
+                  64.0,
+                  179.0
+                ]
+              ]
+            },
+            {
+              "text": "我们画出水流的方向，并标注桥的位置。",
+              "score": 0.99105,
+              "box": [
+                [
+                  67.0,
+                  239.0
+                ],
+                [
+                  683.0,
+                  239.0
+                ],
+                [
+                  683.0,
+                  270.0
+                ],
+                [
+                  67.0,
+                  270.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.05175130208333333,
+          "page": 1,
+          "method": "ocr",
+          "expected": "雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+          "edits": 0,
+          "reference_chars": 82,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1687.572
+    },
+    {
+      "id": "jpeg",
+      "path": "images/classroom.jpg",
+      "kind": "image",
+      "category": "jpeg",
+      "pages": [
+        {
+          "text": "午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "lines": [
+            {
+              "text": "午后的阅读角很安静，每个人都在认真翻书。",
+              "score": 0.99629,
+              "box": [
+                [
+                  67.0,
+                  58.0
+                ],
+                [
+                  759.0,
+                  58.0
+                ],
+                [
+                  759.0,
+                  92.0
+                ],
+                [
+                  67.0,
+                  92.0
+                ]
+              ]
+            },
+            {
+              "text": "The story begins with a walk through the woods.",
+              "score": 0.98304,
+              "box": [
+                [
+                  63.0,
+                  143.0
+                ],
+                [
+                  903.0,
+                  144.0
+                ],
+                [
+                  903.0,
+                  185.0
+                ],
+                [
+                  63.0,
+                  184.0
+                ]
+              ]
+            },
+            {
+              "text": "读完这一页，请用自己的话描述主人公。",
+              "score": 0.98688,
+              "box": [
+                [
+                  65.0,
+                  234.0
+                ],
+                [
+                  683.0,
+                  237.0
+                ],
+                [
+                  683.0,
+                  275.0
+                ],
+                [
+                  65.0,
+                  272.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.05524088541666667,
+          "page": 1,
+          "method": "ocr",
+          "expected": "午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "edits": 0,
+          "reference_chars": 85,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1693.516
+    },
+    {
+      "id": "transparent",
+      "path": "images/transparent.png",
+      "kind": "image",
+      "category": "transparent",
+      "pages": [
+        {
+          "text": "地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+          "lines": [
+            {
+              "text": "地图上的细线连接着村庄、河流和山谷。",
+              "score": 0.99106,
+              "box": [
+                [
+                  66.0,
+                  59.0
+                ],
+                [
+                  686.0,
+                  59.0
+                ],
+                [
+                  686.0,
+                  91.0
+                ],
+                [
+                  66.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "Follow the river east until you reach the old bridge.",
+              "score": 0.99929,
+              "box": [
+                [
+                  63.0,
+                  142.0
+                ],
+                [
+                  944.0,
+                  144.0
+                ],
+                [
+                  944.0,
+                  185.0
+                ],
+                [
+                  63.0,
+                  182.0
+                ]
+              ]
+            },
+            {
+              "text": "出发前检查路线，回来后整理沿途的见闻。",
+              "score": 0.99638,
+              "box": [
+                [
+                  68.0,
+                  237.0
+                ],
+                [
+                  720.0,
+                  238.0
+                ],
+                [
+                  719.0,
+                  272.0
+                ],
+                [
+                  68.0,
+                  271.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.05685763888888889,
+          "page": 1,
+          "method": "ocr",
+          "expected": "地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+          "edits": 0,
+          "reference_chars": 90,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1693.817
+    },
+    {
+      "id": "slight_skew",
+      "path": "images/slight_skew.png",
+      "kind": "image",
+      "category": "slight_skew",
+      "pages": [
+        {
+          "text": "今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+          "lines": [
+            {
+              "text": "今天的小实验用到了清水、食盐和两个杯子。",
+              "score": 0.99857,
+              "box": [
+                [
+                  69.0,
+                  103.0
+                ],
+                [
+                  759.0,
+                  78.0
+                ],
+                [
+                  760.0,
+                  113.0
+                ],
+                [
+                  70.0,
+                  138.0
+                ]
+              ]
+            },
+            {
+              "text": "Stir slowly and watch the salt dissolve in water.",
+              "score": 0.98485,
+              "box": [
+                [
+                  70.0,
+                  192.0
+                ],
+                [
+                  878.0,
+                  160.0
+                ],
+                [
+                  879.0,
+                  198.0
+                ],
+                [
+                  72.0,
+                  229.0
+                ]
+              ]
+            },
+            {
+              "text": "比较前后的变化，不要急着写下结论。",
+              "score": 0.99885,
+              "box": [
+                [
+                  77.0,
+                  283.0
+                ],
+                [
+                  658.0,
+                  261.0
+                ],
+                [
+                  660.0,
+                  298.0
+                ],
+                [
+                  78.0,
+                  320.0
+                ]
+              ]
+            }
+          ],
+          "width": 1294,
+          "height": 410,
+          "dark_fraction": 0.050897199080182455,
+          "page": 1,
+          "method": "ocr",
+          "expected": "今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+          "edits": 0,
+          "reference_chars": 86,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 2544.063
+    },
+    {
+      "id": "exif_orientation",
+      "path": "images/exif_orientation.jpg",
+      "kind": "image",
+      "category": "exif_orientation",
+      "pages": [
+        {
+          "text": "周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+          "lines": [
+            {
+              "text": "周末的自然课从校园里的一棵老树开始。",
+              "score": 0.97759,
+              "box": [
+                [
+                  67.0,
+                  58.0
+                ],
+                [
+                  684.0,
+                  58.0
+                ],
+                [
+                  684.0,
+                  90.0
+                ],
+                [
+                  67.0,
+                  90.0
+                ]
+              ]
+            },
+            {
+              "text": "Look up and count the branches above the path.",
+              "score": 0.9421,
+              "box": [
+                [
+                  65.0,
+                  145.0
+                ],
+                [
+                  900.0,
+                  143.0
+                ],
+                [
+                  900.0,
+                  181.0
+                ],
+                [
+                  65.0,
+                  183.0
+                ]
+              ]
+            },
+            {
+              "text": "照片转正后，仍应从上到下阅读这三行。",
+              "score": 0.99251,
+              "box": [
+                [
+                  66.0,
+                  237.0
+                ],
+                [
+                  684.0,
+                  238.0
+                ],
+                [
+                  684.0,
+                  272.0
+                ],
+                [
+                  66.0,
+                  271.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.05332899305555556,
+          "page": 1,
+          "method": "ocr",
+          "expected": "周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+          "edits": 0,
+          "reference_chars": 82,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1696.1
+    },
+    {
+      "id": "simhei",
+      "path": "images/simhei.png",
+      "kind": "image",
+      "category": "alternate_chinese_font",
+      "pages": [
+        {
+          "text": "傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the list before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+          "lines": [
+            {
+              "text": "傍晚的操场渐渐安静，值日生收好运动器材。",
+              "score": 0.99269,
+              "box": [
+                [
+                  69.0,
+                  59.0
+                ],
+                [
+                  800.0,
+                  59.0
+                ],
+                [
+                  800.0,
+                  91.0
+                ],
+                [
+                  69.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "Our team checks the list before leaving school.",
+              "score": 0.98848,
+              "box": [
+                [
+                  62.0,
+                  144.0
+                ],
+                [
+                  950.0,
+                  145.0
+                ],
+                [
+                  950.0,
+                  179.0
+                ],
+                [
+                  62.0,
+                  178.0
+                ]
+              ]
+            },
+            {
+              "text": "把借来的书放回原处，是一种良好的习惯。",
+              "score": 0.99724,
+              "box": [
+                [
+                  66.0,
+                  238.0
+                ],
+                [
+                  763.0,
+                  237.0
+                ],
+                [
+                  763.0,
+                  270.0
+                ],
+                [
+                  66.0,
+                  271.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.05617404513888889,
+          "page": 1,
+          "method": "ocr",
+          "expected": "傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the list before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+          "edits": 0,
+          "reference_chars": 86,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1828.664
+    },
+    {
+      "id": "light_contrast",
+      "path": "images/light_contrast.png",
+      "kind": "image",
+      "category": "light_contrast",
+      "pages": [
+        {
+          "text": "冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+          "lines": [
+            {
+              "text": "冬天的早晨，玻璃上凝着一层薄薄的水汽。",
+              "score": 0.98061,
+              "box": [
+                [
+                  66.0,
+                  57.0
+                ],
+                [
+                  718.0,
+                  58.0
+                ],
+                [
+                  718.0,
+                  92.0
+                ],
+                [
+                  66.0,
+                  91.0
+                ]
+              ]
+            },
+            {
+              "text": "Warm air meets the cold window and forms drops.",
+              "score": 0.98879,
+              "box": [
+                [
+                  62.0,
+                  140.0
+                ],
+                [
+                  942.0,
+                  145.0
+                ],
+                [
+                  941.0,
+                  185.0
+                ],
+                [
+                  62.0,
+                  179.0
+                ]
+              ]
+            },
+            {
+              "text": "用干净的布擦去水滴，看看窗外的景色。",
+              "score": 0.98765,
+              "box": [
+                [
+                  66.0,
+                  238.0
+                ],
+                [
+                  682.0,
+                  237.0
+                ],
+                [
+                  682.0,
+                  270.0
+                ],
+                [
+                  66.0,
+                  272.0
+                ]
+              ]
+            }
+          ],
+          "width": 1280,
+          "height": 360,
+          "dark_fraction": 0.054915364583333334,
+          "page": 1,
+          "method": "ocr",
+          "expected": "冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+          "edits": 0,
+          "reference_chars": 84,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 1767.819
+    },
+    {
+      "id": "native_text",
+      "path": "pdfs/native_text.pdf",
+      "kind": "pdf",
+      "category": "native_text",
+      "pages": [
+        {
+          "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+          "lines": [
+            {
+              "text": "校园的小花园里，几株薄荷正在长出新叶。",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "Students measure each plant before the morning lesson.",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "把日期和高度写在同一张表格中，便于比较。",
+              "score": null,
+              "box": null
+            }
+          ],
+          "page": 1,
+          "method": "text_layer",
+          "has_raster": false,
+          "extracted_text": "校园的小花园里，几株薄荷正在长出新叶。\r\nStudents measure each plant before the morning lesson.\r\n把日期和高度写在同一张表格中，便于比较。\r\n\r\n",
+          "expected": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+          "edits": 0,
+          "reference_chars": 93,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        },
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            {
+              "text": "阅读地图时，先找到方向标和比例尺。",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "The blue line marks a river near the science museum.",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "沿着河岸向东走，过桥后就能看见图书馆。",
+              "score": null,
+              "box": null
+            }
+          ],
+          "page": 2,
+          "method": "text_layer",
+          "has_raster": false,
+          "extracted_text": "阅读地图时，先找到方向标和比例尺。\r\nThe blue line marks a river near the science museum.\r\n沿着河岸向东走，过桥后就能看见图书馆。\r\n\r\n",
+          "expected": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "edits": 0,
+          "reference_chars": 88,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 202.483
+    },
+    {
+      "id": "scanned",
+      "path": "pdfs/scanned.pdf",
+      "kind": "pdf",
+      "category": "scanned",
+      "pages": [
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题，",
+          "lines": [
+            {
+              "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+              "score": 0.97469,
+              "box": [
+                [
+                  93.0,
+                  82.0
+                ],
+                [
+                  1048.0,
+                  82.0
+                ],
+                [
+                  1048.0,
+                  127.0
+                ],
+                [
+                  93.0,
+                  127.0
+                ]
+              ]
+            },
+            {
+              "text": "同学们把昨天读过的故事写在卡片上。",
+              "score": 0.99127,
+              "box": [
+                [
+                  91.0,
+                  204.0
+                ],
+                [
+                  899.0,
+                  205.0
+                ],
+                [
+                  898.0,
+                  256.0
+                ],
+                [
+                  91.0,
+                  255.0
+                ]
+              ]
+            },
+            {
+              "text": "分享时先听别人说完，再提出自己的问题，",
+              "score": 0.96866,
+              "box": [
+                [
+                  91.0,
+                  331.0
+                ],
+                [
+                  996.0,
+                  329.0
+                ],
+                [
+                  996.0,
+                  376.0
+                ],
+                [
+                  92.0,
+                  378.0
+                ]
+              ]
+            }
+          ],
+          "width": 1778,
+          "height": 500,
+          "dark_fraction": 0.07109561304836895,
+          "page": 1,
+          "method": "ocr",
+          "has_raster": true,
+          "extracted_text": "",
+          "expected": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "edits": 1,
+          "reference_chars": 56,
+          "cer": 0.017857142857142856,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 2172.84
+    },
+    {
+      "id": "same_page_mixed",
+      "path": "pdfs/same_page_mixed.pdf",
+      "kind": "pdf",
+      "category": "same_page_mixed",
+      "pages": [
+        {
+          "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记Fieldnotes:今天的天空格外明亮\nWeplantedthreeseeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "lines": [
+            {
+              "text": "小组先比较两份记录，再讨论观察到的差异。",
+              "score": 0.99733,
+              "box": [
+                [
+                  94.0,
+                  82.0
+                ],
+                [
+                  1047.0,
+                  84.0
+                ],
+                [
+                  1047.0,
+                  127.0
+                ],
+                [
+                  94.0,
+                  125.0
+                ]
+              ]
+            },
+            {
+              "text": "Read the notes before answering each question.",
+              "score": 0.99946,
+              "box": [
+                [
+                  87.0,
+                  205.0
+                ],
+                [
+                  1169.0,
+                  211.0
+                ],
+                [
+                  1169.0,
+                  260.0
+                ],
+                [
+                  87.0,
+                  255.0
+                ]
+              ]
+            },
+            {
+              "text": "观察日记Fieldnotes:今天的天空格外明亮",
+              "score": 0.9841,
+              "box": [
+                [
+                  90.0,
+                  379.0
+                ],
+                [
+                  1050.0,
+                  378.0
+                ],
+                [
+                  1050.0,
+                  427.0
+                ],
+                [
+                  90.0,
+                  428.0
+                ]
+              ]
+            },
+            {
+              "text": "Weplantedthreeseeds,然后给花盆浇了水。",
+              "score": 0.99041,
+              "box": [
+                [
+                  90.0,
+                  500.0
+                ],
+                [
+                  1095.0,
+                  500.0
+                ],
+                [
+                  1095.0,
+                  552.0
+                ],
+                [
+                  90.0,
+                  552.0
+                ]
+              ]
+            },
+            {
+              "text": "下周再测量高度，并写下每一天的变化。",
+              "score": 0.9912,
+              "box": [
+                [
+                  93.0,
+                  627.0
+                ],
+                [
+                  949.0,
+                  630.0
+                ],
+                [
+                  948.0,
+                  679.0
+                ],
+                [
+                  93.0,
+                  677.0
+                ]
+              ]
+            }
+          ],
+          "width": 1778,
+          "height": 834,
+          "dark_fraction": 0.058748276968976,
+          "page": 1,
+          "method": "ocr",
+          "has_raster": true,
+          "extracted_text": "小组先比较两份记录，再讨论观察到的差异。\r\nRead the notes before answering each question.\r\n\r\n",
+          "expected": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "edits": 8,
+          "reference_chars": 145,
+          "cer": 0.05517241379310345,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 3364.784
+    },
+    {
+      "id": "mixed_pages",
+      "path": "pdfs/mixed_pages.pdf",
+      "kind": "pdf",
+      "category": "mixed_pages",
+      "pages": [
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            {
+              "text": "阅读地图时，先找到方向标和比例尺。",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "The blue line marks a river near the science museum.",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "沿着河岸向东走，过桥后就能看见图书馆。",
+              "score": null,
+              "box": null
+            }
+          ],
+          "page": 1,
+          "method": "text_layer",
+          "has_raster": false,
+          "extracted_text": "阅读地图时，先找到方向标和比例尺。\r\nThe blue line marks a river near the science museum.\r\n沿着河岸向东走，过桥后就能看见图书馆。\r\n\r\n",
+          "expected": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "edits": 0,
+          "reference_chars": 88,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        },
+        {
+          "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "lines": [
+            {
+              "text": "A quiet library gives every reader room to think.",
+              "score": 0.99909,
+              "box": [
+                [
+                  87.0,
+                  75.0
+                ],
+                [
+                  1241.0,
+                  73.0
+                ],
+                [
+                  1241.0,
+                  130.0
+                ],
+                [
+                  87.0,
+                  133.0
+                ]
+              ]
+            },
+            {
+              "text": "Keep a short note about the book you read today.",
+              "score": 0.97887,
+              "box": [
+                [
+                  88.0,
+                  196.0
+                ],
+                [
+                  1291.0,
+                  200.0
+                ],
+                [
+                  1291.0,
+                  260.0
+                ],
+                [
+                  87.0,
+                  256.0
+                ]
+              ]
+            },
+            {
+              "text": "Share one useful idea with a friend after class.",
+              "score": 0.99725,
+              "box": [
+                [
+                  89.0,
+                  327.0
+                ],
+                [
+                  1184.0,
+                  327.0
+                ],
+                [
+                  1184.0,
+                  376.0
+                ],
+                [
+                  89.0,
+                  376.0
+                ]
+              ]
+            }
+          ],
+          "width": 1778,
+          "height": 500,
+          "dark_fraction": 0.05885151856017998,
+          "page": 2,
+          "method": "ocr",
+          "has_raster": true,
+          "extracted_text": "",
+          "expected": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "edits": 0,
+          "reference_chars": 145,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 2539.829
+    },
+    {
+      "id": "blank_page",
+      "path": "pdfs/blank_page.pdf",
+      "kind": "pdf",
+      "category": "blank_page",
+      "pages": [
+        {
+          "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+          "lines": [
+            {
+              "text": "这份练习在两页内容之间保留了一张空白页。",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "Use the empty page for a drawing after the lesson.",
+              "score": null,
+              "box": null
+            },
+            {
+              "text": "空白不表示文件结束，后面还有一页阅读材料。",
+              "score": null,
+              "box": null
+            }
+          ],
+          "page": 1,
+          "method": "text_layer",
+          "has_raster": false,
+          "extracted_text": "这份练习在两页内容之间保留了一张空白页。\r\nUse the empty page for a drawing after the lesson.\r\n空白不表示文件结束，后面还有一页阅读材料。\r\n\r\n",
+          "expected": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+          "edits": 0,
+          "reference_chars": 91,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        },
+        {
+          "text": "",
+          "lines": [],
+          "width": 1778,
+          "height": 500,
+          "page": 2,
+          "method": "text_layer",
+          "has_raster": false,
+          "extracted_text": "",
+          "expected": "",
+          "edits": 0,
+          "reference_chars": 0,
+          "cer": 0.0,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        },
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题，",
+          "lines": [
+            {
+              "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+              "score": 0.97469,
+              "box": [
+                [
+                  93.0,
+                  82.0
+                ],
+                [
+                  1048.0,
+                  82.0
+                ],
+                [
+                  1048.0,
+                  127.0
+                ],
+                [
+                  93.0,
+                  127.0
+                ]
+              ]
+            },
+            {
+              "text": "同学们把昨天读过的故事写在卡片上。",
+              "score": 0.99127,
+              "box": [
+                [
+                  91.0,
+                  204.0
+                ],
+                [
+                  899.0,
+                  205.0
+                ],
+                [
+                  898.0,
+                  256.0
+                ],
+                [
+                  91.0,
+                  255.0
+                ]
+              ]
+            },
+            {
+              "text": "分享时先听别人说完，再提出自己的问题，",
+              "score": 0.96866,
+              "box": [
+                [
+                  91.0,
+                  331.0
+                ],
+                [
+                  996.0,
+                  329.0
+                ],
+                [
+                  996.0,
+                  376.0
+                ],
+                [
+                  92.0,
+                  378.0
+                ]
+              ]
+            }
+          ],
+          "width": 1778,
+          "height": 500,
+          "dark_fraction": 0.07109561304836895,
+          "page": 3,
+          "method": "ocr",
+          "has_raster": true,
+          "extracted_text": "",
+          "expected": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "edits": 1,
+          "reference_chars": 56,
+          "cer": 0.017857142857142856,
+          "order_passed": true,
+          "method_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "expected_error": "",
+      "elapsed_ms": 2005.942
+    },
+    {
+      "id": "encrypted",
+      "path": "pdfs/encrypted.pdf",
+      "kind": "pdf",
+      "category": "encrypted",
+      "pages": [],
+      "passed": true,
+      "expected_error": "encrypted",
+      "error": {
+        "code": "encrypted",
+        "detail": "pdfinfo failed with exit code 1"
+      },
+      "elapsed_ms": 35.564
+    },
+    {
+      "id": "corrupt",
+      "path": "pdfs/corrupt.pdf",
+      "kind": "pdf",
+      "category": "corrupt",
+      "pages": [],
+      "passed": true,
+      "expected_error": "corrupt",
+      "error": {
+        "code": "corrupt",
+        "detail": "pdfinfo failed with exit code 1"
+      },
+      "elapsed_ms": 34.973
+    }
+  ],
+  "probes": [],
+  "failures": [
+    "mixed: {\"page_metrics_failed\": true}",
+    "punctuation: {\"page_metrics_failed\": true}",
+    "quality, page order or method gate failed"
+  ],
+  "limitations": [
+    "Project-authored synthetic fixtures only; real textbooks and target-machine/NAS tests belong to OCR-008.",
+    "Full detection/crop/decode reference is Python RapidOCR; Go replays real model tensors independently, not production Go image algorithms.",
+    "Memory describes the Python reference process; Poppler child-process peaks and 50-document endurance are not certified here."
+  ],
+  "pdf_backend": {
+    "versions": {
+      "pdfinfo": "pdfinfo version 26.09.0\r\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\r\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "pdftotext": "pdftotext version 26.09.0\r\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\r\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "pdftoppm": "pdftoppm version 26.09.0\r\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\r\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "pdfimages": "pdfimages version 26.09.0\r\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\r\nCopyright 1996-2011, 2022 Glyph & Cog, LLC"
+    },
+    "paths": {
+      "pdfinfo": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdfinfo.exe",
+      "pdftotext": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdftotext.exe",
+      "pdftoppm": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdftoppm.exe",
+      "pdfimages": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdfimages.exe"
+    },
+    "sha256": {
+      "pdfinfo": "0824a83354a331469be7d0c2ab3691af46bef6ed89799cbdc5fb532dc4886c72",
+      "pdftotext": "eedb0417a5a70eae7901151cb1a8902d7890187c4bd0535ca54e2c3924584db5",
+      "pdftoppm": "0c7853d56bc7a0679417b2f84d58608c1c381c4ec712b07c8e4e29d36582f67e",
+      "pdfimages": "be80837821a99cbfcbb2f3fcf4f81d575993bfd09ea96db4837067a204a23088"
+    }
+  },
+  "summary": {
+    "total_characters": 1727,
+    "total_edits": 26,
+    "cer": 0.015055008685581933,
+    "max_page_cer": 0.12658227848101267,
+    "order_passed": false,
+    "fault_cases_passed": true,
+    "image_cases": 11,
+    "pdf_cases": 7,
+    "quality_passed": false,
+    "elapsed_ms": 33045.118,
+    "document_p50_ms": 1838.9740000000002,
+    "document_max_ms": 3364.784,
+    "memory": {
+      "before": {
+        "rss": 44277760,
+        "vms": 267960320,
+        "private": 267960320,
+        "peak_wset": 71315456
+      },
+      "after": {
+        "rss": 120147968,
+        "vms": 330977280,
+        "private": 330977280,
+        "peak_wset": 497750016
+      }
+    }
+  },
+  "evidence_scope": "Initial OCRv4 text/quality evidence only. Temporary probe tensors were overwritten by final OCRv5 run; no native replay claimed for this candidate."
+}

@@ -1,0 +1,16 @@
+# Qualification tools only; these are not new server runtime dependencies.
+rapidocr==3.4.2
+onnxruntime==1.19.2
+onnx==1.17.0
+numpy==1.24.4
+Pillow==10.4.0
+psutil==6.1.0
+opencv-python==4.6.0.66
+omegaconf==2.3.0
+pyclipper==1.3.0.post5
+Shapely==2.0.7
+# Fixture generation only; generated PDFs do not need PyMuPDF to be parsed.
+PyMuPDF==1.24.11
+pypdfium2==4.30.1
+# PDF-backend encryption regression fixture only.
+pypdf==5.9.0

@@ -4,6 +4,11 @@
 .claude/
 .codex/
 .superpowers/
+.cache/
+__pycache__/
+*.pyc
+/tools/poppler/
+/models/document/
 
 # Build and runtime artifacts (provision models and native libraries separately)
 /release/

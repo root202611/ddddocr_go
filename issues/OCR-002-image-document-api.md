@@ -1,6 +1,6 @@
 # OCR-002 打通图片到结构化多行中英文结果
 
-状态：blocked。优先级：P1。标签：dependency-blocked。执行类型：AFK。日期：2026-12-07。
+状态：ready。优先级：P1。标签：ready-for-agent。执行类型：AFK。日期：2026-12-07。
 
 ## Parent
 
@@ -24,7 +24,7 @@
 
 ## Blocked by
 
-[OCR-001](OCR-001-qualification.md)。
+无；前置 [OCR-001](OCR-001-qualification.md) 已完成。其本机选型证据见 [模型契约](../docs/deeptutor-ocr-model-contract.md)；开工时使用 PP-OCRv5 mobile det/rec、18383 项字典及固定预后处理，不能再沿用原分析的 OCRv4 字典。PDF 后端已固定 Poppler Windows 26.09.0-0，本单阶段仍仅开放图片。
 
 ## 实施记录
 

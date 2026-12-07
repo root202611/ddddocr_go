@@ -1,13 +1,19 @@
 # DeepTutor OCR 文档索引
 
-本目录记录多行中英文识别及 DeepTutor 对接需求，当前阶段为文档与工单准备，功能尚未实现。
+本目录记录多行中英文识别及 DeepTutor 对接需求。已执行 OCR-001 本机选型验证；生产文档识别接口尚未实现。
 
 | 文档 | 内容 |
 |---|---|
 | [需求与接口规格](deeptutor-ocr-spec.md) | 首期范围、接口契约、资源限制、质量和部署验收 |
 | [实施计划](deeptutor-ocr-implementation-plan.md) | 模块边界、实施顺序、验证方法和工单对应关系 |
+| [选型验证报告](deeptutor-ocr-qualification.md) | 固定样例质量、内存、实际 Go/ORT 张量重放结果 |
+| [完整机器结果](deeptutor-ocr-qualification.json) | 逐页参考/实测文字、模型元数据、错误和数值比较 |
+| [模型与实现契约](deeptutor-ocr-model-contract.md) | 候选对比、固定资源、预后处理、字典和后续实现限制 |
+| [PDF 后端证据](deeptutor-ocr-pdf-backend.md) | Poppler 来源、依赖、许可证、工具接口和实际测试 |
+| [旧接口基线](deeptutor-ocr-legacy-baseline.json) | 原服务的 OCR、滑块、健康接口实际请求结果 |
+| [重复运行方法](../scripts/documentcheck/README.md) | 资源准备、质量验证、测试命令与失败约定 |
 | [工单索引](../issues/README.md) | 本地需求工单及实施工单状态 |
 
 根目录的 [DEEPTUTOR_OCR_INTEGRATION.md](../DEEPTUTOR_OCR_INTEGRATION.md) 保留为原始分析材料。实施以本目录规格为准；原文中修改旧 `/ocr` 返回结构、Tika 是唯一远程引擎、默认 100 页保证不超时等建议不再采用。
 
-模型地址、文件校验值、PDF 工具版本及实测性能由 [OCR-001](../issues/OCR-001-qualification.md) 输出至 `docs/deeptutor-ocr-qualification.md`。此报告尚未产生，不能据此声称模型已验证或功能已可用。
+模型地址、校验值及参数固定于 [resources.json](../scripts/documentcheck/resources.json)。模型与 PDF 大型工具包不提交 Git，需按重复运行说明准备。选型报告的通过仅覆盖本机合成数据及原生推理兼容性，不代表真实教材、另一台 Win10 或 NAS 已验收。

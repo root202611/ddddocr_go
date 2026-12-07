@@ -1,0 +1,74 @@
+{
+  "scope": "unchanged current server baseline, not a document OCR test",
+  "source_commit": "1e43d400d5bf66c0f57a2b48a4a534b3c070086d",
+  "fixture_sha256": "236c30f5b9158082543a366ad067e01ed16df258ea28ee8d6f6754375ec3210b",
+  "binary_sha256": "3f0ff06fbf3084bf6c9f9b2ad8f9932cd3418a716269ab7444564e6b49eee028",
+  "health": {
+    "http_status": 200,
+    "body": {
+      "code": 200,
+      "message": "Service is healthy",
+      "data": null
+    }
+  },
+  "ocr_file": {
+    "http_status": 200,
+    "body": {
+      "code": 200,
+      "message": "Success",
+      "data": "MtJe"
+    }
+  },
+  "ocr_base64": {
+    "http_status": 200,
+    "body": {
+      "code": 200,
+      "message": "Success",
+      "data": "MtJe"
+    }
+  },
+  "ocr_base64_urlencoded": {
+    "http_status": 400,
+    "body": {
+      "code": 400,
+      "message": "Invalid multipart form: request Content-Type isn't multipart/form-data",
+      "data": null
+    }
+  },
+  "ocr_missing": {
+    "http_status": 400,
+    "body": {
+      "code": 400,
+      "message": "Invalid multipart form: request Content-Type isn't multipart/form-data",
+      "data": null
+    }
+  },
+  "slide_missing": {
+    "http_status": 400,
+    "body": {
+      "code": 400,
+      "message": "Invalid multipart form: request Content-Type isn't multipart/form-data",
+      "data": null
+    }
+  },
+  "slide_success": {
+    "http_status": 200,
+    "body": {
+      "code": 200,
+      "message": "Success",
+      "data": {
+        "target": [
+          247,
+          0,
+          294,
+          155
+        ],
+        "target_y": 0
+      }
+    }
+  },
+  "slide_fixture_sha256": {
+    "target_file": "928b3f8c2e5db1df341263e942e3e035c8cff2c64a095df975c375958277b840",
+    "background_file": "60964e87c84582b79211bfc97b8ceb6d09157a90e9bf0accf6776d97396b7f4e"
+  }
+}
