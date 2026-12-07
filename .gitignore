@@ -1,0 +1,29 @@
+# Local IDE and agent configuration
+.idea/
+.vscode/
+.claude/
+.codex/
+.superpowers/
+
+# Build and runtime artifacts (provision models and native libraries separately)
+/release/
+*.exe
+*.dll
+*.onnx
+*.zip
+*.log
+*.test
+coverage.out
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+config.local.*
+*.pem
+*.key
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
