@@ -4,6 +4,11 @@ Qualification date: 2026-12-07. Scope: the Python qualification helper and
 downloaded Windows PDF CLI distribution only. This is not the parent OCR quality
 report or a claim that the Go production adapter/release packaging is complete.
 
+Stage update: the OCR-004 production Go native-text PDF adapter is documented in
+[the native PDF guide](deeptutor-ocr-native-pdf-api.md). This OCR-001 evidence
+remains a historical qualification snapshot; it is not the latest implementation
+status or release/NAS acceptance.
+
 ## Selection and Sources
 
 Selected single backend: Poppler Windows release **26.09.0-0**, upstream CLI

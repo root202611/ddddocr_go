@@ -186,7 +186,8 @@ def run_phase(executable, env, temp, phase, image_body, legacy_body, pdf_body, e
         validate_document(phase, "document_base64", base64_result, boxes=False)
         check(phase, "file and Base64 same text", file_result["text"] == base64_result["text"])
         check(phase, "file and Base64 same scores", [line["score"] for line in file_result["pages"][0]["lines"]] == [line["score"] for line in base64_result["pages"][0]["lines"]])
-        envelope(phase, "pdf", request(base, "/ocr/document", *pdf_body), 415)
+        native_pdf = envelope(phase, "pdf", request(base, "/ocr/document", *pdf_body), 200)
+        check(phase, "OCR-004 native PDF pages", native_pdf.get("page_count") == 2 and all(page.get("method") == "text_layer" for page in native_pdf.get("pages", [])))
         for path in ("/version", "/tika"):
             response = request(base, path)
             phase["requests"][path] = response
@@ -220,8 +221,8 @@ def run_phase(executable, env, temp, phase, image_body, legacy_body, pdf_body, e
 def main():
     report = {
         "schema_version": 1, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source_commit": "37d0302", "source_commit_provenance": "reviewed OCR-002 base; Git not invoked",
-        "source_scope": "working tree including OCR-003 version route and shared OCR-002 image service",
+        "source_commit": "51716c4", "source_commit_provenance": "reviewed OCR-003 base; Git not invoked",
+        "source_scope": "working tree including OCR-004 native PDF and shared image service",
         "scope": "local owned cmd/server processes, existing native ONNX models; dev Python driver only",
         "build_env": BUILD_ENV, "all_passed": False, "phases": [],
     }
@@ -237,7 +238,7 @@ def main():
         env = {key: value for key, value in os.environ.items() if not key.startswith("OCR_")}
         env.update(BUILD_ENV)
         env.update(OCR_MODEL_PATH=str(ROOT / "common_old.onnx"), OCR_CHARSET_PATH=str(ROOT / "common_old.charset.json"),
-                   ORT_LIB_PATH=str(ROOT / "onnxruntime.dll"), GIN_MODE="release")
+                   ORT_LIB_PATH=str(ROOT / "onnxruntime.dll"), OCR_PDF_BACKEND_PATH=str(ROOT / "tools/poppler"), GIN_MODE="release")
         report["fixture_sha256"] = hashlib.sha256(image).hexdigest()
         report["model_paths"] = model_paths
         temp_root = Path(os.environ["LOCALAPPDATA"]) / "Temp" if os.name == "nt" else Path(tempfile.gettempdir())

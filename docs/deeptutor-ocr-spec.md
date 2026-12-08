@@ -1,6 +1,6 @@
 # DeepTutor 多行中英文 OCR 需求与接口规格
 
-日期：2026-12-07，更新：2026-12-08。状态：OCR-001 本机选型、OCR-002 图片 JSON 与 OCR-003 Tika 图片链路已完成；PDF、发布与外部验收待实施。
+日期：2026-12-07，更新：2026-12-08。状态：OCR-001 至 OCR-004 已完成本机选型、图片及原生文字 PDF 的 JSON/Tika 链路；扫描/混合 PDF、发布与外部验收待实施。
 
 需求工单：[OCR-000](../issues/OCR-000-deeptutor-ocr.md)。实施计划：[计划](deeptutor-ocr-implementation-plan.md)。
 
@@ -151,7 +151,9 @@ ONNX Runtime 环境由应用统一初始化一次，先关闭所有模型会话�
 | `OCR_DOCUMENT_CONCURRENCY` | `1`，无等待队列，满额立即 429 |
 | `OCR_DOCUMENT_TIMEOUT_SECONDS` | `240`，覆盖服务端收取请求、解析和识别 |
 
-阶段约定：OCR-002 启用 PNG/JPEG 图片 JSON 链路，OCR-003 已开放 `/version`、`/tika` 图片链路，见 [协议说明](deeptutor-ocr-tika-image-api.md)。这两阶段不要求 PDF 工具，PDF 返回 415。上表 PDF 配置及依赖就绪要求在后续 PDF 工单落地，不将图片服务误报为完整 DeepTutor 对接已完成。
+阶段约定：OCR-002/003 分别交付 PNG/JPEG JSON 与 Tika 图片链路。OCR-004 已接入固定 PDF 后端，启用文档现在必填 `OCR_PDF_BACKEND_PATH`；有效原生文字且无栅格图的 PDF 可用，扫描/混合、无有效文字的非空页及 force PDF 暂整份 422，不能返回部分页。详见 [PDF 说明](deeptutor-ocr-native-pdf-api.md)，完整 DeepTutor 知识库验收仍未完成。
+
+原生文字 PDF 增加输出边界：工具调用最多 30 秒且受剩余任务期限约束，stdout/stderr 各最多 32 MiB，整份抽字最多 32 MiB/100000 行，超限 413；空白验证 PNG 最多 128 MiB 且不超过剩余临时预算。临时文件增长是轮询/退出后检查，不宣称 OS 磁盘硬配额。文字层保留行内空格/段落，仅移除 Poppler 末尾 form-feed 与一枚页结束 LF。
 
 图片实现还限制单个 float32 张量为 32M 元素（128 MiB），按最终缩放尺寸及识别输出估算预检；即使原图未超过像素上限，过大检测张量或极端长宽比仍可返回 413。`OCR_DOCUMENT_CONCURRENCY` 可设 1 至 4，不增加等待队列。
 

@@ -88,24 +88,13 @@ func (h *DocumentHandler) handleDocument(c *gin.Context, read func(*http.Request
 	}
 	request, err := read(c.Request, limits)
 	if err != nil {
-		if ctx.Err() != nil {
-			err = ctx.Err()
-		} else {
-			var timed net.Error
-			var tooLarge *http.MaxBytesError
-			if errors.As(err, &tooLarge) {
-				err = document.Fail(document.TooLarge, "", err)
-			} else if errors.As(err, &timed) && timed.Timeout() {
-				err = context.DeadlineExceeded
-			}
-		}
-		writeError(c, err)
+		writeError(c, documentRequestError(ctx, err))
 		return
 	}
 	// Do not detach native work: the job retains its slot until Parse returns.
 	result, err := job.Parse(request)
 	if err != nil {
-		writeError(c, err)
+		writeError(c, documentRequestError(ctx, err))
 		return
 	}
 	// Stop the upload callback before Close cancels its context; otherwise it
@@ -114,6 +103,26 @@ func (h *DocumentHandler) handleDocument(c *gin.Context, read func(*http.Request
 	job.Close()
 	// Native admission does not cover response transfer to a slow reader.
 	writeResult(result)
+}
+
+func documentRequestError(ctx context.Context, err error) error {
+	// A socket read deadline may cancel net/http's parent context before the
+	// Go context timer runs. An elapsed service budget is still a 504, not 408.
+	if deadline, ok := ctx.Deadline(); ok && !time.Now().Before(deadline) {
+		return context.DeadlineExceeded
+	}
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	var timed net.Error
+	var tooLarge *http.MaxBytesError
+	if errors.As(err, &tooLarge) {
+		return document.Fail(document.TooLarge, "", err)
+	}
+	if errors.As(err, &timed) && timed.Timeout() {
+		return context.DeadlineExceeded
+	}
+	return err
 }
 
 func writeDocumentResponse(c *gin.Context, code int, message string, data interface{}, budget time.Duration) {
@@ -239,6 +248,7 @@ func readDocumentRequest(r *http.Request, limits document.Limits) (document.Requ
 	if seen["file"] == seen["image"] || len(request.Data) == 0 {
 		return request, document.Fail(document.InvalidInput, "", nil)
 	}
+	request.ImageOnly = seen["image"]
 	if value, ok := fields["max_pages"]; ok {
 		pages, err := strconv.Atoi(value)
 		if err != nil || pages <= 0 || pages > limits.MaxPages {

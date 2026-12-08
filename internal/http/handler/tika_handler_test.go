@@ -16,6 +16,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -237,6 +238,30 @@ func TestTikaSlowTCPUploadDeadline(t *testing.T) {
 		}
 		time.Sleep(time.Millisecond)
 	}
+}
+
+type timeoutCanceledTikaBody struct{ cancel context.CancelFunc }
+
+func (b *timeoutCanceledTikaBody) Read([]byte) (int, error) {
+	// Hold the only P briefly so socket-side cancellation wins before the
+	// context timer callback, even though the job's deadline has already passed.
+	until := time.Now().Add(3 * time.Millisecond)
+	for time.Now().Before(until) {
+	}
+	b.cancel()
+	return 0, &net.DNSError{Err: "read deadline", IsTimeout: true}
+}
+func (*timeoutCanceledTikaBody) Close() error { return nil }
+
+func TestTikaElapsedDeadlineWinsSocketCancellation(t *testing.T) {
+	previous := runtime.GOMAXPROCS(1)
+	defer runtime.GOMAXPROCS(previous)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	l := documentLimits()
+	l.Timeout = time.Millisecond
+	req := httptest.NewRequest("PUT", "/tika", &timeoutCanceledTikaBody{cancel: cancel}).WithContext(ctx)
+	tikaResponse(t, tikaRouter(document.NewService(&documentEngine{}, l)), req, 504, "text/plain; charset=utf-8")
 }
 
 func TestTikaCancelDuringUpload(t *testing.T) {

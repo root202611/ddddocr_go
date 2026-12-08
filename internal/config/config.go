@@ -9,12 +9,14 @@ import (
 )
 
 type DocumentConfig struct {
-	Enabled      bool
-	DetModelPath string
-	RecModelPath string
-	KeysPath     string
-	Limits       document.Limits
-	Error        error
+	Enabled        bool
+	DetModelPath   string
+	RecModelPath   string
+	KeysPath       string
+	PDFBackendPath string
+	PDFOptions     document.PDFOptions
+	Limits         document.Limits
+	Error          error
 }
 
 type Config struct {
@@ -56,7 +58,7 @@ func Load() Config {
 }
 
 func loadDocument() DocumentConfig {
-	d := DocumentConfig{Limits: document.DefaultLimits(), DetModelPath: os.Getenv("OCR_DET_MODEL_PATH"), RecModelPath: os.Getenv("OCR_REC_MODEL_PATH"), KeysPath: os.Getenv("OCR_KEYS_PATH")}
+	d := DocumentConfig{Limits: document.DefaultLimits(), PDFOptions: document.DefaultPDFOptions(), PDFBackendPath: os.Getenv("OCR_PDF_BACKEND_PATH"), DetModelPath: os.Getenv("OCR_DET_MODEL_PATH"), RecModelPath: os.Getenv("OCR_REC_MODEL_PATH"), KeysPath: os.Getenv("OCR_KEYS_PATH")}
 	if raw := os.Getenv("OCR_DOCUMENT_ENABLED"); raw != "" {
 		enabled, err := strconv.ParseBool(raw)
 		if err != nil {
@@ -68,8 +70,8 @@ func loadDocument() DocumentConfig {
 	if !d.Enabled {
 		return d
 	}
-	if d.DetModelPath == "" || d.RecModelPath == "" || d.KeysPath == "" {
-		d.Error = fmt.Errorf("document detector, recognizer and dictionary paths are required")
+	if d.DetModelPath == "" || d.RecModelPath == "" || d.KeysPath == "" || d.PDFBackendPath == "" {
+		d.Error = fmt.Errorf("document detector, recognizer, dictionary and PDF backend paths are required")
 		return d
 	}
 	readLimit := func(name string, fallback, maxValue int64) int64 {
@@ -90,6 +92,18 @@ func loadDocument() DocumentConfig {
 	d.Limits.MaxPages = int(readLimit("OCR_MAX_PAGES", int64(d.Limits.MaxPages), 20))
 	d.Limits.Concurrency = int(readLimit("OCR_DOCUMENT_CONCURRENCY", int64(d.Limits.Concurrency), 4))
 	d.Limits.Timeout = time.Duration(readLimit("OCR_DOCUMENT_TIMEOUT_SECONDS", int64(d.Limits.Timeout/time.Second), 240)) * time.Second
+	d.PDFOptions.DPI = int(readLimit("OCR_PDF_DPI", 200, 300))
+	if d.PDFOptions.DPI < 100 {
+		d.Error = fmt.Errorf("invalid OCR_PDF_DPI (must be 100..300)")
+	}
+	d.PDFOptions.MaxTempBytes = readLimit("OCR_MAX_TEMP_BYTES", 256<<20, 256<<20)
+	if mode := os.Getenv("OCR_PDF_MODE"); mode != "" {
+		if mode != "auto" && mode != "force" {
+			d.Error = fmt.Errorf("invalid OCR_PDF_MODE")
+		} else {
+			d.PDFOptions.Mode = mode
+		}
+	}
 	if d.Limits.MaxRequestBytes < d.Limits.MaxFileBytes {
 		d.Error = fmt.Errorf("OCR_MAX_REQUEST_BYTES must cover OCR_MAX_FILE_BYTES")
 	}

@@ -2,6 +2,7 @@ package document
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"image"
 	"time"
@@ -11,9 +12,24 @@ type Point [2]float64
 type Box [4]Point
 
 type Line struct {
-	Text  string   `json:"text"`
-	Box   *Box     `json:"box,omitempty"`
-	Score *float64 `json:"score"`
+	Text       string   `json:"text"`
+	Box        *Box     `json:"box,omitempty"`
+	Score      *float64 `json:"score"`
+	includeBox bool
+}
+
+func (l Line) MarshalJSON() ([]byte, error) {
+	if l.Box != nil || l.includeBox {
+		return json.Marshal(struct {
+			Text  string   `json:"text"`
+			Box   *Box     `json:"box"`
+			Score *float64 `json:"score"`
+		}{l.Text, l.Box, l.Score})
+	}
+	return json.Marshal(struct {
+		Text  string   `json:"text"`
+		Score *float64 `json:"score"`
+	}{l.Text, l.Score})
 }
 
 type Page struct {
@@ -39,6 +55,7 @@ type Request struct {
 	ReturnBoxes bool
 	MaxPages    int
 	OCRMode     string
+	ImageOnly   bool
 }
 
 type Limits struct {

@@ -1,6 +1,6 @@
 # DeepTutor OCR 本地工单
 
-此目录是本功能的工单记录位置，采用本地 Markdown，不创建远程工单。创建日期：2026-12-07，更新：2026-12-08。OCR-001 至 OCR-003 已完成本机选型和图片 JSON/Tika 链路，OCR-004 可开工，其余实施单等待前置依赖。
+此目录是本功能的工单记录位置，采用本地 Markdown，不创建远程工单。创建日期：2026-12-07，更新：2026-12-08。OCR-001 至 OCR-004 已完成本机选型、图片与原生文字 PDF 的 JSON/Tika 链路，OCR-005 可开工，其余实施单等待前置依赖。
 
 规格：[docs/deeptutor-ocr-spec.md](../docs/deeptutor-ocr-spec.md)。计划：[docs/deeptutor-ocr-implementation-plan.md](../docs/deeptutor-ocr-implementation-plan.md)。
 
@@ -10,8 +10,8 @@
 | OCR-001 | [模型、PDF 工具与样例验证](OCR-001-qualification.md) | done | completed | 无 |
 | OCR-002 | [图片多行识别 JSON 链路](OCR-002-image-document-api.md) | done | completed | 无（OCR-001 已完成） |
 | OCR-003 | [Tika 图片 Markdown 链路](OCR-003-tika-image-adapter.md) | done | completed | 无（OCR-002 已完成） |
-| OCR-004 | [原生文字 PDF 链路](OCR-004-native-pdf.md) | ready | ready-for-agent | 无（OCR-003 已完成） |
-| OCR-005 | [扫描及混合 PDF 链路](OCR-005-scanned-mixed-pdf.md) | blocked | dependency-blocked | OCR-004 |
+| OCR-004 | [原生文字 PDF 链路](OCR-004-native-pdf.md) | done | completed | 无（OCR-003 已完成） |
+| OCR-005 | [扫描及混合 PDF 链路](OCR-005-scanned-mixed-pdf.md) | ready | ready-for-agent | 无（OCR-004 已完成） |
 | OCR-006 | [异常与资源稳定性](OCR-006-resource-controls.md) | blocked | dependency-blocked | OCR-005 |
 | OCR-007 | [Windows 可分发包](OCR-007-windows-release.md) | blocked | dependency-blocked | OCR-006 |
 | OCR-008 | [目标机和 DeepTutor 验收](OCR-008-deeptutor-acceptance.md) | blocked | dependency-blocked | OCR-007 |

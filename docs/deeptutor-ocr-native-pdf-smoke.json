@@ -1,0 +1,2728 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-08T01:35:55.374342+00:00",
+  "source_commit": "51716c4",
+  "source_commit_provenance": "supplied approved OCR-003 base; Git not invoked",
+  "source_scope": "working tree including parallel OCR-004 service/config/HTTP/native backend changes",
+  "scope": "actual local cmd/server native-text PDF JSON and Tika protocol checks",
+  "not_claimed": [
+    "scanned or mixed PDF OCR support",
+    "full PDF acceptance",
+    "NAS or real DeepTutor acceptance",
+    "OCR corpus quality",
+    "clean-machine release packaging"
+  ],
+  "build_env": {
+    "GOTOOLCHAIN": "auto",
+    "GOSUMDB": "sum.golang.org",
+    "CGO_ENABLED": "1",
+    "GOFLAGS": "-buildvcs=false -ldflags=-linkmode=internal"
+  },
+  "pdf_config": {
+    "OCR_PDF_BACKEND_PATH": "D:\\GoP\\ocr_api\\tools\\poppler",
+    "OCR_PDF_DPI": "200",
+    "OCR_PDF_MODE": "auto",
+    "OCR_MAX_TEMP_BYTES": "268435456"
+  },
+  "client_retries": 0,
+  "startup_health_polling_only": true,
+  "all_passed": true,
+  "phases": [
+    {
+      "name": "disabled",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 547.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-47ba459fe0da464cbcadd34b35cd336e"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "native_document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 31.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-239a1adf8012472bb5ecb0419e922338"
+          },
+          "request_body_bytes": 19069
+        },
+        "native_tika_unavailable": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 47.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 18871
+        },
+        "image_document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-6cc719195f4c4b9cb31298130ca424ec"
+          },
+          "request_body_bytes": 40763
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pdf_config": {
+        "OCR_PDF_BACKEND_PATH": "D:\\GoP\\ocr_api\\tools\\poppler",
+        "OCR_PDF_DPI": "200",
+        "OCR_PDF_MODE": "auto",
+        "OCR_MAX_TEMP_BYTES": "268435456"
+      },
+      "pid": 16736,
+      "loopback_port": 8404,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr JSON media type",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr nonempty message",
+          "passed": true
+        },
+        {
+          "name": "old OCR unchanged MtJe baseline",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version short error",
+          "passed": true
+        },
+        {
+          "name": "version no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable JSON media type",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable envelope code",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable nonempty message",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable content type",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable short error",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable JSON media type",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable envelope code",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable nonempty message",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [],
+      "document_ready_logged": false
+    },
+    {
+      "name": "missing_pdf_backend",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 641.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-6663f7db41f346cba13d5707a3456ca9"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "native_document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-100d96bf28734e72a7201c18735ccfa6"
+          },
+          "request_body_bytes": 19069
+        },
+        "native_tika_unavailable": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 31.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 18871
+        },
+        "image_document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-aea5b6f628b9410083db20859e410ddb"
+          },
+          "request_body_bytes": 40763
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pdf_config": {
+        "OCR_PDF_BACKEND_PATH": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr-native-pdf-smoke-6dpg3hp_\\smoke-missing-pdf-backend",
+        "OCR_PDF_DPI": "200",
+        "OCR_PDF_MODE": "auto",
+        "OCR_MAX_TEMP_BYTES": "268435456"
+      },
+      "pid": 33952,
+      "loopback_port": 8425,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr JSON media type",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr nonempty message",
+          "passed": true
+        },
+        {
+          "name": "old OCR unchanged MtJe baseline",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version short error",
+          "passed": true
+        },
+        {
+          "name": "version no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable JSON media type",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable envelope code",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable nonempty message",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable content type",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable short error",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable JSON media type",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable envelope code",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable nonempty message",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "startup records concrete PDF failure cause",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [
+        "2026/12/08 09:36:08 document OCR unavailable: PDF backend \"C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\"; cause=\"PDF tools unavailable: locate Poppler under \\\"C:\\\\\\\\Users\\\\\\\\Qiu\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\\\\\smoke-missing-pdf-backend\\\": GetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\\\\Library\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.: GetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr-native-pdf-smoke-6dpg3hp_\\\\smoke-missing-pdf-backend\\\\Library\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.\""
+      ],
+      "document_ready_logged": false
+    },
+    {
+      "name": "enabled",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 516.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-76c4024a08de49bc8115ee43240b4e52"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "4.0.0-ocr-api",
+          "body_bytes": 13,
+          "body_sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "has_utf8_bom": false,
+          "duration_ms": 47.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "native_boxes_true": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"校园的小花园里，几株薄荷正在长出新叶。\\nStudents measure each plant before the morning lesson.\\n把日期和高度写在同一张表格中，便于比较。\\n\\n阅读地图时，先找到方向标和比例尺。\\nThe blue line marks a river near the science museum.\\n沿着河岸向东走，过桥后就能看见图书馆。\",\"markdown\":\"## Page 1\\n\\n校园的小花园里，几株薄荷正在长出新叶。\\nStudents measure each plant before the morning lesson.\\n把日期和高度写在同一张表格中，便于比较。\\n\\n## Page 2\\n\\n阅读地图时，先找到方向标和比例尺。\\nThe blue line marks a river near the science museum.\\n沿着河岸向东走，过桥后就能看见图书馆。\",\"page_count\":2,\"elapsed_ms\":895,\"pages\":[{\"page\":1,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"校园的小花园里，几株薄荷正在长出新叶。\\nStudents measure each plant before the morning lesson.\\n把日期和高度写在同一张表格中，便于比较。\",\"lines\":[{\"text\":\"校园的小花园里，几株薄荷正在长出新叶。\",\"box\":null,\"score\":null},{\"text\":\"Students measure each plant before the morning lesson.\",\"box\":null,\"score\":null},{\"text\":\"把日期和高度写在同一张表格中，便于比较。\",\"box\":null,\"score\":null}]},{\"page\":2,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"阅读地图时，先找到方向标和比例尺。\\nThe blue line marks a river near the science museum.\\n沿着河岸向东走，过桥后就能看见图书馆。\",\"lines\":[{\"text\":\"阅读地图时，先找到方向标和比例尺。\",\"box\":null,\"score\":null},{\"text\":\"The blue line marks a river near the science museum.\",\"box\":null,\"score\":null},{\"text\":\"沿着河岸向东走，过桥后就能看见图书馆。\",\"box\":null,\"score\":null}]}]}}",
+          "body_bytes": 1863,
+          "body_sha256": "5c793e6e9a16100f9e02792b7723a3936e3383b08e4dbd31ba17dee9596e211d",
+          "has_utf8_bom": false,
+          "duration_ms": 922.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-7db04890f23446769195f7eedd5269e4"
+          },
+          "request_body_bytes": 19177
+        },
+        "native_boxes_true_tika_rfc5987_chinese": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。\n\n## Page 2\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "body_bytes": 359,
+          "body_sha256": "d62160fcead61e973ec39c9510b7041cb6caba856002dcc46687b8f27163c430",
+          "has_utf8_bom": false,
+          "duration_ms": 688.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 18871
+        },
+        "native_boxes_false": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"校园的小花园里，几株薄荷正在长出新叶。\\nStudents measure each plant before the morning lesson.\\n把日期和高度写在同一张表格中，便于比较。\\n\\n阅读地图时，先找到方向标和比例尺。\\nThe blue line marks a river near the science museum.\\n沿着河岸向东走，过桥后就能看见图书馆。\",\"markdown\":\"## Page 1\\n\\n校园的小花园里，几株薄荷正在长出新叶。\\nStudents measure each plant before the morning lesson.\\n把日期和高度写在同一张表格中，便于比较。\\n\\n## Page 2\\n\\n阅读地图时，先找到方向标和比例尺。\\nThe blue line marks a river near the science museum.\\n沿着河岸向东走，过桥后就能看见图书馆。\",\"page_count\":2,\"elapsed_ms\":709,\"pages\":[{\"page\":1,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"校园的小花园里，几株薄荷正在长出新叶。\\nStudents measure each plant before the morning lesson.\\n把日期和高度写在同一张表格中，便于比较。\",\"lines\":[{\"text\":\"校园的小花园里，几株薄荷正在长出新叶。\",\"score\":null},{\"text\":\"Students measure each plant before the morning lesson.\",\"score\":null},{\"text\":\"把日期和高度写在同一张表格中，便于比较。\",\"score\":null}]},{\"page\":2,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"阅读地图时，先找到方向标和比例尺。\\nThe blue line marks a river near the science museum.\\n沿着河岸向东走，过桥后就能看见图书馆。\",\"lines\":[{\"text\":\"阅读地图时，先找到方向标和比例尺。\",\"score\":null},{\"text\":\"The blue line marks a river near the science museum.\",\"score\":null},{\"text\":\"沿着河岸向东走，过桥后就能看见图书馆。\",\"score\":null}]}]}}",
+          "body_bytes": 1797,
+          "body_sha256": "a95ecf5617536ced070f4b8006549a05f671915b83a58b87d22223d370fb3263",
+          "has_utf8_bom": false,
+          "duration_ms": 718.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-11aaf39ba19e475ea16b68405c1222a4"
+          },
+          "request_body_bytes": 19178
+        },
+        "native_boxes_false_tika_rfc5987_chinese": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。\n\n## Page 2\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "body_bytes": 359,
+          "body_sha256": "d62160fcead61e973ec39c9510b7041cb6caba856002dcc46687b8f27163c430",
+          "has_utf8_bom": false,
+          "duration_ms": 641.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 18871
+        },
+        "ascii_blank_middle": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"Hello one\\n\\n\\n\\nHello three\",\"markdown\":\"## Page 1\\n\\nHello one\\n\\n## Page 2\\n\\n## Page 3\\n\\nHello three\",\"page_count\":3,\"elapsed_ms\":988,\"pages\":[{\"page\":1,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"Hello one\",\"lines\":[{\"text\":\"Hello one\",\"box\":null,\"score\":null}]},{\"page\":2,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"\",\"lines\":[]},{\"page\":3,\"width\":1778,\"height\":500,\"method\":\"text_layer\",\"text\":\"Hello three\",\"lines\":[{\"text\":\"Hello three\",\"box\":null,\"score\":null}]}]}}",
+          "body_bytes": 548,
+          "body_sha256": "6541d0ff0ad5771cea6cf58b75c18c8e18625142c316de82aaaa5e5695ab4da3",
+          "has_utf8_bom": false,
+          "duration_ms": 1000.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-4845cc7d058b4e0dac927e61fd224055"
+          },
+          "request_body_bytes": 1382
+        },
+        "ascii_blank_middle_tika_rfc5987_chinese": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\nHello one\n\n## Page 2\n\n## Page 3\n\nHello three",
+          "body_bytes": 55,
+          "body_sha256": "aa04f1d39201c9c66a489814110c43dd625c3870a957c119fffce8f8088b6c13",
+          "has_utf8_bom": false,
+          "duration_ms": 1203.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 1076
+        },
+        "scanned_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 344.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-d3103c77f4174703ad7a641877d78d40"
+          },
+          "request_body_bytes": 31260
+        },
+        "scanned_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 437.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 31061
+        },
+        "same_page_mixed_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 360.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-db02175a8063434ca7a1759dca53600a"
+          },
+          "request_body_bytes": 43501
+        },
+        "same_page_mixed_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 328.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 43294
+        },
+        "mixed_pages_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 328.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-6d3e96f4608b40b7992c1ada39285a2e"
+          },
+          "request_body_bytes": 37165
+        },
+        "mixed_pages_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 391.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 36962
+        },
+        "blank_page_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 406.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-6c864543121d450eb07fbfb15344e0fc"
+          },
+          "request_body_bytes": 45008
+        },
+        "blank_page_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 359.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 44806
+        },
+        "encrypted_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 172.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-31cb86bbe70c421385ff37b7e473ac4f"
+          },
+          "request_body_bytes": 14521
+        },
+        "encrypted_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 141.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 14320
+        },
+        "corrupt_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 125.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-47d04aad25994844b9393731830dfa55"
+          },
+          "request_body_bytes": 304
+        },
+        "corrupt_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 109.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 105
+        },
+        "empty_password_encrypted_json": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 125.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-e7537a9a15b9440485b7f32f045b1340"
+          },
+          "request_body_bytes": 1776
+        },
+        "empty_password_encrypted_tika": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 141.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 1560
+        },
+        "max_pages_one": {
+          "http_status": 413,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":413,\"message\":\"Document request exceeds size limits\",\"data\":null}",
+          "body_bytes": 73,
+          "body_sha256": "1cd1454b95a50667303b644c4fcbd656c768758321d848d0681f6add8d173900",
+          "has_utf8_bom": false,
+          "duration_ms": 156.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-640570fe13fe40b69c74843d719d7a94"
+          },
+          "request_body_bytes": 19166
+        },
+        "force_pdf": {
+          "http_status": 422,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":422,\"message\":\"Document could not be processed\",\"data\":null}",
+          "body_bytes": 68,
+          "body_sha256": "30e7595682169cbc6f9c350364b1ed296131595e96680a48dd5eccf8d2387f31",
+          "has_utf8_bom": false,
+          "duration_ms": 391.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-f2e0e606f70d40019b3910040b75a7dc"
+          },
+          "request_body_bytes": 19169
+        },
+        "base64_image_field_rejects_pdf": {
+          "http_status": 415,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":415,\"message\":\"Unsupported document format\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "ae965d92d72e49076f0e52998ce5e1fd67a25c7f9dd641965970ba0200a31e18",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          "request_body_bytes": 26292
+        },
+        "document_png": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"markdown\":\"## Page 1\\n\\n观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"page_count\":1,\"elapsed_ms\":2199,\"pages\":[{\"page\":1,\"width\":1280,\"height\":360,\"method\":\"ocr\",\"text\":\"观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"lines\":[{\"text\":\"观察日记 Field notes:今天的天空格外明亮。\",\"box\":[[59,50],[762,50],[762,98],[59,98]],\"score\":0.96269},{\"text\":\"We planted three seeds，然后给花盆浇了水。\",\"box\":[[59,139],[794,138],[794,187],[59,188]],\"score\":0.98711},{\"text\":\"下周再测量高度，并写下每一天的变化。\",\"box\":[[60,229],[690,230],[690,279],[59,277]],\"score\":0.99974}]}]}}",
+          "body_bytes": 1067,
+          "body_sha256": "81a2c49b613171d7df56f931895c009a56eaba130a1f691628c77611ca53a8cd",
+          "has_utf8_bom": false,
+          "duration_ms": 2203.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-86eb4457d1614b22979bd4c420e8bf86"
+          },
+          "request_body_bytes": 40866
+        },
+        "tika_png": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "body_bytes": 174,
+          "body_sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "has_utf8_bom": false,
+          "duration_ms": 1438.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 40566
+        },
+        "document_jpeg": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"午后的阅读角很安静，每个人都在认真翻书。\\nThe story begins with a walk through the woods.\\n读完这一页，请用自己的话描述主人公。\",\"markdown\":\"## Page 1\\n\\n午后的阅读角很安静，每个人都在认真翻书。\\nThe story begins with a walk through the woods.\\n读完这一页，请用自己的话描述主人公。\",\"page_count\":1,\"elapsed_ms\":1572,\"pages\":[{\"page\":1,\"width\":1280,\"height\":360,\"method\":\"ocr\",\"text\":\"午后的阅读角很安静，每个人都在认真翻书。\\nThe story begins with a walk through the woods.\\n读完这一页，请用自己的话描述主人公。\",\"lines\":[{\"text\":\"午后的阅读角很安静，每个人都在认真翻书。\",\"box\":[[60,50],[761,50],[761,98],[60,98]],\"score\":0.99961},{\"text\":\"The story begins with a walk through the woods.\",\"box\":[[58,137],[909,138],[909,189],[58,188]],\"score\":0.9745},{\"text\":\"读完这一页，请用自己的话描述主人公。\",\"box\":[[57,228],[691,231],[691,281],[57,278]],\"score\":0.99788}]}]}}",
+          "body_bytes": 1066,
+          "body_sha256": "21fe4b9d76ec63398f8f8d5623aad3114b85032d7b2b4efe4f4800d92180933f",
+          "has_utf8_bom": false,
+          "duration_ms": 1578.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-b2319e2959304735b106b379eb080fc8"
+          },
+          "request_body_bytes": 48049
+        },
+        "tika_jpeg": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "body_bytes": 174,
+          "body_sha256": "77de4abe07a8e9ebccaeab04d2c468dcbc07c7afeeff2dece6f86a96043be3ba",
+          "has_utf8_bom": false,
+          "duration_ms": 1328.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 47745
+        },
+        "version_after_errors": {
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "4.0.0-ocr-api",
+          "body_bytes": 13,
+          "body_sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pdf_config": {
+        "OCR_PDF_BACKEND_PATH": "D:\\GoP\\ocr_api\\tools\\poppler",
+        "OCR_PDF_DPI": "200",
+        "OCR_PDF_MODE": "auto",
+        "OCR_MAX_TEMP_BYTES": "268435456"
+      },
+      "pid": 30156,
+      "loopback_port": 8432,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr JSON media type",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr nonempty message",
+          "passed": true
+        },
+        {
+          "name": "old OCR unchanged MtJe baseline",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version exact protocol version",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true JSON media type",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true envelope code",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true nonempty message",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true result object",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true complete page count",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 ordered number",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 native method",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 reference line count",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 1 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 1 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 1 null box",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 1 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 2 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 2 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 2 null box",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 2 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 3 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 3 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 3 null box",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 1 line 3 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 ordered number",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 native method",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 reference line count",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 1 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 1 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 1 null box",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 1 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 2 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 2 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 2 null box",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 2 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 3 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 3 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 3 null box",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true page 2 line 3 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true exact text in page order separated by blank line",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true exact Markdown headings, text and spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true valid measured elapsed time",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true_tika_rfc5987_chinese HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true_tika_rfc5987_chinese content type",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true_tika_rfc5987_chinese no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true_tika_rfc5987_chinese nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true_tika_rfc5987_chinese not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_true Tika byte-exact JSON Markdown",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false JSON media type",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false envelope code",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false nonempty message",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false result object",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false complete page count",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 ordered number",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 native method",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 reference line count",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 1 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 1 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 1 box omitted",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 1 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 2 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 2 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 2 box omitted",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 2 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 3 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 3 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 3 box omitted",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 1 line 3 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 ordered number",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 native method",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 reference line count",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 1 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 1 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 1 box omitted",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 1 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 2 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 2 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 2 box omitted",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 2 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 3 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 3 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 3 box omitted",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false page 2 line 3 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false exact text in page order separated by blank line",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false exact Markdown headings, text and spaces",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false valid measured elapsed time",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false_tika_rfc5987_chinese HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false_tika_rfc5987_chinese content type",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false_tika_rfc5987_chinese no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false_tika_rfc5987_chinese nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false_tika_rfc5987_chinese not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "native_boxes_false Tika byte-exact JSON Markdown",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle HTTP status",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle JSON media type",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle envelope code",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle nonempty message",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle result object",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle complete page count",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 ordered number",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 native method",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 reference line count",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 line 1 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 line 1 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 line 1 null box",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 1 line 1 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 2 ordered number",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 2 native method",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 2 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 2 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 2 reference line count",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 2 truly empty preserved page",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 ordered number",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 native method",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 200 DPI dimensions ceil(points*dpi/72)",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 exact reference text, only terminal LF allowed",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 reference line count",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 line 1 exact text including English spaces",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 line 1 explicit null score",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 line 1 null box",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle page 3 line 1 exact line keys",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle exact text in page order separated by blank line",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle exact Markdown headings, text and spaces",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle valid measured elapsed time",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle_tika_rfc5987_chinese HTTP status",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle_tika_rfc5987_chinese content type",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle_tika_rfc5987_chinese no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle_tika_rfc5987_chinese nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle_tika_rfc5987_chinese not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "ascii_blank_middle Tika byte-exact JSON Markdown",
+          "passed": true
+        },
+        {
+          "name": "scanned_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "scanned_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "scanned_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "scanned_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "scanned_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "scanned_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika content type",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika short error",
+          "passed": true
+        },
+        {
+          "name": "scanned_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika content type",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika short error",
+          "passed": true
+        },
+        {
+          "name": "same_page_mixed_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika content type",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika short error",
+          "passed": true
+        },
+        {
+          "name": "mixed_pages_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "blank_page_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "blank_page_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "blank_page_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "blank_page_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "blank_page_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "blank_page_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika content type",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika short error",
+          "passed": true
+        },
+        {
+          "name": "blank_page_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "encrypted_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "encrypted_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "encrypted_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "encrypted_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "encrypted_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "encrypted_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika content type",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika short error",
+          "passed": true
+        },
+        {
+          "name": "encrypted_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "corrupt_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "corrupt_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "corrupt_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "corrupt_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "corrupt_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "corrupt_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika content type",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika short error",
+          "passed": true
+        },
+        {
+          "name": "corrupt_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_json HTTP status",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_json JSON media type",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_json envelope code",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_json nonempty message",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_json entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_json safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika HTTP status",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika content type",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika short error",
+          "passed": true
+        },
+        {
+          "name": "empty_password_encrypted_tika no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "max_pages_one HTTP status",
+          "passed": true
+        },
+        {
+          "name": "max_pages_one JSON media type",
+          "passed": true
+        },
+        {
+          "name": "max_pages_one envelope code",
+          "passed": true
+        },
+        {
+          "name": "max_pages_one nonempty message",
+          "passed": true
+        },
+        {
+          "name": "max_pages_one entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "max_pages_one safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "force_pdf HTTP status",
+          "passed": true
+        },
+        {
+          "name": "force_pdf JSON media type",
+          "passed": true
+        },
+        {
+          "name": "force_pdf envelope code",
+          "passed": true
+        },
+        {
+          "name": "force_pdf nonempty message",
+          "passed": true
+        },
+        {
+          "name": "force_pdf entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "force_pdf safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "base64_image_field_rejects_pdf HTTP status",
+          "passed": true
+        },
+        {
+          "name": "base64_image_field_rejects_pdf JSON media type",
+          "passed": true
+        },
+        {
+          "name": "base64_image_field_rejects_pdf envelope code",
+          "passed": true
+        },
+        {
+          "name": "base64_image_field_rejects_pdf nonempty message",
+          "passed": true
+        },
+        {
+          "name": "base64_image_field_rejects_pdf entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "base64_image_field_rejects_pdf safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "document_png HTTP status",
+          "passed": true
+        },
+        {
+          "name": "document_png JSON media type",
+          "passed": true
+        },
+        {
+          "name": "document_png envelope code",
+          "passed": true
+        },
+        {
+          "name": "document_png nonempty message",
+          "passed": true
+        },
+        {
+          "name": "document_png result object",
+          "passed": true
+        },
+        {
+          "name": "document_png single image page",
+          "passed": true
+        },
+        {
+          "name": "document_png three recognized lines",
+          "passed": true
+        },
+        {
+          "name": "document_png page metadata",
+          "passed": true
+        },
+        {
+          "name": "document_png line 0 real score",
+          "passed": true
+        },
+        {
+          "name": "document_png line 0 text",
+          "passed": true
+        },
+        {
+          "name": "document_png line 0 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_png line 1 real score",
+          "passed": true
+        },
+        {
+          "name": "document_png line 1 text",
+          "passed": true
+        },
+        {
+          "name": "document_png line 1 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_png line 2 real score",
+          "passed": true
+        },
+        {
+          "name": "document_png line 2 text",
+          "passed": true
+        },
+        {
+          "name": "document_png line 2 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_png preserves multiline text",
+          "passed": true
+        },
+        {
+          "name": "document_png markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_png HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_png content type",
+          "passed": true
+        },
+        {
+          "name": "tika_png no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_png nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_png not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "png unchanged image JSON/Tika Markdown",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg HTTP status",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg JSON media type",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg envelope code",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg nonempty message",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg result object",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg single image page",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg three recognized lines",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg page metadata",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 0 real score",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 0 text",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 0 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 1 real score",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 1 text",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 1 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 2 real score",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 2 text",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg line 2 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg preserves multiline text",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg content type",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "jpeg unchanged image JSON/Tika Markdown",
+          "passed": true
+        },
+        {
+          "name": "version_after_errors HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version_after_errors content type",
+          "passed": true
+        },
+        {
+          "name": "version_after_errors no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version_after_errors nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version_after_errors not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version_after_errors exact protocol version",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "key_counts": {
+        "native_boxes_true": {
+          "result": 5,
+          "pages": 2,
+          "page_keys": [
+            6,
+            6
+          ],
+          "line_keys": [
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "scores_null": 6,
+          "boxes_null": 6,
+          "boxes_omitted": 0
+        },
+        "native_boxes_false": {
+          "result": 5,
+          "pages": 2,
+          "page_keys": [
+            6,
+            6
+          ],
+          "line_keys": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "scores_null": 6,
+          "boxes_null": 0,
+          "boxes_omitted": 6
+        },
+        "ascii_blank_middle": {
+          "result": 5,
+          "pages": 3,
+          "page_keys": [
+            6,
+            6,
+            6
+          ],
+          "line_keys": [
+            [
+              3
+            ],
+            [],
+            [
+              3
+            ]
+          ],
+          "scores_null": 2,
+          "boxes_null": 2,
+          "boxes_omitted": 0
+        },
+        "document_png": {
+          "result": 5,
+          "page": 6,
+          "lines": 3,
+          "line_keys": [
+            3,
+            3,
+            3
+          ],
+          "scores": 3,
+          "boxes": 3
+        },
+        "document_jpeg": {
+          "result": 5,
+          "page": 6,
+          "lines": 3,
+          "line_keys": [
+            3,
+            3,
+            3
+          ],
+          "scores": 3,
+          "boxes": 3
+        }
+      },
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [],
+      "document_ready_logged": true
+    },
+    {
+      "name": "invalid_pdf_dpi",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 563.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-ceb5a5d5daa64c709ff72bea83283b6f"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "native_document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-85bdec40a32e4055ac753b46b4f05ed1"
+          },
+          "request_body_bytes": 19069
+        },
+        "native_tika_unavailable": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/pdf",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.pdf"
+          },
+          "request_body_bytes": 18871
+        },
+        "image_document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-8855ddf8da8146a7a32f80486cda7386"
+          },
+          "request_body_bytes": 40763
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pdf_config": {
+        "OCR_PDF_BACKEND_PATH": "D:\\GoP\\ocr_api\\tools\\poppler",
+        "OCR_PDF_DPI": "99",
+        "OCR_PDF_MODE": "auto",
+        "OCR_MAX_TEMP_BYTES": "268435456"
+      },
+      "pid": 25668,
+      "loopback_port": 8505,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr JSON media type",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_ocr nonempty message",
+          "passed": true
+        },
+        {
+          "name": "old OCR unchanged MtJe baseline",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version short error",
+          "passed": true
+        },
+        {
+          "name": "version no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable JSON media type",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable envelope code",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable nonempty message",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "native_document_unavailable safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable content type",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable short error",
+          "passed": true
+        },
+        {
+          "name": "native_tika_unavailable no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable JSON media type",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable envelope code",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable nonempty message",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable entire document fails, no partial data",
+          "passed": true
+        },
+        {
+          "name": "image_document_unavailable safe short diagnostic",
+          "passed": true
+        },
+        {
+          "name": "startup records concrete PDF failure cause",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [
+        "2026/12/08 09:36:26 document OCR unavailable: invalid OCR_PDF_DPI (must be 100..300)"
+      ],
+      "document_ready_logged": false
+    }
+  ],
+  "generated_pdf": {
+    "source": "stdlib in-memory proper xref, no fixture write",
+    "page_texts": [
+      "Hello one",
+      "",
+      "Hello three"
+    ],
+    "page_points": [
+      640,
+      180
+    ]
+  },
+  "empty_password_encrypted": {
+    "status": "included",
+    "source": "preinstalled dev-only pypdf, in-memory"
+  },
+  "fixture_sha256": {
+    "native_text": "8fd78146d70a8d2fcbb404099fc235391929b995925ee0dc3c0a2044a712a8c7",
+    "scanned": "6175ea5ea2fe9f4f14c4bd889d6daf468f2ae829f6062f8fc64ffc5aa2e53e1a",
+    "same_page_mixed": "a32bb094e7d88e5ce4332fb8f6e0924eb4580829b70beb8f7c9c632926412deb",
+    "mixed_pages": "3ce31a2cf6a2e4aec7da43446f62afe7cc969112d3da9e5c20f2f3e89afe74b6",
+    "blank_page": "90c494c15dc8f996b8db1bd9bf635b483b8611bc8fd834646419cf68e4c23f0b",
+    "encrypted": "44dc2ed001bcc1b1898e4e486b6dc2a07bd54566264b98ce931075a6de876b21",
+    "corrupt": "203dbcade785eabfee03208197ac9cdbe2f779e2d7432ded070a68d9b7e1dfae",
+    "png": "2ad0f23246861c0ab9e5462150aa4d8fa008b1ad975cd055f0bd46e418b663dc",
+    "jpeg": "a2c8047e9264e1142472e30423f87068a53de2feb2d1839f9dd6679cbe240d45",
+    "legacy": "236c30f5b9158082543a366ad067e01ed16df258ea28ee8d6f6754375ec3210b",
+    "ascii_blank_middle": "1aea0527d191060cb4a1106e7ee0e126da5a74107a6095ef8def4dc171162285",
+    "empty_password_encrypted": "6cd09a35122c9144d6f8b5761ffecb78b048a565588b179536207c10c9d5309e"
+  },
+  "build_output_drive": "C:",
+  "build_exit_code": 0,
+  "binary_sha256": "1049946163abcfbfac002b9b53afaabc327e7197c8c805a21c5e8e5c6f66f81c",
+  "temporary_directory_removed": true,
+  "checks_total": 424,
+  "checks_failed": 0,
+  "finished_utc": "2026-12-08T01:36:27.052848+00:00"
+}

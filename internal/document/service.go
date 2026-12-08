@@ -1,6 +1,7 @@
 package document
 
 import (
+	"bytes"
 	"context"
 	"image"
 	"math"
@@ -10,15 +11,17 @@ import (
 )
 
 type Service struct {
-	mu        sync.Mutex
-	engine    Engine
-	limits    Limits
-	slots     chan struct{}
-	jobs      sync.WaitGroup
-	closed    bool
-	valid     bool
-	closeOnce sync.Once
-	closeErr  error
+	mu         sync.Mutex
+	engine     Engine
+	limits     Limits
+	slots      chan struct{}
+	jobs       sync.WaitGroup
+	closed     bool
+	valid      bool
+	closeOnce  sync.Once
+	closeErr   error
+	pdf        PDFBackend
+	pdfOptions PDFOptions
 }
 
 type Job struct {
@@ -113,6 +116,12 @@ func (j *Job) Parse(req Request) (Result, error) {
 	}
 	if int64(len(req.Data)) > l.MaxFileBytes {
 		return Result{}, Fail(TooLarge, "document file exceeds size limit", nil)
+	}
+	if bytes.HasPrefix(req.Data, []byte("%PDF-")) {
+		if req.ImageOnly || j.service.pdf == nil {
+			return Result{}, Fail(Unsupported, "PDF is not available for this input", nil)
+		}
+		return j.parsePDF(req)
 	}
 	img, err := DecodeImage(j.ctx, req.Data, l.MaxImagePixels)
 	if err != nil {

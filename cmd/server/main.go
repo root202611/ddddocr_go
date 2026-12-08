@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -49,20 +50,27 @@ func run() error {
 		}
 	}()
 	var engine document.Engine
+	var pdfBackend document.PDFBackend
 	if cfg.Document.Enabled {
 		if cfg.Document.Error != nil {
 			log.Printf("document OCR unavailable: %v", cfg.Document.Error)
 		} else {
-			candidate, initErr := onnx.NewDocumentRecognizer(runtime, cfg.Document.DetModelPath, cfg.Document.RecModelPath, cfg.Document.KeysPath, cfg.Document.Limits.MaxImagePixels)
+			backend, backendErr := document.NewPopplerBackend(cfg.Document.PDFBackendPath)
+			var candidate *onnx.DocumentRecognizer
+			initErr := backendErr
+			if initErr == nil {
+				candidate, initErr = onnx.NewDocumentRecognizer(runtime, cfg.Document.DetModelPath, cfg.Document.RecModelPath, cfg.Document.KeysPath, cfg.Document.Limits.MaxImagePixels)
+			}
 			if initErr != nil {
-				log.Printf("document OCR unavailable: %v", initErr)
+				log.Printf("document OCR unavailable: PDF backend %q; cause=%q", cfg.Document.PDFBackendPath, diagnosticError(initErr))
 			} else {
 				engine = candidate
-				log.Printf("document OCR ready: PP-OCRv5 mobile, PNG/JPEG only")
+				pdfBackend = backend
+				log.Printf("document OCR ready: PP-OCRv5 mobile, PNG/JPEG and native text PDF")
 			}
 		}
 	}
-	documents := document.NewService(engine, cfg.Document.Limits)
+	documents := document.NewServiceWithPDF(engine, cfg.Document.Limits, pdfBackend, cfg.Document.PDFOptions)
 	defer func() {
 		if err := documents.Close(); err != nil {
 			log.Printf("close document OCR: %v", err)
@@ -96,4 +104,14 @@ func run() error {
 		}
 	}
 	return nil
+}
+
+func diagnosticError(err error) string {
+	var parts []string
+	for e := err; e != nil; e = errors.Unwrap(e) {
+		if message := e.Error(); message != "" {
+			parts = append(parts, message)
+		}
+	}
+	return strings.Join(parts, ": ")
 }

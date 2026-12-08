@@ -208,8 +208,10 @@ def run_phase(executable, env, temp, phase, fixtures, expected_legacy):
                 name = "tika_" + kind + "_" + suffix
                 actual = plain_response(phase, name, request(base, "PUT", "/tika", image, headers), 200, MARKDOWN)
                 check(phase, name + " byte-exact document markdown", actual.encode("utf-8") == expected.encode("utf-8"))
+        native_pdf = request(base, "PUT", "/tika", fixtures["pdf"], tika_headers(disposition='attachment; filename="pretend.png"'))
+        native_markdown = plain_response(phase, "tika_native_pdf", native_pdf, 200, MARKDOWN)
+        check(phase, "OCR-004 native PDF has both pages", "## Page 1" in native_markdown and "## Page 2" in native_markdown)
         for name, data, status, disposition in (
-            ("pdf", fixtures["pdf"], 415, 'attachment; filename="pretend.png"'),
             ("empty", b"", 400, FILENAME),
             ("corrupt_png", b"\x89PNG\r\n\x1a\ntruncated", 422, FILENAME),
             ("gif", b"GIF89a\x01\x00\x01\x00\x00\x00\x00;", 415, 'attachment; filename="pretend.png"'),
@@ -227,6 +229,7 @@ def fresh_environment(temp):
         OCR_MODEL_PATH=str(ROOT / "common_old.onnx"),
         OCR_CHARSET_PATH=str(ROOT / "common_old.charset.json"),
         ORT_LIB_PATH=str(ROOT / "onnxruntime.dll"), GIN_MODE="release",
+        OCR_PDF_BACKEND_PATH=str(ROOT / "tools/poppler"),
         TMP=str(temp), TEMP=str(temp), TMPDIR=str(temp), GOTMPDIR=str(temp),
     )
     return env
@@ -235,10 +238,10 @@ def fresh_environment(temp):
 def main():
     report = {
         "schema_version": 1, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source_commit": "37d0302", "source_commit_provenance": "reviewed OCR-002 base; Git not invoked",
-        "source_scope": "working tree including OCR-003 Version/Tika routes sharing OCR-002 document service",
+        "source_commit": "51716c4", "source_commit_provenance": "reviewed OCR-003 base; Git not invoked",
+        "source_scope": "working tree including OCR-004 native PDF and shared Version/Tika/image routes",
         "scope": "local owned cmd/server processes; PNG/JPEG Tika protocol subset only",
-        "not_claimed": ["complete Apache Tika", "real NAS or DeepTutor integration acceptance", "PDF support", "OCR corpus quality acceptance"],
+        "not_claimed": ["complete Apache Tika", "real NAS or DeepTutor integration acceptance", "scanned/mixed PDF support", "OCR corpus quality acceptance"],
         "protocol_reference": "supplied spec 3.3/3.4; DeepTutor v1.7.5 call shape",
         "build_env": BUILD_ENV, "client_retries": 0,
         "startup_health_polling_only": True, "all_passed": False, "phases": [],

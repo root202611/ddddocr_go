@@ -4,6 +4,8 @@
 
 阶段更新（2026-12-08）：OCR-002 已审核并以 `37d0302` 提交远程 main；OCR-003 新增的版本与 Tika 图片接口见 [独立说明](deeptutor-ocr-tika-image-api.md)。本页原有质量数据与进程报告是 OCR-002 阶段快照，不能把当时未注册 `/version`、`/tika` 的状态当成当前路由状态。
 
+OCR-004 扩展原生文字 PDF 后，启用文档功能还必须配置固定的 PDF 后端；原生 PDF 不再统一 415，扫描/混合页暂为整份 422，见 [PDF 说明](deeptutor-ocr-native-pdf-api.md)。本页原有图片配置和成功结构保持有效。
+
 ## 启用与运行
 
 默认 `OCR_DOCUMENT_ENABLED=false`，旧验证码/滑块/健康接口可照常运行，新 `/ocr/document` 返回 503。启用后模型、字典或配置错误也只令新接口不可用，详细原因写启动日志，不会因为缺少新模型而终止旧服务。
@@ -19,10 +21,11 @@ $env:OCR_DOCUMENT_ENABLED = 'true'
 $env:OCR_DET_MODEL_PATH = (Resolve-Path 'models/document/ch_PP-OCRv5_mobile_det.onnx').Path
 $env:OCR_REC_MODEL_PATH = (Resolve-Path 'models/document/ch_PP-OCRv5_rec_mobile_infer.onnx').Path
 $env:OCR_KEYS_PATH = (Resolve-Path 'models/document/ppocrv5_dict.txt').Path
+$env:OCR_PDF_BACKEND_PATH = (Resolve-Path 'tools/poppler').Path
 go run ./cmd/server
 ```
 
-变量仅影响当前 PowerShell 会话。模型路径必须显式提供，构造器检查 OCR-001 固定的 SHA-256、配套字典与模型元数据，不能混用 OCRv4 字典。本阶段不要求安装 PDF 工具，也不引入服务端 Python/OpenCV 依赖。
+变量仅影响当前 PowerShell 会话。模型路径必须显式提供，构造器检查 OCR-001 固定的 SHA-256、配套字典与模型元数据，不能混用 OCRv4 字典。OCR-002 当时不要求 PDF 工具；从 OCR-004 起，共享文档就绪条件包含固定 PDF 后端，但仍无服务端 Python/OpenCV 依赖。
 
 原 `build.bat` 尚未升级为包含文档模型的分发包；该工作留给 OCR-007。当前可开发运行，但不要把旧四文件 release 包当作已包含新模型。
 

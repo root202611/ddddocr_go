@@ -18,7 +18,7 @@ func TestTikaDispositionMetadata(t *testing.T) {
 		r := httptest.NewRequest("PUT", "/tika", bytes.NewReader([]byte("raw bytes")))
 		r.Header.Set("Content-Disposition", tc.header)
 		parsed, err := readTikaRequest(r, document.DefaultLimits())
-		if err != nil || parsed.FileName != tc.name || string(parsed.Data) != "raw bytes" || parsed.OCRMode != "auto" {
+		if err != nil || parsed.FileName != tc.name || string(parsed.Data) != "raw bytes" || parsed.OCRMode != "" {
 			t.Fatalf("metadata=%+v err=%v; filename want %q", parsed, err, tc.name)
 		}
 	}

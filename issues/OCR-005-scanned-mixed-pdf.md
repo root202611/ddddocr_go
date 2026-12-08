@@ -1,6 +1,6 @@
 # OCR-005 支持扫描与混合 PDF 且不漏字不重复
 
-状态：blocked。优先级：P1。标签：dependency-blocked。执行类型：AFK。日期：2026-12-07。
+状态：ready。优先级：P1。标签：ready-for-agent。执行类型：AFK。日期：2026-12-07。
 
 ## Parent
 
@@ -23,7 +23,7 @@
 
 ## Blocked by
 
-[OCR-004](OCR-004-native-pdf.md)。
+无；前置 [OCR-004](OCR-004-native-pdf.md) 已完成原生文字链路、空白验证及 PDF 后端资源保护。本单复用该后端扩展逐页 OCR，不另建独立接口或模型环境。
 
 ## 实施记录
 

@@ -27,7 +27,7 @@ func (h *DocumentHandler) Tika(c *gin.Context) {
 }
 
 func readTikaRequest(r *http.Request, limits document.Limits) (document.Request, error) {
-	request := document.Request{MaxPages: limits.MaxPages, OCRMode: "auto"}
+	request := document.Request{MaxPages: limits.MaxPages}
 	if disposition := r.Header.Get("Content-Disposition"); disposition != "" {
 		_, params, err := mime.ParseMediaType(disposition)
 		if err != nil {

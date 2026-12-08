@@ -1,6 +1,6 @@
 # DeepTutor OCR 文档索引
 
-本目录记录多行中英文识别及 DeepTutor 对接需求。OCR-001 本机选型、OCR-002 图片 JSON 与 OCR-003 Tika 图片链路已完成；支持 PNG/JPEG 多行中英文，默认禁用。PDF、分发包和 NAS 实际验收仍待后续工单实施。
+本目录记录多行中英文识别及 DeepTutor 对接需求。OCR-001 至 OCR-004 已完成本机选型、PNG/JPEG 多行中英文和原生文字 PDF 的 JSON/Tika 链路，默认禁用。扫描/混合 PDF、分发包和 NAS 实际验收仍待后续工单实施。
 
 | 文档 | 内容 |
 |---|---|
@@ -12,6 +12,8 @@
 | [图片文档接口](deeptutor-ocr-image-api.md) | OCR-002 的启用方式、请求参数、资源边界与验证命令 |
 | [Tika 图片接口](deeptutor-ocr-tika-image-api.md) | OCR-003 版本检查、原始字节上传、纯 Markdown 及协议边界 |
 | [Tika 本机进程实测](deeptutor-ocr-tika-image-smoke.json) | 禁用、坏模型、启用三配置的实际请求、共享并发与清理结果 |
+| [原生文字 PDF 接口](deeptutor-ocr-native-pdf-api.md) | OCR-004 PDF 配置、逐页结果、空白保留、整份失败与资源边界 |
+| [原生 PDF 进程实测](deeptutor-ocr-native-pdf-smoke.json) | 四配置实际请求、null 字段、空白中间页及阶段性拒绝记录 |
 | [PDF 后端证据](deeptutor-ocr-pdf-backend.md) | Poppler 来源、依赖、许可证、工具接口和实际测试 |
 | [旧接口基线](deeptutor-ocr-legacy-baseline.json) | 原服务的 OCR、滑块、健康接口实际请求结果 |
 | [重复运行方法](../scripts/documentcheck/README.md) | 资源准备、质量验证、测试命令与失败约定 |

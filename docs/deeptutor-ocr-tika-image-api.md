@@ -2,9 +2,11 @@
 
 日期：2026-12-08。范围：DeepTutor v1.7.5 已提供的调用形态，PNG/JPEG 图片协议子集。不等同完整 Apache Tika，不含 PDF、Office 或 NAS 实际知识库验收。
 
+阶段更新：本页为 OCR-003 图片交付说明；该阶段已审核并以 `51716c4` 提交远程 main。OCR-004 的原生 PDF 行为及新增 PDF 后端配置见 [PDF 说明](deeptutor-ocr-native-pdf-api.md)，不再把当前所有 PDF 请求视为 415。本页 177 项进程报告保留为已提交的阶段快照。
+
 ## 启用
 
-沿用 [图片 JSON 接口](deeptutor-ocr-image-api.md) 的模型准备和环境变量：默认关闭，需设置 `OCR_DOCUMENT_ENABLED=true` 以及配套的 `OCR_DET_MODEL_PATH`、`OCR_REC_MODEL_PATH`、`OCR_KEYS_PATH`。仍是同一个 Go 服务、同一组 PP-OCRv5 模型和同一个文档任务并发池，不需要启动第二个 OCR 进程，也不调用 Python 实现推理。
+沿用 [图片 JSON 接口](deeptutor-ocr-image-api.md) 的模型准备和环境变量：默认关闭，需设置 `OCR_DOCUMENT_ENABLED=true` 以及配套的 `OCR_DET_MODEL_PATH`、`OCR_REC_MODEL_PATH`、`OCR_KEYS_PATH`；OCR-004 起还需 `OCR_PDF_BACKEND_PATH`。仍是同一个 Go 服务、同一组 PP-OCRv5 模型和同一个文档任务并发池，不需要启动第二个 OCR 进程，也不调用 Python 实现推理。
 
 调用方的服务基址使用 `http://Windows主机地址:8000`，不是 `/ocr/document`。下面先用回环地址做本机检查；NAS 到 Windows 的网络、防火墙、代理及实际 DeepTutor 版本差异留给后续联调确认。
 

@@ -1,6 +1,6 @@
 # DeepTutor 多行 OCR 实施计划
 
-日期：2026-12-07，更新：2026-12-08。状态：OCR-001 本机选型、OCR-002 图片 JSON 与 OCR-003 Tika 图片链路已完成；OCR-004 可开工，不代表完整 PDF/Tika 或外部验收已交付。
+日期：2026-12-07，更新：2026-12-08。状态：OCR-001 至 OCR-004 已完成本机选型、图片与原生文字 PDF 的 JSON/Tika 链路；OCR-005 可开工，不代表扫描/混合 PDF 或外部验收已交付。
 
 **Goal:** 在保留旧接口的基础上，提供图片/PDF 单栏中英文解析与 DeepTutor Tika 接入。
 
@@ -89,12 +89,14 @@
 
 ### Task 4 / OCR-004：原生文字 PDF 完整导入
 
-- [ ] 新增 PDF 后端适配和测试，固定工具版本/调用参数/退出码，不拼 shell 命令。
-- [ ] 实现逐页抽字、页数/尺寸/栅格检查；原生有效且无栅格图时输出 `text_layer` 结果。
-- [ ] 将新能力同时接入 JSON 与 Tika 入口；在扫描能力完成前，需 OCR 的 PDF 整份返回 422，不能输出残缺页。
-- [ ] 验证中文文件名、空白页、页序、加密/损坏文件和页数超限；文字层分数/坐标输出 null，Markdown 保留分页。
+- [x] 新增 PDF 后端适配和测试，固定工具版本/调用参数/退出码，不拼 shell 命令。
+- [x] 实现逐页抽字、页数/尺寸/栅格检查；原生有效且无栅格图时输出 `text_layer` 结果。
+- [x] 将新能力同时接入 JSON 与 Tika 入口；在扫描能力完成前，需 OCR 的 PDF 整份返回 422，不能输出残缺页。
+- [x] 验证中文文件名、空白页、页序、加密/损坏文件和页数超限；文字层分数/坐标输出 null，Markdown 保留分页。
 
 验证：`go test ./internal/document ./internal/http/handler -v` 和 `go test -tags document_integration ./internal/document -run TestNativePDF -v`；多页 PDF 总页数、逐页内容和原生空格必须与固定参考一致。
+
+执行证据：[原生 PDF 说明](deeptutor-ocr-native-pdf-api.md)、[实际进程报告](deeptutor-ocr-native-pdf-smoke.json) 与 [OCR-004 工单](../issues/OCR-004-native-pdf.md)。最终普通全量测试、vet、真实模型/工具集成和 native race 均退出 0。四配置 424 项实际检查通过，包含原生双页及空白中间页、两个入口一致、加密/损坏/栅格拒绝与旧图片回归；固定样例未改，PDF 后端无生产 Python 依赖。默认仍关闭，启用新增必填 PDF 后端路径；扫描/混合 OCR 留给 Task 5。
 
 ### Task 5 / OCR-005：扫描和混合 PDF 完整导入
 
