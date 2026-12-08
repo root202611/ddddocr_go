@@ -1,0 +1,791 @@
+{
+  "schema_version": 1,
+  "purpose": "Unmodified license texts and source/version receipts; not a legal compliance certificate",
+  "go_version": "go1.25.0",
+  "go_mod_sha256": "3fb1c81ea88ed02a482a7805b0e7c017fef95d4ad25af305763280499be8174f",
+  "go_sum_sha256": "4a7ea7f69df6fc3389a0df5e408b4e07f26c37edc56d2e389a396f5603f1976f",
+  "module_cache_verification": "go mod verify: all modules verified",
+  "module_coverage": "Every explicitly required direct/indirect module in go.mod; default Windows linked subset marked, unused platform/tag modules retained conservatively",
+  "modules": [
+    {
+      "module": "github.com/bytedance/gopkg",
+      "version": "v0.1.3",
+      "go_sum": "h1:TPBSwH8RsouGCBcMBktLt1AymVo2TVsBVCY4b6TnZ/M=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/bytedance/gopkg@v0.1.3/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/bytedance/sonic",
+      "version": "v1.15.0",
+      "go_sum": "h1:/PXeWFaR5ElNcVE84U0dOHjiMHQOwNIx3K4ymzh/uSE=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/LICENSE",
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-Drachennest",
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-eisel_lemire",
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-golang",
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-golang-asm",
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-simdjson",
+        "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-yyjson"
+      ]
+    },
+    {
+      "module": "github.com/bytedance/sonic/loader",
+      "version": "v0.5.0",
+      "go_sum": "h1:gXH3KVnatgY7loH5/TkeVyXPfESoqSBSBEiDd5VjlgE=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/bytedance/sonic/loader@v0.5.0/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/cloudwego/base64x",
+      "version": "v0.1.6",
+      "go_sum": "h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/cloudwego/base64x@v0.1.6/LICENSE",
+        "licenses/go-modules/github.com/cloudwego/base64x@v0.1.6/LICENSE-APACHE"
+      ]
+    },
+    {
+      "module": "github.com/gabriel-vasile/mimetype",
+      "version": "v1.4.12",
+      "go_sum": "h1:e9hWvmLYvtp846tLHam2o++qitpguFiYCKbn0w9jyqw=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/gabriel-vasile/mimetype@v1.4.12/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/gin-contrib/sse",
+      "version": "v1.1.0",
+      "go_sum": "h1:n0w2GMuUpWDVp7qSpvze6fAu9iRxJY4Hmj6AmBOU05w=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/gin-contrib/sse@v1.1.0/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/gin-gonic/gin",
+      "version": "v1.12.0",
+      "go_sum": "h1:b3YAbrZtnf8N//yjKeU2+MQsh2mY5htkZidOM7O0wG8=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/gin-gonic/gin@v1.12.0/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/go-playground/locales",
+      "version": "v0.14.1",
+      "go_sum": "h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/go-playground/locales@v0.14.1/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/go-playground/universal-translator",
+      "version": "v0.18.1",
+      "go_sum": "h1:Bcnm0ZwsGyWbCzImXv+pAJnYK9S473LQFuzCbDbfSFY=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/go-playground/universal-translator@v0.18.1/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/go-playground/validator/v10",
+      "version": "v10.30.1",
+      "go_sum": "h1:f3zDSN/zOma+w6+1Wswgd9fLkdwy06ntQJp0BBvFG0w=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/go-playground/validator/v10@v10.30.1/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/goccy/go-json",
+      "version": "v0.10.5",
+      "go_sum": "h1:Fq85nIqj+gXn/S5ahsiTlK3TmC85qgirsdTP/+DeaC4=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/goccy/go-json@v0.10.5/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/goccy/go-yaml",
+      "version": "v1.19.2",
+      "go_sum": "h1:PmFC1S6h8ljIz6gMRBopkjP1TVT7xuwrButHID66PoM=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/goccy/go-yaml@v1.19.2/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/json-iterator/go",
+      "version": "v1.1.12",
+      "go_sum": "h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/json-iterator/go@v1.1.12/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/klauspost/cpuid/v2",
+      "version": "v2.3.0",
+      "go_sum": "h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/klauspost/cpuid/v2@v2.3.0/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/leodido/go-urn",
+      "version": "v1.4.0",
+      "go_sum": "h1:WT9HwE9SGECu3lg4d/dIA+jxlljEa1/ffXKmRjqdmIQ=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/leodido/go-urn@v1.4.0/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/mattn/go-isatty",
+      "version": "v0.0.20",
+      "go_sum": "h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/mattn/go-isatty@v0.0.20/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/modern-go/concurrent",
+      "version": "v0.0.0-20180306012644-bacd9c7ef1dd",
+      "go_sum": "h1:TRLaZ9cD/w8PVh93nsPXa1VrQ6jlwL5oN8l14QlcNfg=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/modern-go/reflect2",
+      "version": "v1.0.2",
+      "go_sum": "h1:xBagoLtFs94CBntxluKeaWgTMpvLxC4ur3nMaC9Gz0M=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/modern-go/reflect2@v1.0.2/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/pelletier/go-toml/v2",
+      "version": "v2.2.4",
+      "go_sum": "h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/pelletier/go-toml/v2@v2.2.4/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/quic-go/qpack",
+      "version": "v0.6.0",
+      "go_sum": "h1:g7W+BMYynC1LbYLSqRt8PBg5Tgwxn214ZZR34VIOjz8=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/quic-go/qpack@v0.6.0/LICENSE.md"
+      ]
+    },
+    {
+      "module": "github.com/quic-go/quic-go",
+      "version": "v0.59.0",
+      "go_sum": "h1:OLJkp1Mlm/aS7dpKgTc6cnpynnD2Xg7C1pwL6vy/SAw=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/quic-go/quic-go@v0.59.0/LICENSE",
+        "licenses/go-modules/github.com/quic-go/quic-go@v0.59.0/assets/LICENSE.md"
+      ]
+    },
+    {
+      "module": "github.com/twitchyliquid64/golang-asm",
+      "version": "v0.15.1",
+      "go_sum": "h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS4MhqMhdFk5YI=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/github.com/twitchyliquid64/golang-asm@v0.15.1/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/ugorji/go/codec",
+      "version": "v1.3.1",
+      "go_sum": "h1:waO7eEiFDwidsBN6agj1vJQ4AG7lh2yqXyOXqhgQuyY=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/ugorji/go/codec@v1.3.1/LICENSE"
+      ]
+    },
+    {
+      "module": "github.com/yalue/onnxruntime_go",
+      "version": "v1.28.0",
+      "go_sum": "h1:ximEqgLtBhb3DY0IHyR0GWGpGJ+xef85qxgPwa/iotg=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/github.com/yalue/onnxruntime_go@v1.28.0/LICENSE"
+      ]
+    },
+    {
+      "module": "go.mongodb.org/mongo-driver/v2",
+      "version": "v2.5.0",
+      "go_sum": "h1:yXUhImUjjAInNcpTcAlPHiT7bIXhshCTL3jVBkF3xaE=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/go.mongodb.org/mongo-driver/v2@v2.5.0/LICENSE",
+        "licenses/go-modules/go.mongodb.org/mongo-driver/v2@v2.5.0/THIRD-PARTY-NOTICES"
+      ]
+    },
+    {
+      "module": "golang.org/x/arch",
+      "version": "v0.22.0",
+      "go_sum": "h1:c/Zle32i5ttqRXjdLyyHZESLD/bB90DCU1g9l/0YBDI=",
+      "linked_in_default_windows_server": false,
+      "notice_paths": [
+        "licenses/go-modules/golang.org/x/arch@v0.22.0/LICENSE",
+        "licenses/go-modules/golang.org/x/arch@v0.22.0/PATENTS"
+      ]
+    },
+    {
+      "module": "golang.org/x/crypto",
+      "version": "v0.48.0",
+      "go_sum": "h1:/VRzVqiRSggnhY7gNRxPauEQ5Drw9haKdM0jqfcCFts=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/golang.org/x/crypto@v0.48.0/LICENSE",
+        "licenses/go-modules/golang.org/x/crypto@v0.48.0/PATENTS"
+      ]
+    },
+    {
+      "module": "golang.org/x/image",
+      "version": "v0.39.0",
+      "go_sum": "h1:skVYidAEVKgn8lZ602XO75asgXBgLj9G/FE3RbuPFww=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/golang.org/x/image@v0.39.0/LICENSE",
+        "licenses/go-modules/golang.org/x/image@v0.39.0/PATENTS"
+      ]
+    },
+    {
+      "module": "golang.org/x/net",
+      "version": "v0.51.0",
+      "go_sum": "h1:94R/GTO7mt3/4wIKpcR5gkGmRLOuE/2hNGeWq/GBIFo=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/golang.org/x/net@v0.51.0/LICENSE",
+        "licenses/go-modules/golang.org/x/net@v0.51.0/PATENTS"
+      ]
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.41.0",
+      "go_sum": "h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/golang.org/x/sys@v0.41.0/LICENSE",
+        "licenses/go-modules/golang.org/x/sys@v0.41.0/PATENTS"
+      ]
+    },
+    {
+      "module": "golang.org/x/text",
+      "version": "v0.36.0",
+      "go_sum": "h1:JfKh3XmcRPqZPKevfXVpI1wXPTqbkE5f7JA92a55Yxg=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/golang.org/x/text@v0.36.0/LICENSE",
+        "licenses/go-modules/golang.org/x/text@v0.36.0/PATENTS"
+      ]
+    },
+    {
+      "module": "google.golang.org/protobuf",
+      "version": "v1.36.10",
+      "go_sum": "h1:AYd7cD/uASjIL6Q9LiTjz8JLcrh/88q5UObnmY3aOOE=",
+      "linked_in_default_windows_server": true,
+      "notice_paths": [
+        "licenses/go-modules/google.golang.org/protobuf@v1.36.10/LICENSE",
+        "licenses/go-modules/google.golang.org/protobuf@v1.36.10/PATENTS"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "path": "licenses/onnxruntime-1.25.0/LICENSE",
+      "origin": "onnxruntime-win-x64-1.25.0.zip/onnxruntime-win-x64-1.25.0/LICENSE",
+      "source_url": "https://github.com/microsoft/onnxruntime/releases/download/v1.25.0/onnxruntime-win-x64-1.25.0.zip",
+      "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "bytes": 1094
+    },
+    {
+      "path": "licenses/onnxruntime-1.25.0/ThirdPartyNotices.txt",
+      "origin": "onnxruntime-win-x64-1.25.0.zip/onnxruntime-win-x64-1.25.0/ThirdPartyNotices.txt",
+      "source_url": "https://github.com/microsoft/onnxruntime/releases/download/v1.25.0/onnxruntime-win-x64-1.25.0.zip",
+      "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866",
+      "bytes": 331175
+    },
+    {
+      "path": "licenses/onnxruntime-1.25.0/GIT_COMMIT_ID",
+      "origin": "onnxruntime-win-x64-1.25.0.zip/onnxruntime-win-x64-1.25.0/GIT_COMMIT_ID",
+      "source_url": "https://github.com/microsoft/onnxruntime/releases/download/v1.25.0/onnxruntime-win-x64-1.25.0.zip",
+      "sha256": "38dfcca6e834075ba120fb9a7d2795c8b8c43ac6c04ba3883cc55abcb70e5b9a",
+      "bytes": 43
+    },
+    {
+      "path": "licenses/onnxruntime-1.25.0/VERSION_NUMBER",
+      "origin": "onnxruntime-win-x64-1.25.0.zip/onnxruntime-win-x64-1.25.0/VERSION_NUMBER",
+      "source_url": "https://github.com/microsoft/onnxruntime/releases/download/v1.25.0/onnxruntime-win-x64-1.25.0.zip",
+      "sha256": "7f29ba4ee115c78858754f1c536fb787472d44673d36f5ae81bf88d3b0e7f2af",
+      "bytes": 8
+    },
+    {
+      "path": "licenses/rapidocr-3.4.2/LICENSE",
+      "origin": "https://raw.githubusercontent.com/RapidAI/RapidOCR/v3.4.2/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/RapidAI/RapidOCR/v3.4.2/LICENSE",
+      "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+      "bytes": 11422
+    },
+    {
+      "path": "licenses/paddleocr-3.0.0/LICENSE",
+      "origin": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/v3.0.0/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/v3.0.0/LICENSE",
+      "sha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
+      "bytes": 11376
+    },
+    {
+      "path": "licenses/ddddocr-cc3351e0/LICENSE",
+      "origin": "https://raw.githubusercontent.com/sml2h3/ddddocr/cc3351e026342ed71b77f3c1f30299ca03d2a029/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/sml2h3/ddddocr/cc3351e026342ed71b77f3c1f30299ca03d2a029/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/rapidocr-modelscope-v3.4.0/MODEL_CARD.md",
+      "origin": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/README.md",
+      "source_url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/README.md",
+      "sha256": "3dc91bb3cb667df783178917d69b38bfabb8c935596f34243a1c9f0d36916b6e",
+      "bytes": 1140
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/gopkg@v0.1.3/LICENSE",
+      "origin": "GOMODCACHE/github.com/bytedance/gopkg@v0.1.3/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/gopkg/@v/v0.1.3.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-Drachennest",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-Drachennest",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+      "bytes": 1337
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-eisel_lemire",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-eisel_lemire",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "cc3a949197f7f066770ae05ced2a2e1dfebb850f5a7587f085dd314bdbbce5c0",
+      "bytes": 1366
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-golang",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-golang",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "4214d8afcc3620b7fb7aa9c7695e8f659a90011a830caf0e0c72a385d7d3b2a5",
+      "bytes": 1478
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-golang-asm",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-golang-asm",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "4214d8afcc3620b7fb7aa9c7695e8f659a90011a830caf0e0c72a385d7d3b2a5",
+      "bytes": 1478
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-simdjson",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-simdjson",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "1c351ddfc2b959867290106301ba287d0525071630896709f74b3c3a621b0586",
+      "bytes": 11354
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-yyjson",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic@v1.15.0/licenses/LICENSE-yyjson",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/@v/v1.15.0.zip",
+      "sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "bytes": 1084
+    },
+    {
+      "path": "licenses/go-modules/github.com/bytedance/sonic/loader@v0.5.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/bytedance/sonic/loader@v0.5.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/bytedance/sonic/loader/@v/v0.5.0.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/github.com/cloudwego/base64x@v0.1.6/LICENSE",
+      "origin": "GOMODCACHE/github.com/cloudwego/base64x@v0.1.6/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/cloudwego/base64x/@v/v0.1.6.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/github.com/cloudwego/base64x@v0.1.6/LICENSE-APACHE",
+      "origin": "GOMODCACHE/github.com/cloudwego/base64x@v0.1.6/LICENSE-APACHE",
+      "source_url": "https://proxy.golang.org/github.com/cloudwego/base64x/@v/v0.1.6.zip",
+      "sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b",
+      "bytes": 10174
+    },
+    {
+      "path": "licenses/go-modules/github.com/gabriel-vasile/mimetype@v1.4.12/LICENSE",
+      "origin": "GOMODCACHE/github.com/gabriel-vasile/mimetype@v1.4.12/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.12.zip",
+      "sha256": "b5a867655833aca9e27c97e28e43dcfc62be0ba0e84f24157afedf8fdaaa2fc1",
+      "bytes": 1071
+    },
+    {
+      "path": "licenses/go-modules/github.com/gin-contrib/sse@v1.1.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/gin-contrib/sse@v1.1.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/gin-contrib/sse/@v/v1.1.0.zip",
+      "sha256": "03458b6d5828e1be1127ca2adf122572eb574fc47b56190c3b38203b8b2a98d0",
+      "bytes": 1091
+    },
+    {
+      "path": "licenses/go-modules/github.com/gin-gonic/gin@v1.12.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/gin-gonic/gin@v1.12.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.zip",
+      "sha256": "03458b6d5828e1be1127ca2adf122572eb574fc47b56190c3b38203b8b2a98d0",
+      "bytes": 1091
+    },
+    {
+      "path": "licenses/go-modules/github.com/go-playground/locales@v0.14.1/LICENSE",
+      "origin": "GOMODCACHE/github.com/go-playground/locales@v0.14.1/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/go-playground/locales/@v/v0.14.1.zip",
+      "sha256": "a1a5ca382f9e8c646fa05240a74a6554bbc3084b5675f84c9eaafd3d95686612",
+      "bytes": 1079
+    },
+    {
+      "path": "licenses/go-modules/github.com/go-playground/universal-translator@v0.18.1/LICENSE",
+      "origin": "GOMODCACHE/github.com/go-playground/universal-translator@v0.18.1/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/go-playground/universal-translator/@v/v0.18.1.zip",
+      "sha256": "a55d0c6e1a35ee6cf13afb4bbc3c8801cc570d7ac8edcd5e4503892f1c7ff4f7",
+      "bytes": 1080
+    },
+    {
+      "path": "licenses/go-modules/github.com/go-playground/validator/v10@v10.30.1/LICENSE",
+      "origin": "GOMODCACHE/github.com/go-playground/validator/v10@v10.30.1/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/go-playground/validator/v10/@v/v10.30.1.zip",
+      "sha256": "9e321f6a1db81616a6c344d3aefddf9834fef23bdd913eae0db283dfa6753dff",
+      "bytes": 1077
+    },
+    {
+      "path": "licenses/go-modules/github.com/goccy/go-json@v0.10.5/LICENSE",
+      "origin": "GOMODCACHE/github.com/goccy/go-json@v0.10.5/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/goccy/go-json/@v/v0.10.5.zip",
+      "sha256": "a707cd425201945d57500566c47c74dc9fb8cd02ef91b9a761abddeb2401e6a7",
+      "bytes": 1072
+    },
+    {
+      "path": "licenses/go-modules/github.com/goccy/go-yaml@v1.19.2/LICENSE",
+      "origin": "GOMODCACHE/github.com/goccy/go-yaml@v1.19.2/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/goccy/go-yaml/@v/v1.19.2.zip",
+      "sha256": "43fe703ea9ebe27f0a6e5d2a1f6dd094fbe324251c743498f3ec19986d7349cd",
+      "bytes": 1072
+    },
+    {
+      "path": "licenses/go-modules/github.com/json-iterator/go@v1.1.12/LICENSE",
+      "origin": "GOMODCACHE/github.com/json-iterator/go@v1.1.12/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.zip",
+      "sha256": "3247931083f058b00760a3c32a9ca0962c05e4d562ad2ffcc1753451fa8d4486",
+      "bytes": 1070
+    },
+    {
+      "path": "licenses/go-modules/github.com/klauspost/cpuid/v2@v2.3.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/klauspost/cpuid/v2@v2.3.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip",
+      "sha256": "5d966570d7a442d4e969892860a914e542c97f262c873baee8f0aa48e1f40212",
+      "bytes": 1078
+    },
+    {
+      "path": "licenses/go-modules/github.com/leodido/go-urn@v1.4.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/leodido/go-urn@v1.4.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/leodido/go-urn/@v/v1.4.0.zip",
+      "sha256": "fe81a9072afbfe0fe32b0bc99a852d697d14fbbca99b0b1878ac8f5dcbdd6ee6",
+      "bytes": 1075
+    },
+    {
+      "path": "licenses/go-modules/github.com/mattn/go-isatty@v0.0.20/LICENSE",
+      "origin": "GOMODCACHE/github.com/mattn/go-isatty@v0.0.20/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/mattn/go-isatty/@v/v0.0.20.zip",
+      "sha256": "08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1",
+      "bytes": 1099
+    },
+    {
+      "path": "licenses/go-modules/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd/LICENSE",
+      "origin": "GOMODCACHE/github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/modern-go/concurrent/@v/v0.0.0-20180306012644-bacd9c7ef1dd.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/github.com/modern-go/reflect2@v1.0.2/LICENSE",
+      "origin": "GOMODCACHE/github.com/modern-go/reflect2@v1.0.2/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/modern-go/reflect2/@v/v1.0.2.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/github.com/pelletier/go-toml/v2@v2.2.4/LICENSE",
+      "origin": "GOMODCACHE/github.com/pelletier/go-toml/v2@v2.2.4/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/pelletier/go-toml/v2/@v/v2.2.4.zip",
+      "sha256": "26844e4b53c5adec04e557fd7dfef281cc0205a7d355626b1c68b778b99e9e7b",
+      "bytes": 1101
+    },
+    {
+      "path": "licenses/go-modules/github.com/quic-go/qpack@v0.6.0/LICENSE.md",
+      "origin": "GOMODCACHE/github.com/quic-go/qpack@v0.6.0/LICENSE.md",
+      "source_url": "https://proxy.golang.org/github.com/quic-go/qpack/@v/v0.6.0.zip",
+      "sha256": "1b6a897efd39b20b3cdce8cd306160d115dbded39d855ceeffe21dc11e4d53df",
+      "bytes": 1054
+    },
+    {
+      "path": "licenses/go-modules/github.com/quic-go/quic-go@v0.59.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/quic-go/quic-go@v0.59.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.59.0.zip",
+      "sha256": "77d0b7b53e8abb84cf4dd3f9945a7fdf27044240d2e8023966a721a9a46fe96e",
+      "bytes": 1091
+    },
+    {
+      "path": "licenses/go-modules/github.com/quic-go/quic-go@v0.59.0/assets/LICENSE.md",
+      "origin": "GOMODCACHE/github.com/quic-go/quic-go@v0.59.0/assets/LICENSE.md",
+      "source_url": "https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.59.0.zip",
+      "sha256": "2c8d4ff4244edf09d99dcd428d278e47a059d24f0030b38c1ab38e93b1c8030c",
+      "bytes": 1413
+    },
+    {
+      "path": "licenses/go-modules/github.com/twitchyliquid64/golang-asm@v0.15.1/LICENSE",
+      "origin": "GOMODCACHE/github.com/twitchyliquid64/golang-asm@v0.15.1/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/twitchyliquid64/golang-asm/@v/v0.15.1.zip",
+      "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+      "bytes": 1479
+    },
+    {
+      "path": "licenses/go-modules/github.com/ugorji/go/codec@v1.3.1/LICENSE",
+      "origin": "GOMODCACHE/github.com/ugorji/go/codec@v1.3.1/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/ugorji/go/codec/@v/v1.3.1.zip",
+      "sha256": "c8a84b926246b4ac76e3810722858b0f83bdea8378de49911dccbefd70b0692e",
+      "bytes": 1106
+    },
+    {
+      "path": "licenses/go-modules/github.com/yalue/onnxruntime_go@v1.28.0/LICENSE",
+      "origin": "GOMODCACHE/github.com/yalue/onnxruntime_go@v1.28.0/LICENSE",
+      "source_url": "https://proxy.golang.org/github.com/yalue/onnxruntime_go/@v/v1.28.0.zip",
+      "sha256": "b7177fa196f86e5102a5d2702c1b28ea62eb02fd2d633a37f2dbd6ffc0ba8b4f",
+      "bytes": 1060
+    },
+    {
+      "path": "licenses/go-modules/go.mongodb.org/mongo-driver/v2@v2.5.0/LICENSE",
+      "origin": "GOMODCACHE/go.mongodb.org/mongo-driver/v2@v2.5.0/LICENSE",
+      "source_url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.5.0.zip",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "licenses/go-modules/go.mongodb.org/mongo-driver/v2@v2.5.0/THIRD-PARTY-NOTICES",
+      "origin": "GOMODCACHE/go.mongodb.org/mongo-driver/v2@v2.5.0/THIRD-PARTY-NOTICES",
+      "source_url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.5.0.zip",
+      "sha256": "163cf23ef82f3fc9932ff27d56bfb84ea9bda064f6bd70829588b9060436dc7a",
+      "bytes": 78904
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/arch@v0.22.0/LICENSE",
+      "origin": "GOMODCACHE/golang.org/x/arch@v0.22.0/LICENSE",
+      "source_url": "https://proxy.golang.org/golang.org/x/arch/@v/v0.22.0.zip",
+      "sha256": "8cda009bd927676a95ee7ce2dae921442ac4d9584d041b56ecfcba6839032f0b",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/arch@v0.22.0/PATENTS",
+      "origin": "GOMODCACHE/golang.org/x/arch@v0.22.0/PATENTS",
+      "source_url": "https://proxy.golang.org/golang.org/x/arch/@v/v0.22.0.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/crypto@v0.48.0/LICENSE",
+      "origin": "GOMODCACHE/golang.org/x/crypto@v0.48.0/LICENSE",
+      "source_url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.48.0.zip",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/crypto@v0.48.0/PATENTS",
+      "origin": "GOMODCACHE/golang.org/x/crypto@v0.48.0/PATENTS",
+      "source_url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.48.0.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/image@v0.39.0/LICENSE",
+      "origin": "GOMODCACHE/golang.org/x/image@v0.39.0/LICENSE",
+      "source_url": "https://proxy.golang.org/golang.org/x/image/@v/v0.39.0.zip",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/image@v0.39.0/PATENTS",
+      "origin": "GOMODCACHE/golang.org/x/image@v0.39.0/PATENTS",
+      "source_url": "https://proxy.golang.org/golang.org/x/image/@v/v0.39.0.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/net@v0.51.0/LICENSE",
+      "origin": "GOMODCACHE/golang.org/x/net@v0.51.0/LICENSE",
+      "source_url": "https://proxy.golang.org/golang.org/x/net/@v/v0.51.0.zip",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/net@v0.51.0/PATENTS",
+      "origin": "GOMODCACHE/golang.org/x/net@v0.51.0/PATENTS",
+      "source_url": "https://proxy.golang.org/golang.org/x/net/@v/v0.51.0.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/sys@v0.41.0/LICENSE",
+      "origin": "GOMODCACHE/golang.org/x/sys@v0.41.0/LICENSE",
+      "source_url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.41.0.zip",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/sys@v0.41.0/PATENTS",
+      "origin": "GOMODCACHE/golang.org/x/sys@v0.41.0/PATENTS",
+      "source_url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.41.0.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/text@v0.36.0/LICENSE",
+      "origin": "GOMODCACHE/golang.org/x/text@v0.36.0/LICENSE",
+      "source_url": "https://proxy.golang.org/golang.org/x/text/@v/v0.36.0.zip",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-modules/golang.org/x/text@v0.36.0/PATENTS",
+      "origin": "GOMODCACHE/golang.org/x/text@v0.36.0/PATENTS",
+      "source_url": "https://proxy.golang.org/golang.org/x/text/@v/v0.36.0.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-modules/google.golang.org/protobuf@v1.36.10/LICENSE",
+      "origin": "GOMODCACHE/google.golang.org/protobuf@v1.36.10/LICENSE",
+      "source_url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.10.zip",
+      "sha256": "4835612df0098ca95f8e7d9e3bffcb02358d435dbb38057c844c99d7f725eb20",
+      "bytes": 1479
+    },
+    {
+      "path": "licenses/go-modules/google.golang.org/protobuf@v1.36.10/PATENTS",
+      "origin": "GOMODCACHE/google.golang.org/protobuf@v1.36.10/PATENTS",
+      "source_url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.10.zip",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-1.25.0/LICENSE",
+      "origin": "GOROOT/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-1.25.0/PATENTS",
+      "origin": "GOROOT/PATENTS",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/crypto/LICENSE",
+      "origin": "GOROOT/src/vendor/golang.org/x/crypto/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/crypto/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/crypto/PATENTS",
+      "origin": "GOROOT/src/vendor/golang.org/x/crypto/PATENTS",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/crypto/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/net/LICENSE",
+      "origin": "GOROOT/src/vendor/golang.org/x/net/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/net/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/net/PATENTS",
+      "origin": "GOROOT/src/vendor/golang.org/x/net/PATENTS",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/net/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/sys/LICENSE",
+      "origin": "GOROOT/src/vendor/golang.org/x/sys/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/sys/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/sys/PATENTS",
+      "origin": "GOROOT/src/vendor/golang.org/x/sys/PATENTS",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/sys/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/text/LICENSE",
+      "origin": "GOROOT/src/vendor/golang.org/x/text/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/text/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "bytes": 1453
+    },
+    {
+      "path": "licenses/go-1.25.0/src/vendor/golang.org/x/text/PATENTS",
+      "origin": "GOROOT/src/vendor/golang.org/x/text/PATENTS",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/vendor/golang.org/x/text/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "bytes": 1303
+    },
+    {
+      "path": "licenses/go-1.25.0/src/crypto/internal/boring/LICENSE",
+      "origin": "GOROOT/src/crypto/internal/boring/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/golang/go/go1.25.0/src/crypto/internal/boring/LICENSE",
+      "sha256": "56210f826b8f0fbac3160dfe55c97f4019eb6cdda3963b5a0eab8a8bdb62360e",
+      "bytes": 9714
+    }
+  ],
+  "notes": [
+    "GOROOT has no standalone COPYRIGHT file. Original LICENSE begins Copyright 2009 The Go Authors. No substitute COPYRIGHT was fabricated.",
+    "GOROOT source vendored notices and BoringSSL notice are preserved conservatively, not an assertion all are linked.",
+    "This ledger excludes its own digest. assets.json pins this complete ledger and every staged file."
+  ]
+}

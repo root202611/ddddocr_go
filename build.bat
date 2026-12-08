@@ -1,24 +1,18 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 title Build OCR API
 
 set "ROOT=%~dp0"
-cd /d "%ROOT%"
-
-set "OUT_DIR=%ROOT%release"
-if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
-
-go build -ldflags "-linkmode internal" -o "%OUT_DIR%\ocr_api.exe" ./cmd/server
-if errorlevel 1 (
-  echo [ERROR] build failed
-  pause
-  exit /b 1
+pushd "%ROOT%" || exit /b 1
+set "GOTOOLCHAIN=go1.25.0"
+set "GOSUMDB=sum.golang.org"
+set "CGO_ENABLED=1"
+set "GOFLAGS=-buildvcs=false -ldflags=-linkmode=internal"
+if "%~1"=="" (
+  go run ./cmd/releasepack -root "%ROOT%."
+) else (
+  go run ./cmd/releasepack -root "%ROOT%." -out "%~1"
 )
-
-copy /Y "%ROOT%common_old.onnx" "%OUT_DIR%\common_old.onnx" >nul
-copy /Y "%ROOT%common_old.charset.json" "%OUT_DIR%\common_old.charset.json" >nul
-copy /Y "%ROOT%onnxruntime.dll" "%OUT_DIR%\onnxruntime.dll" >nul
-
-echo [OK] release generated at: %OUT_DIR%
-dir /b "%OUT_DIR%"
-pause
+set "RESULT=%ERRORLEVEL%"
+popd
+exit /b %RESULT%

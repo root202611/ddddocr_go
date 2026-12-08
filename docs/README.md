@@ -1,6 +1,6 @@
 # DeepTutor OCR 文档索引
 
-本目录记录多行中英文识别及 DeepTutor 对接需求。OCR-001 至 OCR-005 已完成本机选型、PNG/JPEG 与原生/扫描/混合 PDF 的 JSON/Tika 链路，默认禁用。资源耐久、分发包和 NAS 实际验收仍待后续工单实施。
+本目录记录多行中英文识别及 DeepTutor 对接需求。OCR-001 至 OCR-006 已完成本机功能及有界资源筛查，原始 EXE 默认禁用文档能力。OCR-007 已交付内部技术包与本机联调证据，文档启动脚本显式启用；干净 Win10/缺 VC 环境仍待人工验证，工单保持 blocked，NAS 未验收。
 
 | 文档 | 内容 |
 |---|---|
@@ -17,6 +17,10 @@
 | [扫描与混合 PDF](deeptutor-ocr-scanned-pdf-api.md) | OCR-005 auto/force、逐页唯一来源、坐标与资源边界 |
 | [扫描/混合真实质量](deeptutor-ocr-scanned-pdf-validation.json) | 独立 auto/force CER、行序、真实分数/坐标与样例哈希 |
 | [扫描/混合进程实测](deeptutor-ocr-scanned-pdf-smoke.json) | 四配置 1127 项检查、两个入口一致性及清理记录 |
+| [资源控制与异常验证](deeptutor-ocr-resource-controls.md) | OCR-006 任务日志、真实 TCP 取消与限额、采样边界 |
+| [50 文档资源实测](deeptutor-ocr-resource-endurance.json) | 本机有界筛查、原始指标及保留的历史句柄告警 |
+| [Windows 包操作说明](deeptutor-ocr-operations.md) | OCR-007 构建、启用、配置、运行库、路径及验收边界 |
+| [实际包验证报告](deeptutor-ocr-release-validation.json) | 本机完整包、四运行组合、真实接口与故障模拟 |
 | [PDF 后端证据](deeptutor-ocr-pdf-backend.md) | Poppler 来源、依赖、许可证、工具接口和实际测试 |
 | [旧接口基线](deeptutor-ocr-legacy-baseline.json) | 原服务的 OCR、滑块、健康接口实际请求结果 |
 | [重复运行方法](../scripts/documentcheck/README.md) | 资源准备、质量验证、测试命令与失败约定 |

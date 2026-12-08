@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "source_commit": "d45a0c7",
+  "source_scope": "OCR007 working tree; local development Windows only",
+  "started_utc": "2026-12-08T04:19:08.481268+00:00",
+  "all_passed": true,
+  "clean_win10_tested": false,
+  "missing_vc_environment_tested": false,
+  "nas_tested": false,
+  "public_redistribution_cleared": false,
+  "document_http_retries": 0,
+  "phases": [
+    {
+      "name": "Document",
+      "requests": {
+        "health": {
+          "bytes": 55,
+          "sha256": "9e1b0d06056215940ec6a702caee18867ebc437f09d4d681131b4d0cc5a7ec31",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "old_ocr": {
+          "bytes": 46,
+          "sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "slide": {
+          "bytes": 79,
+          "sha256": "c71b244edb7d3ab3810b0f9272b7bb2229967dc83e9043109123a714aceec58c",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "version": {
+          "bytes": 13,
+          "sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "png_json": {
+          "bytes": 1067,
+          "sha256": "e477d429effcb80dae97ea8cbd0680b2b7fc02c292ce2609153d1a2edc1b8049",
+          "code": 200,
+          "page_count": 1,
+          "methods": [
+            "ocr"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "png_tika": {
+          "bytes": 174,
+          "sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "jpeg_json": {
+          "bytes": 1066,
+          "sha256": "7811b41f0ede2cfc033d4969eed363ef82cd14f933e3d34fc37c831d18f7293e",
+          "code": 200,
+          "page_count": 1,
+          "methods": [
+            "ocr"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "jpeg_tika": {
+          "bytes": 174,
+          "sha256": "77de4abe07a8e9ebccaeab04d2c468dcbc07c7afeeff2dece6f86a96043be3ba",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "native_text_json": {
+          "bytes": 1863,
+          "sha256": "bcc803531308c8f9423ab18e30450923cc750174a1e1bb20a915146187339e62",
+          "code": 200,
+          "page_count": 2,
+          "methods": [
+            "text_layer",
+            "text_layer"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "native_text_tika": {
+          "bytes": 359,
+          "sha256": "d62160fcead61e973ec39c9510b7041cb6caba856002dcc46687b8f27163c430",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "scanned_json": {
+          "bytes": 1101,
+          "sha256": "114ab0574674f5c8f9262ae28e0f774242094f2c543318662fd2a6df01a0418c",
+          "code": 200,
+          "page_count": 1,
+          "methods": [
+            "ocr"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "scanned_tika": {
+          "bytes": 181,
+          "sha256": "2c3bfbaefa34116cb90f01d8d268d3457e0547d261b34f8032c545bdc0991a32",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "same_page_mixed_json": {
+          "bytes": 1652,
+          "sha256": "dfcb5f2dbe3b932522da965773d74eff5c2f45e6dc5e173f614ed83e772c9948",
+          "code": 200,
+          "page_count": 1,
+          "methods": [
+            "ocr"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "same_page_mixed_tika": {
+          "bytes": 280,
+          "sha256": "f29d9f1dc2f624a1e4f7612728892eb57b8f3f23da11bebe4d750c4d80122ca3",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "mixed_pages_json": {
+          "bytes": 1871,
+          "sha256": "7c8045ef8d7ccd2b3e7710d64e476d74f2209dc8e75e4265aea4497096595852",
+          "code": 200,
+          "page_count": 2,
+          "methods": [
+            "text_layer",
+            "ocr"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "mixed_pages_tika": {
+          "bytes": 333,
+          "sha256": "87ba6b8d4f2ab5d98abea9314dfb90c5495273c051b97d1aba2f7e3f6e115c1e",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "blank_page_json": {
+          "bytes": 2110,
+          "sha256": "9790de2723d03a9261715a25d602765e0910b3692db4598de350eb7e73bf1780",
+          "code": 200,
+          "page_count": 3,
+          "methods": [
+            "text_layer",
+            "text_layer",
+            "ocr"
+          ],
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "blank_page_tika": {
+          "bytes": 380,
+          "sha256": "6cc84f0fd5a20ded4da0d70ee58bc0eafde9cd42f75c0f4d6c54ccf055bddbc8",
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8"
+        },
+        "encrypted": {
+          "bytes": 31,
+          "sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "corrupt": {
+          "bytes": 31,
+          "sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8"
+        }
+      },
+      "mode": "Document",
+      "pid": 39296,
+      "direct": false,
+      "launched_from_unrelated_cwd": true,
+      "startup_seconds": 6.282,
+      "app_local_vc_loaded": {
+        "msvcp140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\OCR007~1\\PACKAG~1\\MSVCP140_1.dll",
+          "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982"
+        },
+        "msvcp140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\OCR007~1\\PACKAG~1\\MSVCP140.dll",
+          "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        },
+        "vcruntime140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\OCR007~1\\PACKAG~1\\VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        },
+        "vcruntime140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\OCR007~1\\PACKAG~1\\VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        }
+      },
+      "document_assertions": 207,
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true,
+      "startup_diagnostics": [],
+      "passed": true
+    },
+    {
+      "name": "Legacy",
+      "requests": {
+        "health": {
+          "bytes": 55,
+          "sha256": "9e1b0d06056215940ec6a702caee18867ebc437f09d4d681131b4d0cc5a7ec31",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "old_ocr": {
+          "bytes": 46,
+          "sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "slide": {
+          "bytes": 79,
+          "sha256": "c71b244edb7d3ab3810b0f9272b7bb2229967dc83e9043109123a714aceec58c",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "version": {
+          "bytes": 27,
+          "sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "tika_disabled": {
+          "bytes": 27,
+          "sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "document_disabled": {
+          "bytes": 64,
+          "sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "code": 503,
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8"
+        }
+      },
+      "mode": "Legacy",
+      "pid": 37264,
+      "direct": false,
+      "launched_from_unrelated_cwd": true,
+      "startup_seconds": 5.781,
+      "app_local_vc_loaded": {
+        "msvcp140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\MSVCP140.dll",
+          "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        },
+        "msvcp140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\MSVCP140_1.dll",
+          "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982"
+        },
+        "vcruntime140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        },
+        "vcruntime140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        }
+      },
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true,
+      "startup_diagnostics": [],
+      "passed": true
+    },
+    {
+      "name": "RawDefault",
+      "requests": {
+        "health": {
+          "bytes": 55,
+          "sha256": "9e1b0d06056215940ec6a702caee18867ebc437f09d4d681131b4d0cc5a7ec31",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "old_ocr": {
+          "bytes": 46,
+          "sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "slide": {
+          "bytes": 79,
+          "sha256": "c71b244edb7d3ab3810b0f9272b7bb2229967dc83e9043109123a714aceec58c",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "version": {
+          "bytes": 27,
+          "sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "tika_disabled": {
+          "bytes": 27,
+          "sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "document_disabled": {
+          "bytes": 64,
+          "sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "code": 503,
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8"
+        }
+      },
+      "mode": "RawDefault",
+      "pid": 37088,
+      "direct": true,
+      "launched_from_unrelated_cwd": false,
+      "startup_seconds": 0.563,
+      "app_local_vc_loaded": {
+        "msvcp140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\MSVCP140.dll",
+          "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        },
+        "msvcp140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\MSVCP140_1.dll",
+          "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982"
+        },
+        "vcruntime140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        },
+        "vcruntime140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        }
+      },
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true,
+      "startup_diagnostics": [],
+      "passed": true
+    },
+    {
+      "name": "BrokenPDF",
+      "requests": {
+        "health": {
+          "bytes": 55,
+          "sha256": "9e1b0d06056215940ec6a702caee18867ebc437f09d4d681131b4d0cc5a7ec31",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "old_ocr": {
+          "bytes": 46,
+          "sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "slide": {
+          "bytes": 79,
+          "sha256": "c71b244edb7d3ab3810b0f9272b7bb2229967dc83e9043109123a714aceec58c",
+          "code": 200,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8"
+        },
+        "version": {
+          "bytes": 27,
+          "sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "tika_disabled": {
+          "bytes": 27,
+          "sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8"
+        },
+        "document_disabled": {
+          "bytes": 64,
+          "sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "code": 503,
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8"
+        }
+      },
+      "mode": "BrokenPDF",
+      "pid": 35288,
+      "direct": true,
+      "launched_from_unrelated_cwd": false,
+      "startup_seconds": 0.563,
+      "app_local_vc_loaded": {
+        "msvcp140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\MSVCP140.dll",
+          "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        },
+        "msvcp140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\MSVCP140_1.dll",
+          "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982"
+        },
+        "vcruntime140_1.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        },
+        "vcruntime140.dll": {
+          "loaded_from": "C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\\VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        }
+      },
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true,
+      "startup_diagnostics": [
+        "2026/12/08 12:19:54 document OCR unavailable: PDF backend \"C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\"; cause=\"PDF tools unavailable: locate Poppler under \\\"C:\\\\\\\\Users\\\\\\\\Qiu\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ocr007-smoke-nw7vkoe0\\\\\\\\missing-pdf\\\": GetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\\\\Library\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.: GetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.\\nGetFileAttributesEx C:\\\\Users\\\\Qiu\\\\AppData\\\\Local\\\\Temp\\\\ocr007-smoke-nw7vkoe0\\\\missing-pdf\\\\Library\\\\bin\\\\pdfinfo.exe: The system cannot find the path specified.\""
+      ],
+      "passed": true
+    }
+  ],
+  "faults": {
+    "missing_onnxruntime.dll": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: 找不到路径“C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\onnxruntime.dll”，因为该路径不存在。\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "corrupt_onnxruntime.dll": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: Checksum/size mismatch: onnxruntime.dll\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "missing_msvcp140.dll": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: 找不到路径“C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\msvcp140.dll”，因为该路径不存在。\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "corrupt_msvcp140.dll": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: Checksum/size mismatch: msvcp140.dll\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "missing_models/document/ch_PP-OCRv5_rec_mobile_infer.onnx": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: 找不到路径“C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\models\\document\\ch_PP-OCRv5_rec_mobile_infer.onnx”，因为该路径不存在。\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "corrupt_models/document/ch_PP-OCRv5_rec_mobile_infer.onnx": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: Checksum/size mismatch: models/document/ch_PP-OCRv5_rec_mobile_infer.onnx\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "missing_models/document/ppocrv5_dict.txt": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: 找不到路径“C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\models\\document\\ppocrv5_dict.txt”，因为该路径不存在。\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "corrupt_models/document/ppocrv5_dict.txt": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: Checksum/size mismatch: models/document/ppocrv5_dict.txt\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "missing_tools/poppler/Library/bin/pdfinfo.exe": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: 找不到路径“C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\tools\\poppler\\Library\\bin\\pdfinfo.exe”，因为该路径不存在。\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "corrupt_tools/poppler/Library/bin/pdfinfo.exe": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: Checksum/size mismatch: tools/poppler/Library/bin/pdfinfo.exe\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "missing_tools/poppler/library/bin/icudt.dll": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: 找不到路径“C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\tools\\poppler\\Library\\bin\\icudt.dll”，因为该路径不存在。\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "corrupt_tools/poppler/library/bin/icudt.dll": {
+      "exit_code": 1,
+      "output": "[ERROR] release verification: Checksum/size mismatch: tools/poppler/Library/bin/icudt.dll\r\n[ERROR] startup: Release preflight failed; server was not started.\r\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "native_invalid_dll": {
+      "exit_code": 1,
+      "output": "2026/12/08 12:20:11 using onnxruntime dll: C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\onnxruntime.dll\n2026/12/08 12:20:11 init runtime failed: init onnx runtime: Platform-specific initialization failed: Error loading ONNX shared library \"C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\fault-package\\onnxruntime.dll\": %1 is not a valid Win32 application. (hint: set ORT_LIB_PATH to a 1.25.x onnxruntime.dll)\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "actual_batch_missing_assets": {
+      "exit_code": 1,
+      "output": "[ERROR] required template: GetFileAttributesEx C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\source space 中文\\scripts\\release\\ocr.config.example.psd1: The system cannot find the file specified.\nexit status 1\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    },
+    "actual_batch_compile_error": {
+      "exit_code": 1,
+      "output": "# ocr_api/cmd/releasepack\ncmd\\releasepack\\main.go:47:1: syntax error: non-declaration statement outside function body\n",
+      "job_active_zero_after_stop": true,
+      "owned_root_stopped": true
+    }
+  },
+  "script_sha256": "1ad071de618dfa6e5ab3821b97ed3a670986c29026a5ffbfd2d4d824c37baf9d",
+  "host": {
+    "os": "Windows-10-10.0.19044-SP0",
+    "architecture": "AMD64",
+    "python_bits": 64,
+    "windows_build": 19044,
+    "python": "3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)]",
+    "vc_x64_registry": {
+      "installed": 1,
+      "version": "v14.50.35719.00",
+      "source": "Windows x64 VC runtime registry, not a clean-machine test"
+    }
+  },
+  "source_sha256_before": {
+    "build.bat": "e024d75bc4df153c89b638a5b22057822bb7a01009bd9c8a054b813296537874",
+    "cmd/releasepack/main.go": "a0e09ebdc8214a65ed984e622d5023431e93a69adfae7de7aba8dc1f0df76bb7",
+    "docs/deeptutor-ocr-operations.md": "0dba5beba4db5d27d2f8be0091dc96dff346695ea751515758cd28485b9659df",
+    "go.mod": "3fb1c81ea88ed02a482a7805b0e7c017fef95d4ad25af305763280499be8174f",
+    "go.sum": "4a7ea7f69df6fc3389a0df5e408b4e07f26c37edc56d2e389a396f5603f1976f",
+    "internal/releasepack/publish.go": "874660f3921e2a4fd8b8c6522f734f6941085248d919fd0c50d1fdd54153822a",
+    "internal/releasepack/release.go": "16aabc54c0c642e1bbfb12a900993310eeecc8cf952a9d07a1f455a3c11b044e",
+    "scripts/release/assets.json": "58c98ed02d6fe746285e0f66645d076a2deec293de432a53bfa28186e45402a1",
+    "scripts/release/ocr.config.example.psd1": "cf6d0086de7db0b95689201d6247cefc7bc58c004557cb420f4a9d6a16311cea",
+    "scripts/release/PROVENANCE.md": "30d9d87086923b74b3950101a2232e0a8d2b13ff315eda702f593418b2c49ce9",
+    "scripts/release/start-document.bat": "29101d9d96382dc0b0756b89047e5f3bd10f0bda218b0d8191cd9167216f314e",
+    "scripts/release/start-legacy.bat": "2f1fe89d8da581965d89d51cc36e65210ef1eaba2c6d65adf66f1d37bed4a517",
+    "scripts/release/start.ps1": "e1e76b783c83d912764fcf08716f3ffc47aad72602b2900b64fde8704b74dc67",
+    "scripts/release/verify-release.ps1": "99889a385cc18d360139c7c1c04a1e637840d100b743ba67fb62b0d9752ab3e9"
+  },
+  "previous_run": {
+    "finished_utc": "2026-12-08T04:17:56.063412+00:00",
+    "all_passed": true,
+    "error": null
+  },
+  "fixture_sha256": {
+    "native_text": "8fd78146d70a8d2fcbb404099fc235391929b995925ee0dc3c0a2044a712a8c7",
+    "scanned": "6175ea5ea2fe9f4f14c4bd889d6daf468f2ae829f6062f8fc64ffc5aa2e53e1a",
+    "same_page_mixed": "a32bb094e7d88e5ce4332fb8f6e0924eb4580829b70beb8f7c9c632926412deb",
+    "mixed_pages": "3ce31a2cf6a2e4aec7da43446f62afe7cc969112d3da9e5c20f2f3e89afe74b6",
+    "blank_page": "90c494c15dc8f996b8db1bd9bf635b483b8611bc8fd834646419cf68e4c23f0b",
+    "encrypted": "44dc2ed001bcc1b1898e4e486b6dc2a07bd54566264b98ce931075a6de876b21",
+    "corrupt": "203dbcade785eabfee03208197ac9cdbe2f779e2d7432ded070a68d9b7e1dfae",
+    "png": "2ad0f23246861c0ab9e5462150aa4d8fa008b1ad975cd055f0bd46e418b663dc",
+    "jpeg": "a2c8047e9264e1142472e30423f87068a53de2feb2d1839f9dd6679cbe240d45",
+    "legacy": "236c30f5b9158082543a366ad067e01ed16df258ea28ee8d6f6754375ec3210b"
+  },
+  "fixture_source": "existing project-authored fixtures, manifest SHA-256 verified; no fixture generation or edits",
+  "build": {
+    "exit_code": 0,
+    "output": "[OK] verified Windows package\nRELEASE_DIR=C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr007-smoke-nw7vkoe0\\package space 中文\n",
+    "job_active_zero_after_stop": true,
+    "owned_root_stopped": true
+  },
+  "manifest_sha256": "4958e86d3a8b0d4740b9589cd37b633dba017ea6f4f45b494d7c441e9987d9ef",
+  "manifest_file_count": 1161,
+  "manifest_go_version": "go1.25.0",
+  "all_manifest_hashes_verified": true,
+  "preflight": {
+    "exit_code": 0,
+    "output": "PREFLIGHT_OK mode=Document address=127.0.0.1:8000 resource_paths_ascii=True (checksums/config only; runtime not loaded)\r\n",
+    "job_active_zero_after_stop": true,
+    "owned_root_stopped": true
+  },
+  "source_sha256_after": {
+    "build.bat": "e024d75bc4df153c89b638a5b22057822bb7a01009bd9c8a054b813296537874",
+    "cmd/releasepack/main.go": "a0e09ebdc8214a65ed984e622d5023431e93a69adfae7de7aba8dc1f0df76bb7",
+    "docs/deeptutor-ocr-operations.md": "0dba5beba4db5d27d2f8be0091dc96dff346695ea751515758cd28485b9659df",
+    "go.mod": "3fb1c81ea88ed02a482a7805b0e7c017fef95d4ad25af305763280499be8174f",
+    "go.sum": "4a7ea7f69df6fc3389a0df5e408b4e07f26c37edc56d2e389a396f5603f1976f",
+    "internal/releasepack/publish.go": "874660f3921e2a4fd8b8c6522f734f6941085248d919fd0c50d1fdd54153822a",
+    "internal/releasepack/release.go": "16aabc54c0c642e1bbfb12a900993310eeecc8cf952a9d07a1f455a3c11b044e",
+    "scripts/release/assets.json": "58c98ed02d6fe746285e0f66645d076a2deec293de432a53bfa28186e45402a1",
+    "scripts/release/ocr.config.example.psd1": "cf6d0086de7db0b95689201d6247cefc7bc58c004557cb420f4a9d6a16311cea",
+    "scripts/release/PROVENANCE.md": "30d9d87086923b74b3950101a2232e0a8d2b13ff315eda702f593418b2c49ce9",
+    "scripts/release/start-document.bat": "29101d9d96382dc0b0756b89047e5f3bd10f0bda218b0d8191cd9167216f314e",
+    "scripts/release/start-legacy.bat": "2f1fe89d8da581965d89d51cc36e65210ef1eaba2c6d65adf66f1d37bed4a517",
+    "scripts/release/start.ps1": "e1e76b783c83d912764fcf08716f3ffc47aad72602b2900b64fde8704b74dc67",
+    "scripts/release/verify-release.ps1": "99889a385cc18d360139c7c1c04a1e637840d100b743ba67fb62b0d9752ab3e9"
+  },
+  "sources_unchanged_during_run": true,
+  "script_unchanged_during_run": true,
+  "owned_temp_removed": true,
+  "finished_utc": "2026-12-08T04:20:13.477848+00:00"
+}
