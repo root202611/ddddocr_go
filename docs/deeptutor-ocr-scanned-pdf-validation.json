@@ -1,0 +1,1852 @@
+{
+  "auto_metrics": {
+    "pages": 9,
+    "reference_chars": 762,
+    "edits": 2,
+    "cer": 0.0026246719160104987,
+    "max_page_cer": 0.013793103448275862,
+    "order_passed": true
+  },
+  "case_runs": [
+    {
+      "elapsed_ms": 2399,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+          "lines": [
+            "校园的小花园里，几株薄荷正在长出新叶。",
+            "Students measure each plant before the morning lesson.",
+            "把日期和高度写在同一张表格中，便于比较。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            "阅读地图时，先找到方向标和比例尺。",
+            "The blue line marks a river near the science museum.",
+            "沿着河岸向东走，过桥后就能看见图书馆。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "8fd78146d70a8d2fcbb404099fc235391929b995925ee0dc3c0a2044a712a8c7",
+      "id": "native_text",
+      "mode": "auto",
+      "pages": [
+        {
+          "actual_method": "text_layer",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "text_layer",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 93,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "text_layer",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "text_layer",
+          "order_passed": true,
+          "page": 2,
+          "real_engine_result_identity": true,
+          "reference_chars": 88,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+        "markdown": "## Page 1\n\n校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。\n\n## Page 2\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+        "page_count": 2,
+        "elapsed_ms": 981,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "text_layer",
+            "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+            "lines": [
+              {
+                "text": "校园的小花园里，几株薄荷正在长出新叶。",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "Students measure each plant before the morning lesson.",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "把日期和高度写在同一张表格中，便于比较。",
+                "box": null,
+                "score": null
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "width": 1778,
+            "height": 500,
+            "method": "text_layer",
+            "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+            "lines": [
+              {
+                "text": "阅读地图时，先找到方向标和比例尺。",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "The blue line marks a river near the science museum.",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "沿着河岸向东走，过桥后就能看见图书馆。",
+                "box": null,
+                "score": null
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 12854,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+          "lines": [
+            "校园的小花园里，几株薄荷正在长出新叶。",
+            "Students measure each plant before the morning lesson.",
+            "把日期和高度写在同一张表格中，便于比较。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            "阅读地图时，先找到方向标和比例尺。",
+            "The blue line marks a river near the science museum.",
+            "沿着河岸向东走，过桥后就能看见图书馆。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "8fd78146d70a8d2fcbb404099fc235391929b995925ee0dc3c0a2044a712a8c7",
+      "id": "native_text",
+      "mode": "force",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 93,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 2,
+          "real_engine_result_identity": true,
+          "reference_chars": 88,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+        "markdown": "## Page 1\n\n校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。\n\n## Page 2\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+        "page_count": 2,
+        "elapsed_ms": 6775,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "校园的小花园里，几株薄荷正在长出新叶。\nStudents measure each plant before the morning lesson.\n把日期和高度写在同一张表格中，便于比较。",
+            "lines": [
+              {
+                "text": "校园的小花园里，几株薄荷正在长出新叶。",
+                "box": [
+                  [
+                    84,
+                    74
+                  ],
+                  [
+                    1003,
+                    74
+                  ],
+                  [
+                    1003,
+                    134
+                  ],
+                  [
+                    84,
+                    134
+                  ]
+                ],
+                "score": 0.99824
+              },
+              {
+                "text": "Students measure each plant before the morning lesson.",
+                "box": [
+                  [
+                    80,
+                    196
+                  ],
+                  [
+                    1371,
+                    199
+                  ],
+                  [
+                    1371,
+                    264
+                  ],
+                  [
+                    80,
+                    261
+                  ]
+                ],
+                "score": 0.99837
+              },
+              {
+                "text": "把日期和高度写在同一张表格中，便于比较。",
+                "box": [
+                  [
+                    83,
+                    323
+                  ],
+                  [
+                    1056,
+                    323
+                  ],
+                  [
+                    1056,
+                    386
+                  ],
+                  [
+                    83,
+                    386
+                  ]
+                ],
+                "score": 0.99317
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+            "lines": [
+              {
+                "text": "阅读地图时，先找到方向标和比例尺。",
+                "box": [
+                  [
+                    83,
+                    72
+                  ],
+                  [
+                    905,
+                    73
+                  ],
+                  [
+                    905,
+                    136
+                  ],
+                  [
+                    83,
+                    134
+                  ]
+                ],
+                "score": 0.99963
+              },
+              {
+                "text": "The blue line marks a river near the science museum.",
+                "box": [
+                  [
+                    83,
+                    198
+                  ],
+                  [
+                    1294,
+                    202
+                  ],
+                  [
+                    1294,
+                    258
+                  ],
+                  [
+                    83,
+                    255
+                  ]
+                ],
+                "score": 0.98904
+              },
+              {
+                "text": "沿着河岸向东走，过桥后就能看见图书馆。",
+                "box": [
+                  [
+                    83,
+                    324
+                  ],
+                  [
+                    1006,
+                    324
+                  ],
+                  [
+                    1006,
+                    385
+                  ],
+                  [
+                    83,
+                    385
+                  ]
+                ],
+                "score": 0.99949
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 6303,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "6175ea5ea2fe9f4f14c4bd889d6daf468f2ae829f6062f8fc64ffc5aa2e53e1a",
+      "id": "scanned",
+      "mode": "auto",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 56,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "markdown": "## Page 1\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "page_count": 1,
+        "elapsed_ms": 2930,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+            "lines": [
+              {
+                "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+                "box": [
+                  [
+                    81,
+                    71
+                  ],
+                  [
+                    1057,
+                    71
+                  ],
+                  [
+                    1057,
+                    135
+                  ],
+                  [
+                    81,
+                    135
+                  ]
+                ],
+                "score": 0.99937
+              },
+              {
+                "text": "同学们把昨天读过的故事写在卡片上。",
+                "box": [
+                  [
+                    83,
+                    196
+                  ],
+                  [
+                    905,
+                    195
+                  ],
+                  [
+                    905,
+                    260
+                  ],
+                  [
+                    83,
+                    262
+                  ]
+                ],
+                "score": 0.99905
+              },
+              {
+                "text": "分享时先听别人说完，再提出自己的问题。",
+                "box": [
+                  [
+                    82,
+                    321
+                  ],
+                  [
+                    1004,
+                    323
+                  ],
+                  [
+                    1003,
+                    386
+                  ],
+                  [
+                    82,
+                    384
+                  ]
+                ],
+                "score": 0.99844
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 6162,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "6175ea5ea2fe9f4f14c4bd889d6daf468f2ae829f6062f8fc64ffc5aa2e53e1a",
+      "id": "scanned",
+      "mode": "force",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 56,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "markdown": "## Page 1\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "page_count": 1,
+        "elapsed_ms": 3104,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+            "lines": [
+              {
+                "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+                "box": [
+                  [
+                    81,
+                    71
+                  ],
+                  [
+                    1057,
+                    71
+                  ],
+                  [
+                    1057,
+                    135
+                  ],
+                  [
+                    81,
+                    135
+                  ]
+                ],
+                "score": 0.99937
+              },
+              {
+                "text": "同学们把昨天读过的故事写在卡片上。",
+                "box": [
+                  [
+                    83,
+                    196
+                  ],
+                  [
+                    905,
+                    195
+                  ],
+                  [
+                    905,
+                    260
+                  ],
+                  [
+                    83,
+                    262
+                  ]
+                ],
+                "score": 0.99905
+              },
+              {
+                "text": "分享时先听别人说完，再提出自己的问题。",
+                "box": [
+                  [
+                    82,
+                    321
+                  ],
+                  [
+                    1004,
+                    323
+                  ],
+                  [
+                    1003,
+                    386
+                  ],
+                  [
+                    82,
+                    384
+                  ]
+                ],
+                "score": 0.99844
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 6637,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "lines": [
+            "小组先比较两份记录，再讨论观察到的差异。",
+            "Read the notes before answering each question.",
+            "观察日记 Field notes: 今天的天空格外明亮。",
+            "We planted three seeds, 然后给花盆浇了水。",
+            "下周再测量高度，并写下每一天的变化。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "a32bb094e7d88e5ce4332fb8f6e0924eb4580829b70beb8f7c9c632926412deb",
+      "id": "same_page_mixed",
+      "mode": "auto",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0.013793103448275862,
+          "edits": 2,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 145,
+          "render_height": 834,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+        "markdown": "## Page 1\n\n小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+        "page_count": 1,
+        "elapsed_ms": 3247,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 834,
+            "method": "ocr",
+            "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+            "lines": [
+              {
+                "text": "小组先比较两份记录，再讨论观察到的差异。",
+                "box": [
+                  [
+                    86,
+                    74
+                  ],
+                  [
+                    1052,
+                    74
+                  ],
+                  [
+                    1052,
+                    133
+                  ],
+                  [
+                    86,
+                    133
+                  ]
+                ],
+                "score": 0.99888
+              },
+              {
+                "text": "Read the notes before answering each question.",
+                "box": [
+                  [
+                    83,
+                    197
+                  ],
+                  [
+                    1176,
+                    203
+                  ],
+                  [
+                    1176,
+                    266
+                  ],
+                  [
+                    82,
+                    261
+                  ]
+                ],
+                "score": 0.96954
+              },
+              {
+                "text": "观察日记 Field notes:今天的天空格外明亮。",
+                "box": [
+                  [
+                    82,
+                    371
+                  ],
+                  [
+                    1061,
+                    371
+                  ],
+                  [
+                    1061,
+                    434
+                  ],
+                  [
+                    82,
+                    434
+                  ]
+                ],
+                "score": 0.9757
+              },
+              {
+                "text": "We planted three seeds,然后给花盆浇了水。",
+                "box": [
+                  [
+                    82,
+                    493
+                  ],
+                  [
+                    1103,
+                    489
+                  ],
+                  [
+                    1103,
+                    559
+                  ],
+                  [
+                    83,
+                    563
+                  ]
+                ],
+                "score": 0.98322
+              },
+              {
+                "text": "下周再测量高度，并写下每一天的变化。",
+                "box": [
+                  [
+                    84,
+                    617
+                  ],
+                  [
+                    960,
+                    621
+                  ],
+                  [
+                    959,
+                    687
+                  ],
+                  [
+                    83,
+                    684
+                  ]
+                ],
+                "score": 0.99954
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 6367,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "lines": [
+            "小组先比较两份记录，再讨论观察到的差异。",
+            "Read the notes before answering each question.",
+            "观察日记 Field notes: 今天的天空格外明亮。",
+            "We planted three seeds, 然后给花盆浇了水。",
+            "下周再测量高度，并写下每一天的变化。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "a32bb094e7d88e5ce4332fb8f6e0924eb4580829b70beb8f7c9c632926412deb",
+      "id": "same_page_mixed",
+      "mode": "force",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0.013793103448275862,
+          "edits": 2,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 145,
+          "render_height": 834,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+        "markdown": "## Page 1\n\n小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+        "page_count": 1,
+        "elapsed_ms": 3038,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 834,
+            "method": "ocr",
+            "text": "小组先比较两份记录，再讨论观察到的差异。\nRead the notes before answering each question.\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds,然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+            "lines": [
+              {
+                "text": "小组先比较两份记录，再讨论观察到的差异。",
+                "box": [
+                  [
+                    86,
+                    74
+                  ],
+                  [
+                    1052,
+                    74
+                  ],
+                  [
+                    1052,
+                    133
+                  ],
+                  [
+                    86,
+                    133
+                  ]
+                ],
+                "score": 0.99888
+              },
+              {
+                "text": "Read the notes before answering each question.",
+                "box": [
+                  [
+                    83,
+                    197
+                  ],
+                  [
+                    1176,
+                    203
+                  ],
+                  [
+                    1176,
+                    266
+                  ],
+                  [
+                    82,
+                    261
+                  ]
+                ],
+                "score": 0.96954
+              },
+              {
+                "text": "观察日记 Field notes:今天的天空格外明亮。",
+                "box": [
+                  [
+                    82,
+                    371
+                  ],
+                  [
+                    1061,
+                    371
+                  ],
+                  [
+                    1061,
+                    434
+                  ],
+                  [
+                    82,
+                    434
+                  ]
+                ],
+                "score": 0.9757
+              },
+              {
+                "text": "We planted three seeds,然后给花盆浇了水。",
+                "box": [
+                  [
+                    82,
+                    493
+                  ],
+                  [
+                    1103,
+                    489
+                  ],
+                  [
+                    1103,
+                    559
+                  ],
+                  [
+                    83,
+                    563
+                  ]
+                ],
+                "score": 0.98322
+              },
+              {
+                "text": "下周再测量高度，并写下每一天的变化。",
+                "box": [
+                  [
+                    84,
+                    617
+                  ],
+                  [
+                    960,
+                    621
+                  ],
+                  [
+                    959,
+                    687
+                  ],
+                  [
+                    83,
+                    684
+                  ]
+                ],
+                "score": 0.99954
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 5883,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            "阅读地图时，先找到方向标和比例尺。",
+            "The blue line marks a river near the science museum.",
+            "沿着河岸向东走，过桥后就能看见图书馆。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "lines": [
+            "A quiet library gives every reader room to think.",
+            "Keep a short note about the book you read today.",
+            "Share one useful idea with a friend after class."
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "3ce31a2cf6a2e4aec7da43446f62afe7cc969112d3da9e5c20f2f3e89afe74b6",
+      "id": "mixed_pages",
+      "mode": "auto",
+      "pages": [
+        {
+          "actual_method": "text_layer",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "text_layer",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 88,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 2,
+          "real_engine_result_identity": true,
+          "reference_chars": 145,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。\n\nA quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+        "markdown": "## Page 1\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。\n\n## Page 2\n\nA quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+        "page_count": 2,
+        "elapsed_ms": 2725,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "text_layer",
+            "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+            "lines": [
+              {
+                "text": "阅读地图时，先找到方向标和比例尺。",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "The blue line marks a river near the science museum.",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "沿着河岸向东走，过桥后就能看见图书馆。",
+                "box": null,
+                "score": null
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+            "lines": [
+              {
+                "text": "A quiet library gives every reader room to think.",
+                "box": [
+                  [
+                    77,
+                    66
+                  ],
+                  [
+                    1249,
+                    63
+                  ],
+                  [
+                    1249,
+                    141
+                  ],
+                  [
+                    77,
+                    144
+                  ]
+                ],
+                "score": 0.98457
+              },
+              {
+                "text": "Keep a short note about the book you read today.",
+                "box": [
+                  [
+                    78,
+                    188
+                  ],
+                  [
+                    1298,
+                    188
+                  ],
+                  [
+                    1298,
+                    268
+                  ],
+                  [
+                    78,
+                    268
+                  ]
+                ],
+                "score": 0.99135
+              },
+              {
+                "text": "Share one useful idea with a friend after class.",
+                "box": [
+                  [
+                    83,
+                    317
+                  ],
+                  [
+                    1193,
+                    319
+                  ],
+                  [
+                    1193,
+                    381
+                  ],
+                  [
+                    83,
+                    379
+                  ]
+                ],
+                "score": 0.98279
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 9933,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+          "lines": [
+            "阅读地图时，先找到方向标和比例尺。",
+            "The blue line marks a river near the science museum.",
+            "沿着河岸向东走，过桥后就能看见图书馆。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+          "lines": [
+            "A quiet library gives every reader room to think.",
+            "Keep a short note about the book you read today.",
+            "Share one useful idea with a friend after class."
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "3ce31a2cf6a2e4aec7da43446f62afe7cc969112d3da9e5c20f2f3e89afe74b6",
+      "id": "mixed_pages",
+      "mode": "force",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 88,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 2,
+          "real_engine_result_identity": true,
+          "reference_chars": 145,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。\n\nA quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+        "markdown": "## Page 1\n\n阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。\n\n## Page 2\n\nA quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+        "page_count": 2,
+        "elapsed_ms": 4744,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "阅读地图时，先找到方向标和比例尺。\nThe blue line marks a river near the science museum.\n沿着河岸向东走，过桥后就能看见图书馆。",
+            "lines": [
+              {
+                "text": "阅读地图时，先找到方向标和比例尺。",
+                "box": [
+                  [
+                    83,
+                    72
+                  ],
+                  [
+                    905,
+                    73
+                  ],
+                  [
+                    905,
+                    136
+                  ],
+                  [
+                    83,
+                    134
+                  ]
+                ],
+                "score": 0.99963
+              },
+              {
+                "text": "The blue line marks a river near the science museum.",
+                "box": [
+                  [
+                    83,
+                    198
+                  ],
+                  [
+                    1294,
+                    202
+                  ],
+                  [
+                    1294,
+                    258
+                  ],
+                  [
+                    83,
+                    255
+                  ]
+                ],
+                "score": 0.98904
+              },
+              {
+                "text": "沿着河岸向东走，过桥后就能看见图书馆。",
+                "box": [
+                  [
+                    83,
+                    324
+                  ],
+                  [
+                    1006,
+                    324
+                  ],
+                  [
+                    1006,
+                    385
+                  ],
+                  [
+                    83,
+                    385
+                  ]
+                ],
+                "score": 0.99949
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+            "lines": [
+              {
+                "text": "A quiet library gives every reader room to think.",
+                "box": [
+                  [
+                    77,
+                    66
+                  ],
+                  [
+                    1249,
+                    63
+                  ],
+                  [
+                    1249,
+                    141
+                  ],
+                  [
+                    77,
+                    144
+                  ]
+                ],
+                "score": 0.98457
+              },
+              {
+                "text": "Keep a short note about the book you read today.",
+                "box": [
+                  [
+                    78,
+                    188
+                  ],
+                  [
+                    1298,
+                    188
+                  ],
+                  [
+                    1298,
+                    268
+                  ],
+                  [
+                    78,
+                    268
+                  ]
+                ],
+                "score": 0.99135
+              },
+              {
+                "text": "Share one useful idea with a friend after class.",
+                "box": [
+                  [
+                    83,
+                    317
+                  ],
+                  [
+                    1193,
+                    319
+                  ],
+                  [
+                    1193,
+                    381
+                  ],
+                  [
+                    83,
+                    379
+                  ]
+                ],
+                "score": 0.98279
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 7264,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+          "lines": [
+            "这份练习在两页内容之间保留了一张空白页。",
+            "Use the empty page for a drawing after the lesson.",
+            "空白不表示文件结束，后面还有一页阅读材料。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "",
+          "lines": [],
+          "method": "text_layer",
+          "blank": true
+        },
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "90c494c15dc8f996b8db1bd9bf635b483b8611bc8fd834646419cf68e4c23f0b",
+      "id": "blank_page",
+      "mode": "auto",
+      "pages": [
+        {
+          "actual_method": "text_layer",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "text_layer",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 91,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "text_layer",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "text_layer",
+          "order_passed": true,
+          "page": 2,
+          "real_engine_result_identity": true,
+          "reference_chars": 0,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 3,
+          "real_engine_result_identity": true,
+          "reference_chars": 56,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。\n\n\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "markdown": "## Page 1\n\n这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。\n\n## Page 2\n\n## Page 3\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "page_count": 3,
+        "elapsed_ms": 3083,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "text_layer",
+            "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+            "lines": [
+              {
+                "text": "这份练习在两页内容之间保留了一张空白页。",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "Use the empty page for a drawing after the lesson.",
+                "box": null,
+                "score": null
+              },
+              {
+                "text": "空白不表示文件结束，后面还有一页阅读材料。",
+                "box": null,
+                "score": null
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "width": 1778,
+            "height": 500,
+            "method": "text_layer",
+            "text": "",
+            "lines": []
+          },
+          {
+            "page": 3,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+            "lines": [
+              {
+                "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+                "box": [
+                  [
+                    81,
+                    71
+                  ],
+                  [
+                    1057,
+                    71
+                  ],
+                  [
+                    1057,
+                    135
+                  ],
+                  [
+                    81,
+                    135
+                  ]
+                ],
+                "score": 0.99937
+              },
+              {
+                "text": "同学们把昨天读过的故事写在卡片上。",
+                "box": [
+                  [
+                    83,
+                    196
+                  ],
+                  [
+                    905,
+                    195
+                  ],
+                  [
+                    905,
+                    260
+                  ],
+                  [
+                    83,
+                    262
+                  ]
+                ],
+                "score": 0.99905
+              },
+              {
+                "text": "分享时先听别人说完，再提出自己的问题。",
+                "box": [
+                  [
+                    82,
+                    321
+                  ],
+                  [
+                    1004,
+                    323
+                  ],
+                  [
+                    1003,
+                    386
+                  ],
+                  [
+                    82,
+                    384
+                  ]
+                ],
+                "score": 0.99844
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 11311,
+      "expected_error": "",
+      "expected_pages": [
+        {
+          "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+          "lines": [
+            "这份练习在两页内容之间保留了一张空白页。",
+            "Use the empty page for a drawing after the lesson.",
+            "空白不表示文件结束，后面还有一页阅读材料。"
+          ],
+          "method": "text_layer",
+          "blank": false
+        },
+        {
+          "text": "",
+          "lines": [],
+          "method": "text_layer",
+          "blank": true
+        },
+        {
+          "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+          "lines": [
+            "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+            "同学们把昨天读过的故事写在卡片上。",
+            "分享时先听别人说完，再提出自己的问题。"
+          ],
+          "method": "ocr",
+          "blank": false
+        }
+      ],
+      "expected_status": 200,
+      "fixture_sha256": "90c494c15dc8f996b8db1bd9bf635b483b8611bc8fd834646419cf68e4c23f0b",
+      "id": "blank_page",
+      "mode": "force",
+      "pages": [
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 1,
+          "real_engine_result_identity": true,
+          "reference_chars": 91,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "text_layer",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "text_layer",
+          "order_passed": true,
+          "page": 2,
+          "real_engine_result_identity": true,
+          "reference_chars": 0,
+          "render_height": 500,
+          "render_width": 1778
+        },
+        {
+          "actual_method": "ocr",
+          "cer": 0,
+          "edits": 0,
+          "expected_method": "ocr",
+          "order_passed": true,
+          "page": 3,
+          "real_engine_result_identity": true,
+          "reference_chars": 56,
+          "render_height": 500,
+          "render_width": 1778
+        }
+      ],
+      "passed": true,
+      "real_engine_result_identity": true,
+      "result": {
+        "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。\n\n\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "markdown": "## Page 1\n\n这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。\n\n## Page 2\n\n## Page 3\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "page_count": 3,
+        "elapsed_ms": 5492,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "这份练习在两页内容之间保留了一张空白页。\nUse the empty page for a drawing after the lesson.\n空白不表示文件结束，后面还有一页阅读材料。",
+            "lines": [
+              {
+                "text": "这份练习在两页内容之间保留了一张空白页。",
+                "box": [
+                  [
+                    81,
+                    73
+                  ],
+                  [
+                    1056,
+                    73
+                  ],
+                  [
+                    1056,
+                    136
+                  ],
+                  [
+                    81,
+                    136
+                  ]
+                ],
+                "score": 0.99929
+              },
+              {
+                "text": "Use the empty page for a drawing after the lesson.",
+                "box": [
+                  [
+                    81,
+                    199
+                  ],
+                  [
+                    1232,
+                    199
+                  ],
+                  [
+                    1232,
+                    266
+                  ],
+                  [
+                    81,
+                    266
+                  ]
+                ],
+                "score": 0.97996
+              },
+              {
+                "text": "空白不表示文件结束，后面还有一页阅读材料。",
+                "box": [
+                  [
+                    85,
+                    324
+                  ],
+                  [
+                    1104,
+                    324
+                  ],
+                  [
+                    1104,
+                    385
+                  ],
+                  [
+                    85,
+                    385
+                  ]
+                ],
+                "score": 0.99936
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "width": 1778,
+            "height": 500,
+            "method": "text_layer",
+            "text": "",
+            "lines": []
+          },
+          {
+            "page": 3,
+            "width": 1778,
+            "height": 500,
+            "method": "ocr",
+            "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+            "lines": [
+              {
+                "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+                "box": [
+                  [
+                    81,
+                    71
+                  ],
+                  [
+                    1057,
+                    71
+                  ],
+                  [
+                    1057,
+                    135
+                  ],
+                  [
+                    81,
+                    135
+                  ]
+                ],
+                "score": 0.99937
+              },
+              {
+                "text": "同学们把昨天读过的故事写在卡片上。",
+                "box": [
+                  [
+                    83,
+                    196
+                  ],
+                  [
+                    905,
+                    195
+                  ],
+                  [
+                    905,
+                    260
+                  ],
+                  [
+                    83,
+                    262
+                  ]
+                ],
+                "score": 0.99905
+              },
+              {
+                "text": "分享时先听别人说完，再提出自己的问题。",
+                "box": [
+                  [
+                    82,
+                    321
+                  ],
+                  [
+                    1004,
+                    323
+                  ],
+                  [
+                    1003,
+                    386
+                  ],
+                  [
+                    82,
+                    384
+                  ]
+                ],
+                "score": 0.99844
+              }
+            ]
+          }
+        ]
+      },
+      "return_boxes_false_only_omits_coordinates": true,
+      "service_status": 200
+    },
+    {
+      "elapsed_ms": 147,
+      "error": "PDF input cannot be processed",
+      "error_kind": "unprocessable",
+      "expected_error": "encrypted",
+      "expected_pages": [],
+      "expected_status": 422,
+      "fixture_sha256": "44dc2ed001bcc1b1898e4e486b6dc2a07bd54566264b98ce931075a6de876b21",
+      "id": "encrypted",
+      "mode": "auto",
+      "passed": true,
+      "result": {
+        "text": "",
+        "markdown": "",
+        "page_count": 0,
+        "elapsed_ms": 0,
+        "pages": null
+      },
+      "service_status": 422
+    },
+    {
+      "elapsed_ms": 120,
+      "error": "PDF input cannot be processed",
+      "error_kind": "unprocessable",
+      "expected_error": "corrupt",
+      "expected_pages": [],
+      "expected_status": 422,
+      "fixture_sha256": "203dbcade785eabfee03208197ac9cdbe2f779e2d7432ded070a68d9b7e1dfae",
+      "id": "corrupt",
+      "mode": "auto",
+      "passed": true,
+      "result": {
+        "text": "",
+        "markdown": "",
+        "page_count": 0,
+        "elapsed_ms": 0,
+        "pages": null
+      },
+      "service_status": 422
+    }
+  ],
+  "created_utc": "2026-12-08T02:18:48Z",
+  "forced_metrics_separate_denominator": {
+    "pages": 9,
+    "reference_chars": 762,
+    "edits": 2,
+    "cer": 0.0026246719160104987,
+    "max_page_cer": 0.013793103448275862,
+    "order_passed": true
+  },
+  "go_version": "go1.25.0",
+  "legacy_after_document_close": "MtJe",
+  "legacy_after_document_close_passed": true,
+  "manifest_sha256": "922c869b8b8db17e7c195649facd0a51e57421e760b482dc1f28695f4a4018d7",
+  "normalization": "existing scoreText: NFC and CRLF/CR to LF then remove LF only; English spaces, punctuation and case retained",
+  "passed": true,
+  "platform": "windows/amd64",
+  "render_dpi": 200,
+  "resources": [
+    {
+      "path": "D:\\GoP\\ocr_api\\onnxruntime.dll",
+      "sha256": "581b3c87f7944a3cdeeaa3dd048e3f4261aa4dc777a57ea154674ece1d04c575"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\common_old.onnx",
+      "sha256": "b1d5e1344954355b10b40632062b8a9def06bcc33229fb667274662bf31dcf3f"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\common_old.charset.json",
+      "sha256": "9359f328328c7bc3a1018be2e5f442e8e755d2e92cf91231815768101765b404"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\models\\document\\ch_PP-OCRv5_mobile_det.onnx",
+      "sha256": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\models\\document\\ch_PP-OCRv5_rec_mobile_infer.onnx",
+      "sha256": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\models\\document\\ppocrv5_dict.txt",
+      "sha256": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdfinfo.exe",
+      "sha256": "0824a83354a331469be7d0c2ab3691af46bef6ed89799cbdc5fb532dc4886c72"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdftotext.exe",
+      "sha256": "eedb0417a5a70eae7901151cb1a8902d7890187c4bd0535ca54e2c3924584db5"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdftoppm.exe",
+      "sha256": "0c7853d56bc7a0679417b2f84d58608c1c381c4ec712b07c8e4e29d36582f67e"
+    },
+    {
+      "path": "D:\\GoP\\ocr_api\\tools\\poppler\\Library\\bin\\pdfimages.exe",
+      "sha256": "be80837821a99cbfcbb2f3fcf4f81d575993bfd09ea96db4837067a204a23088"
+    }
+  ],
+  "runtime_version": "1.25.0",
+  "scope": "OCR005 real Go model and pinned Poppler on seven fixed synthetic PDFs; service status mapping, not HTTP/NAS/endurance qualification",
+  "source_base": "37beb0c",
+  "source_state": "workingtree",
+  "temporary_workspaces_removed": true,
+  "thresholds": {
+    "each_page_cer": 0.1,
+    "overall_cer": 0.05
+  }
+}

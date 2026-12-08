@@ -1,6 +1,6 @@
 # OCR-006 验证文档异常链路与资源稳定性
 
-状态：blocked。优先级：P1。标签：dependency-blocked。执行类型：AFK。日期：2026-12-07。
+状态：ready。优先级：P1。标签：ready-for-agent。执行类型：AFK。日期：2026-12-07。
 
 ## Parent
 
@@ -24,7 +24,7 @@
 
 ## Blocked by
 
-[OCR-005](OCR-005-scanned-mixed-pdf.md)。
+无；前置 [OCR-005](OCR-005-scanned-mixed-pdf.md) 已完成图片/原生/扫描/混合 PDF 及基础限制，真实质量和进程报告可复用。本单继续做完整异常覆盖与 50 文档资源耐久，不把前序功能测试当作耐久验收。
 
 ## 实施记录
 

@@ -95,6 +95,12 @@ func TestPopplerHelper(t *testing.T) {
 	case "invalidutf8":
 		_, _ = os.Stdout.Write([]byte{255})
 		os.Exit(0)
+	case "largeinvalidutf8":
+		_, _ = os.Stdout.Write([]byte(strings.Repeat("\xff", 20<<20)))
+		os.Exit(0)
+	case "invalidmanylines":
+		_, _ = os.Stdout.Write([]byte(strings.Repeat("\xff\n", 100001)))
+		os.Exit(0)
 	}
 	switch tool {
 	case "pdfinfo":

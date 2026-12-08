@@ -2,6 +2,8 @@
 
 日期：2026-12-08。范围：有效文字层、无栅格图的单栏 PDF，支持多页及真正空白页。JSON 与 Tika 共用解析流程；扫描 PDF、文字与栅格图混合页、强制 OCR 留给 OCR-005，本阶段整份返回 422，不交付部分页。
 
+阶段更新：本页为已审核并以 `37beb0c` 提交的 OCR-004 说明，424 项报告保留为当时快照。OCR-005 已实现扫描、混合和 force PDF，详见 [后续接口说明](deeptutor-ocr-scanned-pdf-api.md)；下文阶段性的扫描/force 422 不是当前行为。加密、损坏及不可识别的非空页仍整份失败。
+
 ## 配置与启动
 
 先按 [固定资源准备说明](../scripts/documentcheck/README.md) 准备 OCR 模型和 Poppler Windows **26.09.0-0**。保留完整 `tools/poppler/Library` 及相邻 `share` 布局，不是只复制四个 EXE。工具来源、哈希与再分发注意事项见 [PDF 后端证据](deeptutor-ocr-pdf-backend.md)。本阶段不修改 release 打包，跨机分发仍由 OCR-007 验证。

@@ -83,7 +83,7 @@ func TestNativePDFServiceResultAndCoordinates(t *testing.T) {
 }
 
 func TestNativePDFWholeDocumentFailure(t *testing.T) {
-	for _, kind := range []string{"raster", "force", "encrypted", "invalid text", "invalid UTF8", "page order", "oversized", "page limit", "temporary cap", "backend failure", "image-only"} {
+	for _, kind := range []string{"encrypted", "page order", "oversized", "page limit", "temporary cap", "backend failure", "image-only"} {
 		t.Run(kind, func(t *testing.T) {
 			backend := nativePDFStub()
 			opts := DefaultPDFOptions()
@@ -92,16 +92,8 @@ func TestNativePDFWholeDocumentFailure(t *testing.T) {
 			req := pdfRequest()
 			expected := Unprocessable
 			switch kind {
-			case "raster":
-				backend.info.Pages[1].HasRaster = true
-			case "force":
-				req.OCRMode = "force"
 			case "encrypted":
 				backend.info.Encrypted = true
-			case "invalid text":
-				backend.texts[1] = "bad \ufffd text"
-			case "invalid UTF8":
-				backend.texts[1] = "bad \xff text"
 			case "page order":
 				backend.info.Pages[1].Page = 3
 			case "oversized":
@@ -153,8 +145,8 @@ func TestNativePDFBlankAndOutlinedText(t *testing.T) {
 				if err != nil || len(result.Pages) != 2 || result.Pages[0].Text != "" || result.Pages[0].Lines == nil || len(result.Pages[0].Lines) != 0 || !strings.Contains(result.Markdown, "## Page 1\n\n## Page 2") {
 					t.Fatalf("blank page dropped: %+v err=%v", result, err)
 				}
-			} else if KindOf(err) != Unprocessable || result.PageCount != 0 {
-				t.Fatalf("outlined text mistaken for blank: %+v err=%v", result, err)
+			} else if err != nil || result.PageCount != 2 || result.Pages[0].Method != "ocr" || !strings.Contains(result.Pages[0].Text, "Hello world") {
+				t.Fatalf("outlined text was not OCRed: %+v err=%v", result, err)
 			}
 		})
 	}
@@ -300,7 +292,7 @@ func TestNativePDFFinalAssemblyObservesCancellation(t *testing.T) {
 	}
 }
 
-func TestNativePDFControlOnlyTextIsNotBlank(t *testing.T) {
+func TestPDFControlOnlyLayerIsDiscardedBeforeBlankValidation(t *testing.T) {
 	for _, text := range []string{"\v\n", "\f\n", "\u0085\n"} {
 		backend := nativePDFStub()
 		backend.texts[0] = text
@@ -312,8 +304,8 @@ func TestNativePDFControlOnlyTextIsNotBlank(t *testing.T) {
 		svc := NewServiceWithPDF(validEngine(), DefaultLimits(), backend, DefaultPDFOptions())
 		result, err := svc.Parse(context.Background(), pdfRequest())
 		_ = svc.Close()
-		if KindOf(err) != Unprocessable || result.PageCount != 0 {
-			t.Fatalf("abnormal controls accepted as blank: %q pages=%d err=%v", text, result.PageCount, err)
+		if err != nil || result.PageCount != 2 || result.Pages[0].Text != "" || len(result.Pages[0].Lines) != 0 {
+			t.Fatalf("invalid layer was not replaced by verified blank render: %q result=%+v err=%v", text, result, err)
 		}
 	}
 }

@@ -29,7 +29,7 @@ func TestNativePDFRealService(t *testing.T) {
 	var manifest struct {
 		Cases []struct {
 			ID, Path, Kind, SHA256 string
-			Pages                  []struct{ Text string }
+			Pages                  []struct{ Text, Method string }
 		}
 	}
 	if err := json.Unmarshal(raw, &manifest); err != nil {
@@ -56,7 +56,7 @@ func TestNativePDFRealService(t *testing.T) {
 				t.Fatal("fixture changed")
 			}
 			result, err := svc.Parse(context.Background(), Request{Data: data, FileName: "../../原生.pdf", ReturnBoxes: true})
-			if fixture.ID != "native_text" {
+			if fixture.ID == "encrypted" || fixture.ID == "corrupt" {
 				if KindOf(err) != Unprocessable || result.PageCount != 0 {
 					t.Fatalf("non-native input leaked partial result: pages=%d err=%v", result.PageCount, err)
 				}
@@ -64,6 +64,14 @@ func TestNativePDFRealService(t *testing.T) {
 			}
 			if err != nil || result.PageCount != len(fixture.Pages) {
 				t.Fatalf("native pages=%d err=%v", result.PageCount, err)
+			}
+			if fixture.ID != "native_text" {
+				for i, page := range result.Pages {
+					if page.Page != i+1 || page.Method != fixture.Pages[i].Method || (page.Method == "text_layer" && page.Text != fixture.Pages[i].Text) {
+						t.Fatalf("page strategy/order drift: %+v", page)
+					}
+				}
+				return
 			}
 			texts := make([]string, len(result.Pages))
 			for i, page := range result.Pages {
@@ -82,7 +90,7 @@ func TestNativePDFRealService(t *testing.T) {
 			}
 		})
 	}
-	if seen != 7 || engine.calls.Load() != 0 {
+	if seen != 7 || engine.calls.Load() != 4 {
 		t.Fatalf("PDF cases=%d OCR calls=%d", seen, engine.calls.Load())
 	}
 	files, err := os.ReadDir(opts.TempDir)

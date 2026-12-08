@@ -3,6 +3,7 @@ package document
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"image"
 	"math"
 	"strings"
@@ -127,38 +128,50 @@ func (j *Job) Parse(req Request) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	blank, err := blankImage(j.ctx, img)
+	page, err := j.service.recognizeImagePage(j.ctx, img, 1, req.ReturnBoxes)
 	if err != nil {
 		return Result{}, err
 	}
+	return Result{Text: page.Text, Markdown: page.markdown, PageCount: 1, ElapsedMS: time.Since(j.started).Milliseconds(), Pages: []Page{page}}, nil
+}
+
+func (s *Service) recognizeImagePage(ctx context.Context, img *image.NRGBA, pageNumber int, returnBoxes bool) (Page, error) {
+	blank, err := blankImage(ctx, img)
+	if err != nil {
+		return Page{}, err
+	}
 	lines := []Line{}
 	if !blank {
-		lines, err = j.service.engine.Recognize(j.ctx, img)
+		lines, err = s.engine.Recognize(ctx, img)
 		if err != nil {
-			return Result{}, err
+			return Page{}, err
 		}
 		if len(lines) == 0 {
-			return Result{}, Fail(Unprocessable, "nonblank image contains no recognized text", nil)
+			return Page{}, Fail(Unprocessable, "nonblank image contains no recognized text", nil)
 		}
 	}
-	if err = j.ctx.Err(); err != nil {
-		return Result{}, err
+	if err = ctx.Err(); err != nil {
+		return Page{}, err
 	}
 	copyLines := make([]Line, len(lines))
 	texts := make([]string, len(lines))
 	for index, line := range lines {
+		if strings.TrimSpace(line.Text) == "" {
+			return Page{}, Fail(Unprocessable, "nonblank image contains no effective recognized text", nil)
+		}
 		if line.Text == "" || line.Score == nil || math.IsNaN(*line.Score) || math.IsInf(*line.Score, 0) || *line.Score < 0 || *line.Score > 1 {
-			return Result{}, Fail(Internal, "invalid recognition result", nil)
+			return Page{}, Fail(Internal, "invalid recognition result", nil)
 		}
 		copyLines[index] = line
-		if req.ReturnBoxes {
+		copyLines[index].includeBox = false
+		if returnBoxes {
 			if line.Box == nil {
-				return Result{}, Fail(Internal, "recognition coordinates missing", nil)
+				return Page{}, Fail(Internal, "recognition coordinates missing", nil)
 			}
 			box := *line.Box
 			for _, point := range box {
 				if !finitePoint(point) || point[0] < 0 || point[1] < 0 || point[0] > float64(img.Bounds().Dx()) || point[1] > float64(img.Bounds().Dy()) {
-					return Result{}, Fail(Internal, "invalid recognition coordinates", nil)
+					return Page{}, Fail(Internal, "invalid recognition coordinates", nil)
 				}
 			}
 			copyLines[index].Box = &box
@@ -170,7 +183,7 @@ func (j *Job) Parse(req Request) (Result, error) {
 		texts[index] = line.Text
 	}
 	text := strings.Join(texts, "\n")
-	return Result{Text: text, Markdown: pageMarkdown(lines), PageCount: 1, ElapsedMS: time.Since(j.started).Milliseconds(), Pages: []Page{{Page: 1, Width: img.Bounds().Dx(), Height: img.Bounds().Dy(), Method: "ocr", Text: text, Lines: copyLines}}}, nil
+	return Page{Page: pageNumber, Width: img.Bounds().Dx(), Height: img.Bounds().Dy(), Method: "ocr", Text: text, Lines: copyLines, markdown: pageMarkdownFor(pageNumber, lines)}, nil
 }
 
 func finitePoint(p Point) bool {
@@ -198,8 +211,13 @@ func blankImage(ctx context.Context, img *image.NRGBA) (bool, error) {
 }
 
 func pageMarkdown(lines []Line) string {
+	return pageMarkdownFor(1, lines)
+}
+
+func pageMarkdownFor(page int, lines []Line) string {
+	title := fmt.Sprintf("## Page %d", page)
 	if len(lines) == 0 {
-		return "## Page 1"
+		return title
 	}
 	parts := make([]string, 0, len(lines))
 	for i, line := range lines {
@@ -215,7 +233,7 @@ func pageMarkdown(lines []Line) string {
 		}
 		parts = append(parts, escapeMarkdown(line.Text))
 	}
-	return "## Page 1\n\n" + strings.Join(parts, "\n")
+	return title + "\n\n" + strings.Join(parts, "\n")
 }
 func escapeMarkdown(text string) string {
 	text = strings.NewReplacer("\\", "\\\\", "`", "\\`", "*", "\\*", "_", "\\_", "[", "\\[", "]", "\\]", "<", "\\<", ">", "\\>", "|", "\\|", "#", "\\#").Replace(text)

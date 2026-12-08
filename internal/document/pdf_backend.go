@@ -24,6 +24,16 @@ const popplerVersion = "26.09.0"
 const popplerOutputLimit int64 = 32 << 20
 const popplerRenderLimit int64 = 128 << 20
 
+var errPDFTextEncoding = errors.New("PDF text encoding requires OCR")
+
+type pdfTextEncodingError struct {
+	size  int64
+	lines int
+}
+
+func (e *pdfTextEncodingError) Error() string { return errPDFTextEncoding.Error() }
+func (e *pdfTextEncodingError) Unwrap() error { return errPDFTextEncoding }
+
 var popplerHashes = map[string]string{
 	"pdfinfo":   "0824a83354a331469be7d0c2ab3691af46bef6ed89799cbdc5fb532dc4886c72",
 	"pdftotext": "eedb0417a5a70eae7901151cb1a8902d7890187c4bd0535ca54e2c3924584db5",
@@ -560,12 +570,17 @@ func (b *PopplerBackend) ExtractText(ctx context.Context, path string, page int)
 		return "", err
 	}
 	if !utf8.Valid(out) {
-		return "", pdfFailure(Unprocessable, "Invalid PDF text encoding")
+		body := bytes.TrimSuffix(bytes.TrimSuffix(out, []byte("\f")), []byte("\n"))
+		lines := 0
+		if len(body) > 0 {
+			lines = bytes.Count(body, []byte("\n")) + 1
+		}
+		return "", Fail(Unprocessable, "Invalid PDF text encoding", &pdfTextEncodingError{size: int64(len(out)), lines: lines})
 	}
 	return strings.TrimSuffix(string(out), "\f"), nil
 }
 
-// RenderPage is a bounded blank-page validation aid, not scanned-PDF OCR.
+// RenderPage supplies one bounded raster for blank validation or OCR.
 func (b *PopplerBackend) RenderPage(ctx context.Context, path string, page, dpi int, outputPath string, maxBytes int64) (err error) {
 	path, err = privatePDFInput(path)
 	if err != nil {

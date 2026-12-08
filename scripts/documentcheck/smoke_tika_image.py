@@ -238,8 +238,8 @@ def fresh_environment(temp):
 def main():
     report = {
         "schema_version": 1, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source_commit": "51716c4", "source_commit_provenance": "reviewed OCR-003 base; Git not invoked",
-        "source_scope": "working tree including OCR-004 native PDF and shared Version/Tika/image routes",
+        "source_commit": "37beb0c", "source_commit_provenance": "reviewed OCR-004 base; Git not invoked",
+        "source_scope": "working tree including OCR-005 PDF OCR and shared Version/Tika/image routes",
         "scope": "local owned cmd/server processes; PNG/JPEG Tika protocol subset only",
         "not_claimed": ["complete Apache Tika", "real NAS or DeepTutor integration acceptance", "scanned/mixed PDF support", "OCR corpus quality acceptance"],
         "protocol_reference": "supplied spec 3.3/3.4; DeepTutor v1.7.5 call shape",

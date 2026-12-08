@@ -191,13 +191,25 @@ def enabled_checks(phase, base, fixtures, native_reference):
                        for text in ("Hello one", "", "Hello three")]
     attempt(phase, "ascii_blank_middle", lambda: successful_pdf(
         phase, base, "ascii_blank_middle", fixtures["ascii_blank_middle"], blank_reference, True))
-    for name in ("scanned", "same_page_mixed", "mixed_pages", "blank_page", "encrypted", "corrupt", "empty_password_encrypted"):
+    methods = {"scanned": ["ocr"], "same_page_mixed": ["ocr"],
+               "mixed_pages": ["text_layer", "ocr"], "blank_page": ["text_layer", "text_layer", "ocr"]}
+    def scanned_regression(name):
+        result = document(phase, base, name + "_json", fixtures[name], name + ".pdf", 200)
+        check(phase, name + " current OCR-005 strategy", [page["method"] for page in result["pages"]] == methods[name])
+        markdown = raw_pdf(phase, base, name + "_tika", fixtures[name], 200)
+        check(phase, name + " JSON/Tika Markdown parity", markdown == result["markdown"])
+    for name in methods:
+        attempt(phase, name, lambda name=name: scanned_regression(name))
+    for name in ("encrypted", "corrupt", "empty_password_encrypted"):
         if name not in fixtures:
             continue
         attempt(phase, name + "_json", lambda name=name: document(phase, base, name + "_json", fixtures[name], name + ".pdf", 422))
         attempt(phase, name + "_tika", lambda name=name: raw_pdf(phase, base, name + "_tika", fixtures[name], 422))
     attempt(phase, "max_pages_one", lambda: document(phase, base, "max_pages_one", fixtures["native_text"], "native.pdf", 413, {"max_pages": "1"}))
-    attempt(phase, "force_pdf", lambda: document(phase, base, "force_pdf", fixtures["native_text"], "native.pdf", 422, {"ocr_mode": "force"}))
+    def force_regression():
+        result = document(phase, base, "force_pdf", fixtures["native_text"], "native.pdf", 200, {"ocr_mode": "force"})
+        check(phase, "OCR-005 force renders both native pages", [page["method"] for page in result["pages"]] == ["ocr", "ocr"])
+    attempt(phase, "force_pdf", force_regression)
 
     def base64_pdf():
         encoded = urllib.parse.urlencode({"image": base64.b64encode(fixtures["native_text"]).decode("ascii")}).encode("ascii")
@@ -257,10 +269,10 @@ def load_fixtures(report):
 def main():
     report = {
         "schema_version": 1, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source_commit": "51716c4", "source_commit_provenance": "supplied approved OCR-003 base; Git not invoked",
-        "source_scope": "working tree including parallel OCR-004 service/config/HTTP/native backend changes",
+        "source_commit": "37beb0c", "source_commit_provenance": "reviewed OCR-004 base; Git not invoked",
+        "source_scope": "working tree including OCR-005 per-page scanned/mixed PDF OCR",
         "scope": "actual local cmd/server native-text PDF JSON and Tika protocol checks",
-        "not_claimed": ["scanned or mixed PDF OCR support", "full PDF acceptance", "NAS or real DeepTutor acceptance", "OCR corpus quality", "clean-machine release packaging"],
+        "not_claimed": ["full PDF acceptance", "NAS or real DeepTutor acceptance", "OCR corpus quality", "clean-machine release packaging"],
         "build_env": BUILD_ENV, "pdf_config": PDF_CONFIG, "client_retries": 0,
         "startup_health_polling_only": True, "all_passed": False, "phases": [],
     }

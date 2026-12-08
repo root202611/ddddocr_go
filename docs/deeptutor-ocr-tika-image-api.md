@@ -4,6 +4,8 @@
 
 阶段更新：本页为 OCR-003 图片交付说明；该阶段已审核并以 `51716c4` 提交远程 main。OCR-004 的原生 PDF 行为及新增 PDF 后端配置见 [PDF 说明](deeptutor-ocr-native-pdf-api.md)，不再把当前所有 PDF 请求视为 415。本页 177 项进程报告保留为已提交的阶段快照。
 
+OCR-005 的扫描/混合 PDF、auto/force 策略和同页去重说明见 [最新 PDF 接口](deeptutor-ocr-scanned-pdf-api.md)。版本标识和 Tika 原始字节协议保持不变。
+
 ## 启用
 
 沿用 [图片 JSON 接口](deeptutor-ocr-image-api.md) 的模型准备和环境变量：默认关闭，需设置 `OCR_DOCUMENT_ENABLED=true` 以及配套的 `OCR_DET_MODEL_PATH`、`OCR_REC_MODEL_PATH`、`OCR_KEYS_PATH`；OCR-004 起还需 `OCR_PDF_BACKEND_PATH`。仍是同一个 Go 服务、同一组 PP-OCRv5 模型和同一个文档任务并发池，不需要启动第二个 OCR 进程，也不调用 Python 实现推理。

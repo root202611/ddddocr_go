@@ -4,7 +4,7 @@
 
 阶段更新（2026-12-08）：OCR-002 已审核并以 `37d0302` 提交远程 main；OCR-003 新增的版本与 Tika 图片接口见 [独立说明](deeptutor-ocr-tika-image-api.md)。本页原有质量数据与进程报告是 OCR-002 阶段快照，不能把当时未注册 `/version`、`/tika` 的状态当成当前路由状态。
 
-OCR-004 扩展原生文字 PDF 后，启用文档功能还必须配置固定的 PDF 后端；原生 PDF 不再统一 415，扫描/混合页暂为整份 422，见 [PDF 说明](deeptutor-ocr-native-pdf-api.md)。本页原有图片配置和成功结构保持有效。
+OCR-004 起启用文档还必须配置固定 PDF 后端；OCR-005 已支持原生、扫描、混合及 force PDF，见 [最新 PDF 说明](deeptutor-ocr-scanned-pdf-api.md)。本页原有图片配置和成功结构保持有效，早期 PDF 415/422 的阶段快照不代表当前全部 PDF 行为。
 
 ## 启用与运行
 

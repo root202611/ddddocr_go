@@ -1,6 +1,6 @@
 # DeepTutor OCR 文档索引
 
-本目录记录多行中英文识别及 DeepTutor 对接需求。OCR-001 至 OCR-004 已完成本机选型、PNG/JPEG 多行中英文和原生文字 PDF 的 JSON/Tika 链路，默认禁用。扫描/混合 PDF、分发包和 NAS 实际验收仍待后续工单实施。
+本目录记录多行中英文识别及 DeepTutor 对接需求。OCR-001 至 OCR-005 已完成本机选型、PNG/JPEG 与原生/扫描/混合 PDF 的 JSON/Tika 链路，默认禁用。资源耐久、分发包和 NAS 实际验收仍待后续工单实施。
 
 | 文档 | 内容 |
 |---|---|
@@ -14,6 +14,9 @@
 | [Tika 本机进程实测](deeptutor-ocr-tika-image-smoke.json) | 禁用、坏模型、启用三配置的实际请求、共享并发与清理结果 |
 | [原生文字 PDF 接口](deeptutor-ocr-native-pdf-api.md) | OCR-004 PDF 配置、逐页结果、空白保留、整份失败与资源边界 |
 | [原生 PDF 进程实测](deeptutor-ocr-native-pdf-smoke.json) | 四配置实际请求、null 字段、空白中间页及阶段性拒绝记录 |
+| [扫描与混合 PDF](deeptutor-ocr-scanned-pdf-api.md) | OCR-005 auto/force、逐页唯一来源、坐标与资源边界 |
+| [扫描/混合真实质量](deeptutor-ocr-scanned-pdf-validation.json) | 独立 auto/force CER、行序、真实分数/坐标与样例哈希 |
+| [扫描/混合进程实测](deeptutor-ocr-scanned-pdf-smoke.json) | 四配置 1127 项检查、两个入口一致性及清理记录 |
 | [PDF 后端证据](deeptutor-ocr-pdf-backend.md) | Poppler 来源、依赖、许可证、工具接口和实际测试 |
 | [旧接口基线](deeptutor-ocr-legacy-baseline.json) | 原服务的 OCR、滑块、健康接口实际请求结果 |
 | [重复运行方法](../scripts/documentcheck/README.md) | 资源准备、质量验证、测试命令与失败约定 |

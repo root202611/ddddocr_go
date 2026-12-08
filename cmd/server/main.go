@@ -66,7 +66,7 @@ func run() error {
 			} else {
 				engine = candidate
 				pdfBackend = backend
-				log.Printf("document OCR ready: PP-OCRv5 mobile, PNG/JPEG and native text PDF")
+				log.Printf("document OCR ready: PP-OCRv5 mobile, PNG/JPEG and native/scanned/mixed PDF")
 			}
 		}
 	}

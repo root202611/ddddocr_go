@@ -4,9 +4,13 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"image"
+	"image/color"
+	"image/png"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"strings"
 	"testing"
 
@@ -14,12 +18,13 @@ import (
 )
 
 type handlerPDFBackend struct {
-	raster bool
-	err    error
+	raster    bool
+	err       error
+	renderErr error
 }
 
 func (b *handlerPDFBackend) Inspect(context.Context, string, int) (document.PDFInfo, error) {
-	return document.PDFInfo{Pages: []document.PDFPageInfo{{Page: 1, WidthPoints: 640, HeightPoints: 180}, {Page: 2, WidthPoints: 640, HeightPoints: 180, HasRaster: b.raster}}}, b.err
+	return document.PDFInfo{Pages: []document.PDFPageInfo{{Page: 1, WidthPoints: 14.4, HeightPoints: 10.8}, {Page: 2, WidthPoints: 14.4, HeightPoints: 10.8, HasRaster: b.raster}}}, b.err
 }
 func (*handlerPDFBackend) ExtractText(_ context.Context, _ string, page int) (string, error) {
 	if page == 1 {
@@ -27,8 +32,22 @@ func (*handlerPDFBackend) ExtractText(_ context.Context, _ string, page int) (st
 	}
 	return "Second page\n", nil
 }
-func (*handlerPDFBackend) RenderPage(context.Context, string, int, int, string, int64) error {
-	panic("unexpected render")
+func (b *handlerPDFBackend) RenderPage(_ context.Context, _ string, _, _ int, out string, _ int64) error {
+	if b.renderErr != nil {
+		return b.renderErr
+	}
+	f, err := os.Create(out)
+	if err != nil {
+		return err
+	}
+	img := image.NewNRGBA(image.Rect(0, 0, 40, 30))
+	img.SetNRGBA(0, 0, color.NRGBA{A: 255})
+	encodeErr := png.Encode(f, img)
+	closeErr := f.Close()
+	if encodeErr != nil {
+		return encodeErr
+	}
+	return closeErr
 }
 
 func TestNativePDFHTTPContracts(t *testing.T) {
@@ -80,6 +99,8 @@ func TestNativePDFHTTPNoPartialResponse(t *testing.T) {
 		if unavailable {
 			backend.err = document.Fail(document.Unavailable, "C:/secret/pdfinfo.exe", nil)
 			status = 503
+		} else {
+			backend.renderErr = document.Fail(document.Unprocessable, "late second page failed", nil)
 		}
 		r := tikaRouter(document.NewServiceWithPDF(&documentEngine{}, document.DefaultLimits(), backend, document.DefaultPDFOptions()))
 		documentResponse(t, r, documentMultipart(t, documentPart{"file", "input.pdf", []byte("%PDF-1.7")}), status)
@@ -96,7 +117,10 @@ func TestNativePDFTikaConfiguredMode(t *testing.T) {
 	opts := document.DefaultPDFOptions()
 	opts.Mode = "force"
 	r := tikaRouter(document.NewServiceWithPDF(&documentEngine{}, document.DefaultLimits(), &handlerPDFBackend{}, opts))
-	tikaResponse(t, r, tikaRequest([]byte("%PDF-1.7"), ""), 422, "text/plain; charset=utf-8")
+	markdown := tikaResponse(t, r, tikaRequest([]byte("%PDF-1.7"), ""), 200, "text/markdown; charset=utf-8")
+	if !strings.Contains(markdown, "first line") || strings.Contains(markdown, "Native Chinese") {
+		t.Fatalf("Tika did not use configured force: %q", markdown)
+	}
 	// JSON's explicit auto default is independent from the Tika server default.
 	documentResponse(t, r, documentMultipart(t, documentPart{"file", "input.pdf", []byte("%PDF-1.7")}), 200)
 }

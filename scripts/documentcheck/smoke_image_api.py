@@ -221,8 +221,8 @@ def run_phase(executable, env, temp, phase, image_body, legacy_body, pdf_body, e
 def main():
     report = {
         "schema_version": 1, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source_commit": "51716c4", "source_commit_provenance": "reviewed OCR-003 base; Git not invoked",
-        "source_scope": "working tree including OCR-004 native PDF and shared image service",
+        "source_commit": "37beb0c", "source_commit_provenance": "reviewed OCR-004 base; Git not invoked",
+        "source_scope": "working tree including OCR-005 PDF OCR and shared image service",
         "scope": "local owned cmd/server processes, existing native ONNX models; dev Python driver only",
         "build_env": BUILD_ENV, "all_passed": False, "phases": [],
     }

@@ -71,3 +71,5 @@ PDF 适配器本轮仅供资格测试：单次子进程限制 30 秒，渲染前
 OCR-002 的 Go 图片链路、接口启用方式、与参考实现的边界差异及最新实测结果见 [图片文档接口](deeptutor-ocr-image-api.md)。PDF、Tika、可分发包和外部环境验收仍按后续工单执行；不要把本节历史快照当成当前功能状态。
 
 后续阶段入口：[OCR-003 Tika 图片协议](deeptutor-ocr-tika-image-api.md)、[OCR-004 原生文字 PDF](deeptutor-ocr-native-pdf-api.md)。扫描/混合 PDF、可分发包及外部验收仍独立推进。
+
+OCR-005 的当前扫描/混合 PDF 实现与独立 auto/force 实测见 [最新接口说明](deeptutor-ocr-scanned-pdf-api.md)，继续使用本契约固定的模型/字典/预后处理，不将后续质量数字与不同样本总体直接比较。

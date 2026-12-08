@@ -33,12 +33,13 @@ func (l Line) MarshalJSON() ([]byte, error) {
 }
 
 type Page struct {
-	Page   int    `json:"page"`
-	Width  int    `json:"width"`
-	Height int    `json:"height"`
-	Method string `json:"method"`
-	Text   string `json:"text"`
-	Lines  []Line `json:"lines"`
+	Page     int    `json:"page"`
+	Width    int    `json:"width"`
+	Height   int    `json:"height"`
+	Method   string `json:"method"`
+	Text     string `json:"text"`
+	Lines    []Line `json:"lines"`
+	markdown string
 }
 
 type Result struct {
