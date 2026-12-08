@@ -1,6 +1,6 @@
 # DeepTutor OCR 本地工单
 
-此目录是本功能的工单记录位置，采用本地 Markdown，不创建远程工单。创建日期：2026-12-07，更新：2026-12-08。OCR-001 至 OCR-005 已完成本机选型及图片、原生/扫描/混合 PDF 的 JSON/Tika 链路，OCR-006 可开工，其余实施单等待前置依赖。
+此目录是本功能的工单记录位置，采用本地 Markdown，不创建远程工单。创建日期：2026-12-07，更新：2026-12-08。OCR-001 至 OCR-006 已完成本机功能、异常验证和有界 50 文档资源筛查，OCR-007 可开始打包准备；目标机及 NAS 验收仍未完成。历史句柄告警及观察边界见 OCR-006，不作永无泄漏声明。
 
 规格：[docs/deeptutor-ocr-spec.md](../docs/deeptutor-ocr-spec.md)。计划：[docs/deeptutor-ocr-implementation-plan.md](../docs/deeptutor-ocr-implementation-plan.md)。
 
@@ -12,8 +12,8 @@
 | OCR-003 | [Tika 图片 Markdown 链路](OCR-003-tika-image-adapter.md) | done | completed | 无（OCR-002 已完成） |
 | OCR-004 | [原生文字 PDF 链路](OCR-004-native-pdf.md) | done | completed | 无（OCR-003 已完成） |
 | OCR-005 | [扫描及混合 PDF 链路](OCR-005-scanned-mixed-pdf.md) | done | completed | 无（OCR-004 已完成） |
-| OCR-006 | [异常与资源稳定性](OCR-006-resource-controls.md) | ready | ready-for-agent | 无（OCR-005 已完成） |
-| OCR-007 | [Windows 可分发包](OCR-007-windows-release.md) | blocked | dependency-blocked | OCR-006 |
+| OCR-006 | [异常与资源稳定性](OCR-006-resource-controls.md) | done | completed | 无（OCR-005 已完成） |
+| OCR-007 | [Windows 可分发包](OCR-007-windows-release.md) | ready | ready-for-agent | 无（OCR-006 已完成；最终仍需干净目标机） |
 | OCR-008 | [目标机和 DeepTutor 验收](OCR-008-deeptutor-acceptance.md) | blocked | dependency-blocked | OCR-007 |
 
 ## 状态与维护

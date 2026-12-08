@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"log"
 	"mime"
 	"net"
 	"net/http"
@@ -32,6 +31,24 @@ func (h *DocumentHandler) Document(c *gin.Context) {
 }
 
 func (h *DocumentHandler) handleDocument(c *gin.Context, read func(*http.Request, document.Limits) (document.Request, error), writeError func(*gin.Context, error), writeResult func(document.Result)) {
+	task := startDocumentTask(c)
+	var job *document.Job
+	defer func() {
+		if recovered := recover(); recovered != nil {
+			// Panic values can contain input or recognized text. Do not forward
+			// them to Gin's default recovery logger or the public response.
+			task.Kind = string(document.Internal)
+			if !c.Writer.Written() {
+				writeError(c, document.Fail(document.Internal, "document handler panic", nil))
+			}
+		}
+		if job != nil {
+			if format, pages := job.Metadata(); format != "" {
+				task.Format, task.Pages = format, pages
+			}
+		}
+		task.finish(c)
+	}()
 	if c.Request.MultipartForm != nil {
 		defer c.Request.MultipartForm.RemoveAll()
 	}
@@ -40,7 +57,8 @@ func (h *DocumentHandler) handleDocument(c *gin.Context, read func(*http.Request
 		return
 	}
 	// Admission starts the total budget, before even the first upload byte is read.
-	job, err := h.svc.Acquire(c.Request.Context())
+	var err error
+	job, err = h.svc.Acquire(c.Request.Context())
 	if err != nil {
 		writeError(c, err)
 		return
@@ -308,13 +326,7 @@ func writeDocumentError(c *gin.Context, err error) {
 }
 
 func writeDocumentFailure(c *gin.Context, err error, jsonResponse bool) {
-	var causes []string
-	for cause := err; cause != nil; cause = errors.Unwrap(cause) {
-		if message := cause.Error(); message != "" {
-			causes = append(causes, message)
-		}
-	}
-	log.Printf("document request failed: kind=%s cause=%q", document.KindOf(err), strings.Join(causes, ": "))
+	recordDocumentFailure(c, err)
 	// Send the rejection before draining, without net/http's implicit pre-write
 	// drain. Do not close an unread body yet: Windows can reset an uploading peer
 	// before a send-first/read-second client has received the HTTP response.

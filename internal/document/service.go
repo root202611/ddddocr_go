@@ -33,6 +33,8 @@ type Job struct {
 	started time.Time
 	closed  bool
 	parsed  bool
+	format  string
+	pages   int
 }
 
 func NewService(engine Engine, limits Limits) *Service {
@@ -90,6 +92,15 @@ func (s *Service) Close() error {
 	return s.closeErr
 }
 func (j *Job) Context() context.Context { return j.ctx }
+
+// Metadata reports only detected format and known page count, never content.
+// A zero count means inspection has not established the page count yet.
+func (j *Job) Metadata() (string, int) {
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	return j.format, j.pages
+}
+
 func (j *Job) Close() {
 	j.mu.Lock()
 	defer j.mu.Unlock()
@@ -108,6 +119,16 @@ func (j *Job) Parse(req Request) (Result, error) {
 		return Result{}, Fail(InvalidInput, "document job already used", nil)
 	}
 	j.parsed = true
+	switch {
+	case bytes.HasPrefix(req.Data, []byte("%PDF-")):
+		j.format = "pdf"
+	case bytes.HasPrefix(req.Data, []byte("\x89PNG\r\n\x1a\n")):
+		j.format, j.pages = "png", 1
+	case bytes.HasPrefix(req.Data, []byte{0xff, 0xd8}):
+		j.format, j.pages = "jpeg", 1
+	default:
+		j.format = "unknown"
+	}
 	if err := j.ctx.Err(); err != nil {
 		return Result{}, err
 	}
@@ -183,7 +204,11 @@ func (s *Service) recognizeImagePage(ctx context.Context, img *image.NRGBA, page
 		texts[index] = line.Text
 	}
 	text := strings.Join(texts, "\n")
-	return Page{Page: pageNumber, Width: img.Bounds().Dx(), Height: img.Bounds().Dy(), Method: "ocr", Text: text, Lines: copyLines, markdown: pageMarkdownFor(pageNumber, lines)}, nil
+	page := Page{Page: pageNumber, Width: img.Bounds().Dx(), Height: img.Bounds().Dy(), Method: "ocr", Text: text, Lines: copyLines, markdown: pageMarkdownFor(pageNumber, lines)}
+	if err := ctx.Err(); err != nil {
+		return Page{}, err
+	}
+	return page, nil
 }
 
 func finitePoint(p Point) bool {

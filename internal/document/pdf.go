@@ -98,6 +98,7 @@ func (j *Job) parsePDF(req Request) (result Result, err error) {
 	if err != nil {
 		return Result{}, err
 	}
+	j.pages = len(info.Pages)
 	if info.Encrypted || len(info.Pages) == 0 {
 		return Result{}, Fail(Unprocessable, "invalid or encrypted PDF", nil)
 	}
