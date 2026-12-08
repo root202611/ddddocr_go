@@ -1,6 +1,6 @@
 # DeepTutor 多行 OCR 实施计划
 
-日期：2026-12-07。状态：OCR-001 本机选型与 OCR-002 图片 JSON 链路已完成；OCR-003 可开工，后续任务仍待执行，不代表完整 PDF/Tika 能力已交付。
+日期：2026-12-07，更新：2026-12-08。状态：OCR-001 本机选型、OCR-002 图片 JSON 与 OCR-003 Tika 图片链路已完成；OCR-004 可开工，不代表完整 PDF/Tika 或外部验收已交付。
 
 **Goal:** 在保留旧接口的基础上，提供图片/PDF 单栏中英文解析与 DeepTutor Tika 接入。
 
@@ -78,12 +78,14 @@
 
 ### Task 3 / OCR-003：DeepTutor 协议图片链路
 
-- [ ] 新建 `tika_handler.go` 与测试，验证 `/version` 版本标识、就绪失败及纯文本响应。
-- [ ] 以同一张图测试原始字节上传、RFC 5987 中文文件名、缺文件名、扩展名伪装和请求超限。
-- [ ] 验证 `/tika` 与 JSON 接口文字及行序一致，响应是 UTF-8 Markdown，错误不是 200。
-- [ ] 新增调用样例并标注只是 Tika 子集；此阶段 PDF 暂返回 415。
+- [x] 新建 `tika_handler.go` 与测试，验证 `/version` 版本标识、就绪失败及纯文本响应。
+- [x] 以同一张图测试原始字节上传、RFC 5987 中文文件名、缺文件名、扩展名伪装和请求超限。
+- [x] 验证 `/tika` 与 JSON 接口文字及行序一致，响应是 UTF-8 Markdown，错误不是 200。
+- [x] 新增调用样例并标注只是 Tika 子集；此阶段 PDF 暂返回 415。
 
-验证：`go test ./internal/http/handler -run 'TestTika|TestVersion' -v`。真实服务用 `curl.exe -i http://127.0.0.1:8000/version` 和 `curl.exe -i -X PUT http://127.0.0.1:8000/tika -H "Content-Type: application/octet-stream" --data-binary "@testdata/document/mixed.png"`，预期分别 200 版本文本、200 多行 Markdown。
+验证：`go test ./internal/http/handler -run 'TestTika|TestVersion' -v`。真实服务用 `curl.exe -i http://127.0.0.1:8000/version` 和 `curl.exe -i -X PUT http://127.0.0.1:8000/tika -H "Content-Type: application/octet-stream" --data-binary "@testdata/document/images/mixed.png"`，预期分别 200 版本文本、200 多行 Markdown。
+
+执行证据：[Tika 图片说明](deeptutor-ocr-tika-image-api.md)、[实际进程报告](deeptutor-ocr-tika-image-smoke.json) 和 [OCR-003 工单](../issues/OCR-003-tika-image-adapter.md)。全量普通测试、vet、带真实模型的集成及 native race 均退出 0；最终进程脚本连续两次通过，每次三配置共 177 项检查，不依赖客户端重试。NAS/真实 DeepTutor 知识库、PDF 与目标分发包不在本阶段完成项内。
 
 ### Task 4 / OCR-004：原生文字 PDF 完整导入
 

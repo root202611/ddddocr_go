@@ -17,5 +17,7 @@ func New(h *handler.OCRHandler, documents ...*handler.DocumentHandler) *gin.Engi
 		documentHandler = documents[0]
 	}
 	r.POST("/ocr/document", documentHandler.Document)
+	r.GET("/version", documentHandler.Version)
+	r.PUT("/tika", documentHandler.Tika)
 	return r
 }

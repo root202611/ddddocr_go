@@ -1,0 +1,1322 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-08T01:07:51.972944+00:00",
+  "source_commit": "37d0302",
+  "source_commit_provenance": "reviewed OCR-002 base; Git not invoked",
+  "source_scope": "working tree including OCR-003 Version/Tika routes sharing OCR-002 document service",
+  "scope": "local owned cmd/server processes; PNG/JPEG Tika protocol subset only",
+  "not_claimed": [
+    "complete Apache Tika",
+    "real NAS or DeepTutor integration acceptance",
+    "PDF support",
+    "OCR corpus quality acceptance"
+  ],
+  "protocol_reference": "supplied spec 3.3/3.4; DeepTutor v1.7.5 call shape",
+  "build_env": {
+    "GOTOOLCHAIN": "auto",
+    "GOSUMDB": "sum.golang.org",
+    "CGO_ENABLED": "1",
+    "GOFLAGS": "-buildvcs=false -ldflags=-linkmode=internal"
+  },
+  "client_retries": 0,
+  "startup_health_polling_only": true,
+  "all_passed": true,
+  "phases": [
+    {
+      "name": "disabled",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 500.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 63.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-a7db16de28b24f02a232685efcf00bd4"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "tika_unavailable": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 31.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.png"
+          },
+          "request_body_bytes": 40566
+        },
+        "document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 32.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-7eae018b7eae42ff99594fe6dc233d40"
+          },
+          "request_body_bytes": 40763
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pid": 34084,
+      "loopback_port": 3756,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy OCR HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "legacy OCR keeps MtJe string envelope",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version short error",
+          "passed": true
+        },
+        {
+          "name": "version no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable content type",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable short error",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "document shares unavailable service",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [],
+      "document_ready_logged": false
+    },
+    {
+      "name": "invalid_models",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 515.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 31.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-132dcf98b7244db899a7c7d4fb37e184"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "tika_unavailable": {
+          "http_status": 503,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document OCR is unavailable",
+          "body_bytes": 27,
+          "body_sha256": "8381de605daec01259b8d14b05578634a58bb00afa51ee0826e0124ea4a20c60",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.png"
+          },
+          "request_body_bytes": 40566
+        },
+        "document_unavailable": {
+          "http_status": 503,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":503,\"message\":\"Document OCR is unavailable\",\"data\":null}",
+          "body_bytes": 64,
+          "body_sha256": "d32b23a6cefb7758a29a457de3c1a62c274fb3632f227e304cdfeffa40e4b05b",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-40c86e30834142c9a98bc6f67246bfd2"
+          },
+          "request_body_bytes": 40763
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pid": 5628,
+      "loopback_port": 3764,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy OCR HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "legacy OCR keeps MtJe string envelope",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version short error",
+          "passed": true
+        },
+        {
+          "name": "version no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable content type",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable short error",
+          "passed": true
+        },
+        {
+          "name": "tika_unavailable no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "document shares unavailable service",
+          "passed": true
+        },
+        {
+          "name": "bad model has concrete local diagnostic",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [
+        "2026/12/08 09:07:55 document OCR unavailable: open C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr-tika-image-smoke-p18us8oi\\smoke-missing-det.onnx: The system cannot find the file specified."
+      ],
+      "document_ready_logged": false
+    },
+    {
+      "name": "enabled",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 0.0
+        },
+        "legacy_ocr": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":\"MtJe\"}",
+          "body_bytes": 46,
+          "body_sha256": "ac63fe748be4ea0bca114b77f6dc1c07415a5c22d68be7a7a9d15a04e5994137",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "POST",
+          "path": "/ocr",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-9deab564f3574670b46b5f3eef61e987"
+          },
+          "request_body_bytes": 688
+        },
+        "version": {
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "4.0.0-ocr-api",
+          "body_bytes": 13,
+          "body_sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "document_png": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"markdown\":\"## Page 1\\n\\n观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"page_count\":1,\"elapsed_ms\":1397,\"pages\":[{\"page\":1,\"width\":1280,\"height\":360,\"method\":\"ocr\",\"text\":\"观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"lines\":[{\"text\":\"观察日记 Field notes:今天的天空格外明亮。\",\"score\":0.96269},{\"text\":\"We planted three seeds，然后给花盆浇了水。\",\"score\":0.98711},{\"text\":\"下周再测量高度，并写下每一天的变化。\",\"score\":0.99974}]}]}}",
+          "body_bytes": 933,
+          "body_sha256": "e06b9e8751adec22c98c2363b9e87d31a613e430b98cef8b173f156d0f19e0d7",
+          "has_utf8_bom": false,
+          "duration_ms": 1406.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-8b6d633f36e9480cbc1fe4af0d3e4e06"
+          },
+          "request_body_bytes": 40763
+        },
+        "tika_png_octet_chinese": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "body_bytes": 174,
+          "body_sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "has_utf8_bom": false,
+          "duration_ms": 1156.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.png"
+          },
+          "request_body_bytes": 40566
+        },
+        "tika_png_mime_no_filename": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "body_bytes": 174,
+          "body_sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "has_utf8_bom": false,
+          "duration_ms": 1282.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "image/png",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 40566
+        },
+        "tika_png_octet_no_filename": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "body_bytes": 174,
+          "body_sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "has_utf8_bom": false,
+          "duration_ms": 1250.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 40566
+        },
+        "tika_png_disguised_extension": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "body_bytes": 174,
+          "body_sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "has_utf8_bom": false,
+          "duration_ms": 1390.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename=\"pretend.pdf\""
+          },
+          "request_body_bytes": 40566
+        },
+        "document_jpeg": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"午后的阅读角很安静，每个人都在认真翻书。\\nThe story begins with a walk through the woods.\\n读完这一页，请用自己的话描述主人公。\",\"markdown\":\"## Page 1\\n\\n午后的阅读角很安静，每个人都在认真翻书。\\nThe story begins with a walk through the woods.\\n读完这一页，请用自己的话描述主人公。\",\"page_count\":1,\"elapsed_ms\":1247,\"pages\":[{\"page\":1,\"width\":1280,\"height\":360,\"method\":\"ocr\",\"text\":\"午后的阅读角很安静，每个人都在认真翻书。\\nThe story begins with a walk through the woods.\\n读完这一页，请用自己的话描述主人公。\",\"lines\":[{\"text\":\"午后的阅读角很安静，每个人都在认真翻书。\",\"score\":0.99961},{\"text\":\"The story begins with a walk through the woods.\",\"score\":0.9745},{\"text\":\"读完这一页，请用自己的话描述主人公。\",\"score\":0.99788}]}]}}",
+          "body_bytes": 932,
+          "body_sha256": "7dbc8e50d61c688384e5a00d473045260410279ac6c3ced9ad74d57289a8858b",
+          "has_utf8_bom": false,
+          "duration_ms": 1250.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-e2e3fbd361fe40c1829a1cbf8b3353eb"
+          },
+          "request_body_bytes": 47946
+        },
+        "tika_jpeg_octet_chinese": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "body_bytes": 174,
+          "body_sha256": "77de4abe07a8e9ebccaeab04d2c468dcbc07c7afeeff2dece6f86a96043be3ba",
+          "has_utf8_bom": false,
+          "duration_ms": 1453.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.png"
+          },
+          "request_body_bytes": 47745
+        },
+        "tika_jpeg_mime_no_filename": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "body_bytes": 174,
+          "body_sha256": "77de4abe07a8e9ebccaeab04d2c468dcbc07c7afeeff2dece6f86a96043be3ba",
+          "has_utf8_bom": false,
+          "duration_ms": 1704.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "image/jpeg",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 47745
+        },
+        "tika_jpeg_octet_no_filename": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "body_bytes": 174,
+          "body_sha256": "77de4abe07a8e9ebccaeab04d2c468dcbc07c7afeeff2dece6f86a96043be3ba",
+          "has_utf8_bom": false,
+          "duration_ms": 1906.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 47745
+        },
+        "tika_jpeg_disguised_extension": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+          "body_bytes": 174,
+          "body_sha256": "77de4abe07a8e9ebccaeab04d2c468dcbc07c7afeeff2dece6f86a96043be3ba",
+          "has_utf8_bom": false,
+          "duration_ms": 1422.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename=\"pretend.pdf\""
+          },
+          "request_body_bytes": 47745
+        },
+        "tika_pdf": {
+          "http_status": 415,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Unsupported document format",
+          "body_bytes": 27,
+          "body_sha256": "37e9fc21541965e6cf35bf6bcff5c9f5d5208e48cb84dc87291822222a021969",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename=\"pretend.png\""
+          },
+          "request_body_bytes": 18871
+        },
+        "tika_empty": {
+          "http_status": 400,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Invalid document request",
+          "body_bytes": 24,
+          "body_sha256": "dc4f053c3d1e7ce6922073e760a5a5bc44dce2a2aa254b3024b9366e3fb3c6f6",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.png"
+          },
+          "request_body_bytes": 0
+        },
+        "tika_corrupt_png": {
+          "http_status": 422,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Document could not be processed",
+          "body_bytes": 31,
+          "body_sha256": "8c80edf7646f120c94095463ff1db632e07cfaadff907fa6a739a724899c7a1a",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87%E8%AF%BE%E5%A0%82.png"
+          },
+          "request_body_bytes": 17
+        },
+        "tika_gif": {
+          "http_status": 415,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "Unsupported document format",
+          "body_bytes": 27,
+          "body_sha256": "37e9fc21541965e6cf35bf6bcff5c9f5d5208e48cb84dc87291822222a021969",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain",
+            "Content-Disposition": "attachment; filename=\"pretend.png\""
+          },
+          "request_body_bytes": 14
+        },
+        "held_tika_version_while_busy": {
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "4.0.0-ocr-api",
+          "body_bytes": 13,
+          "body_sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "has_utf8_bom": false,
+          "duration_ms": 15.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "held_tika_other_interface_busy": {
+          "http_status": 429,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": "1",
+          "body": "{\"code\":429,\"message\":\"Document OCR is busy\",\"data\":null}",
+          "body_bytes": 57,
+          "body_sha256": "d47f32318721ba54ce4465c26ed034959b4c8dfa4d8fe8a4bada72bce7ab8a68",
+          "has_utf8_bom": false,
+          "duration_ms": 16.0,
+          "method": "POST",
+          "path": "/ocr/document",
+          "request_headers": {
+            "Content-Type": "multipart/form-data; boundary=smoke-c0f4cf0c898f4c7e8e213599ff0fc2c5"
+          },
+          "request_body_bytes": 40763
+        },
+        "held_tika_completed": {
+          "http_status": 200,
+          "content_type": "text/markdown; charset=utf-8",
+          "retry_after": null,
+          "body": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+          "body_bytes": 174,
+          "body_sha256": "7f70431dd631d880907afb63fa3388b3fba2d0d03afe3d5be3759eba750574bd",
+          "has_utf8_bom": false,
+          "duration_ms": 1453.0
+        },
+        "held_ocr_document_version_while_busy": {
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "4.0.0-ocr-api",
+          "body_bytes": 13,
+          "body_sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        },
+        "held_ocr_document_other_interface_busy": {
+          "http_status": 429,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": "1",
+          "body": "Document OCR is busy",
+          "body_bytes": 20,
+          "body_sha256": "8b2bdcb69aa4a21e230577018d9ba177f13b448a4d001caf0f062aee33c0b3c9",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "PUT",
+          "path": "/tika",
+          "request_headers": {
+            "Content-Type": "application/octet-stream",
+            "Accept": "text/plain"
+          },
+          "request_body_bytes": 40566
+        },
+        "held_ocr_document_completed": {
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "retry_after": null,
+          "body": "{\"code\":200,\"message\":\"Success\",\"data\":{\"text\":\"观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"markdown\":\"## Page 1\\n\\n观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"page_count\":1,\"elapsed_ms\":1338,\"pages\":[{\"page\":1,\"width\":1280,\"height\":360,\"method\":\"ocr\",\"text\":\"观察日记 Field notes:今天的天空格外明亮。\\nWe planted three seeds，然后给花盆浇了水。\\n下周再测量高度，并写下每一天的变化。\",\"lines\":[{\"text\":\"观察日记 Field notes:今天的天空格外明亮。\",\"score\":0.96269},{\"text\":\"We planted three seeds，然后给花盆浇了水。\",\"score\":0.98711},{\"text\":\"下周再测量高度，并写下每一天的变化。\",\"score\":0.99974}]}]}}",
+          "body_bytes": 933,
+          "body_sha256": "b0f2654da201faf97abd3575436e51cab9678a98e17311fc765fb6ad487702b5",
+          "has_utf8_bom": false,
+          "duration_ms": 1344.0
+        },
+        "version_after_concurrency": {
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "retry_after": null,
+          "body": "4.0.0-ocr-api",
+          "body_bytes": 13,
+          "body_sha256": "9b4ac4b03d102a92dcbc8728c2bf443f9fb111ed56427755b1ac3df2722c1172",
+          "has_utf8_bom": false,
+          "duration_ms": 0.0,
+          "method": "GET",
+          "path": "/version",
+          "request_headers": {},
+          "request_body_bytes": 0
+        }
+      },
+      "passed": true,
+      "ocr_environment_reset": true,
+      "pid": 30792,
+      "loopback_port": 3771,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy OCR HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "legacy OCR keeps MtJe string envelope",
+          "passed": true
+        },
+        {
+          "name": "version HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version content type",
+          "passed": true
+        },
+        {
+          "name": "version no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version exact protocol version",
+          "passed": true
+        },
+        {
+          "name": "document_png HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "document_png JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "document_png nonempty markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_chinese HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_chinese content type",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_chinese no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_chinese nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_chinese not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_chinese byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_png_mime_no_filename HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_png_mime_no_filename content type",
+          "passed": true
+        },
+        {
+          "name": "tika_png_mime_no_filename no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_png_mime_no_filename nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_png_mime_no_filename not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_png_mime_no_filename byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_no_filename HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_no_filename content type",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_no_filename no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_no_filename nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_no_filename not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_png_octet_no_filename byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_png_disguised_extension HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_png_disguised_extension content type",
+          "passed": true
+        },
+        {
+          "name": "tika_png_disguised_extension no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_png_disguised_extension nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_png_disguised_extension not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_png_disguised_extension byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "document_jpeg nonempty markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_chinese HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_chinese content type",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_chinese no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_chinese nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_chinese not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_chinese byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_mime_no_filename HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_mime_no_filename content type",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_mime_no_filename no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_mime_no_filename nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_mime_no_filename not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_mime_no_filename byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_no_filename HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_no_filename content type",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_no_filename no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_no_filename nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_no_filename not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_octet_no_filename byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_disguised_extension HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_disguised_extension content type",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_disguised_extension no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_disguised_extension nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_disguised_extension not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_jpeg_disguised_extension byte-exact document markdown",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf content type",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf short error",
+          "passed": true
+        },
+        {
+          "name": "tika_pdf no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "tika_empty HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_empty content type",
+          "passed": true
+        },
+        {
+          "name": "tika_empty no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_empty nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_empty not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_empty short error",
+          "passed": true
+        },
+        {
+          "name": "tika_empty no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png content type",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png short error",
+          "passed": true
+        },
+        {
+          "name": "tika_corrupt_png no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "tika_gif HTTP status",
+          "passed": true
+        },
+        {
+          "name": "tika_gif content type",
+          "passed": true
+        },
+        {
+          "name": "tika_gif no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "tika_gif nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "tika_gif not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "tika_gif short error",
+          "passed": true
+        },
+        {
+          "name": "tika_gif no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "held_tika_version_while_busy HTTP status",
+          "passed": true
+        },
+        {
+          "name": "held_tika_version_while_busy content type",
+          "passed": true
+        },
+        {
+          "name": "held_tika_version_while_busy no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "held_tika_version_while_busy nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "held_tika_version_while_busy not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "held_tika_version_while_busy exact protocol version",
+          "passed": true
+        },
+        {
+          "name": "held_tika_other_interface_busy HTTP 429",
+          "passed": true
+        },
+        {
+          "name": "held_tika_other_interface_busy positive Retry-After",
+          "passed": true
+        },
+        {
+          "name": "held_tika_other_interface_busy legacy document error envelope",
+          "passed": true
+        },
+        {
+          "name": "held_tika pair is exactly one 200 and one 429",
+          "passed": true
+        },
+        {
+          "name": "held_tika_completed HTTP status",
+          "passed": true
+        },
+        {
+          "name": "held_tika_completed content type",
+          "passed": true
+        },
+        {
+          "name": "held_tika_completed no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "held_tika_completed nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "held_tika_completed not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "held_tika completed markdown unchanged",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_version_while_busy HTTP status",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_version_while_busy content type",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_version_while_busy no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_version_while_busy nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_version_while_busy not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_version_while_busy exact protocol version",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy HTTP 429",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy positive Retry-After",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy HTTP status",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy content type",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy short error",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document_other_interface_busy no local paths or internal errors",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document pair is exactly one 200 and one 429",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document completed envelope",
+          "passed": true
+        },
+        {
+          "name": "held_ocr_document completed markdown unchanged",
+          "passed": true
+        },
+        {
+          "name": "version_after_concurrency HTTP status",
+          "passed": true
+        },
+        {
+          "name": "version_after_concurrency content type",
+          "passed": true
+        },
+        {
+          "name": "version_after_concurrency no UTF-8 BOM",
+          "passed": true
+        },
+        {
+          "name": "version_after_concurrency nonempty UTF-8 text",
+          "passed": true
+        },
+        {
+          "name": "version_after_concurrency not a JSON envelope",
+          "passed": true
+        },
+        {
+          "name": "version_after_concurrency exact protocol version",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [],
+      "document_ready_logged": true
+    }
+  ],
+  "fixture_sha256": {
+    "png": "2ad0f23246861c0ab9e5462150aa4d8fa008b1ad975cd055f0bd46e418b663dc",
+    "jpeg": "a2c8047e9264e1142472e30423f87068a53de2feb2d1839f9dd6679cbe240d45",
+    "legacy": "236c30f5b9158082543a366ad067e01ed16df258ea28ee8d6f6754375ec3210b",
+    "pdf": "8fd78146d70a8d2fcbb404099fc235391929b995925ee0dc3c0a2044a712a8c7"
+  },
+  "build_output_drive": "C:",
+  "build_exit_code": 0,
+  "binary_sha256": "50877878d757d51e46db184ef586e8bfe749e83fef6954ddaa1f93b86d70cb83",
+  "temporary_directory_removed": true,
+  "finished_utc": "2026-12-08T01:08:13.686400+00:00"
+}

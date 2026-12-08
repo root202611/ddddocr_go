@@ -50,7 +50,7 @@ func TestNativeDocumentHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var expected string
+	var expected, expectedMarkdown string
 	for _, boxes := range []bool{true, false} {
 		var response *http.Response
 		if boxes {
@@ -90,6 +90,7 @@ func TestNativeDocumentHTTP(t *testing.T) {
 		}
 		if boxes {
 			expected = result.Data.Text
+			expectedMarkdown = result.Data.Markdown
 		} else if result.Data.Text != expected {
 			t.Fatal("file/base64 results differ")
 		}
@@ -97,6 +98,23 @@ func TestNativeDocumentHTTP(t *testing.T) {
 			if (line.Box != nil) != boxes || line.Score == nil || *line.Score <= 0 || *line.Score > 1 {
 				t.Fatalf("box/score mismatch: %+v", line)
 			}
+		}
+	}
+	for _, disposition := range []string{"", "attachment; filename*=UTF-8''%E4%B8%AD%E6%96%87.png"} {
+		req, err := http.NewRequest(http.MethodPut, server.URL+"/tika", bytes.NewReader(data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/octet-stream")
+		req.Header.Set("Content-Disposition", disposition)
+		response, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, err := io.ReadAll(response.Body)
+		_ = response.Body.Close()
+		if err != nil || response.StatusCode != 200 || response.Header.Get("Content-Type") != "text/markdown; charset=utf-8" || string(body) != expectedMarkdown {
+			t.Fatalf("native Tika mismatch: status=%d body=%q err=%v", response.StatusCode, body, err)
 		}
 	}
 	pdf, err := os.ReadFile(filepath.Join(root, "testdata/document/pdfs/scanned.pdf"))
@@ -118,7 +136,7 @@ func TestNativeDocumentHTTP(t *testing.T) {
 		}
 		_ = response.Body.Close()
 		wanted := 404
-		if path == "/health" {
+		if path == "/health" || path == "/version" {
 			wanted = 200
 		}
 		if response.StatusCode != wanted {

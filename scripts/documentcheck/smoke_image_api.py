@@ -190,7 +190,10 @@ def run_phase(executable, env, temp, phase, image_body, legacy_body, pdf_body, e
         for path in ("/version", "/tika"):
             response = request(base, path)
             phase["requests"][path] = response
-            check(phase, path + " is not advertised", response["http_status"] == 404)
+            if path == "/version":
+                check(phase, "OCR-003 version route is ready", response["http_status"] == 200 and response["body"] == "4.0.0-ocr-api")
+            else:
+                check(phase, "GET /tika remains unsupported (PUT only)", response["http_status"] == 404)
         barrier = threading.Barrier(3)
 
         def simultaneous_upload():
@@ -217,8 +220,8 @@ def run_phase(executable, env, temp, phase, image_body, legacy_body, pdf_body, e
 def main():
     report = {
         "schema_version": 1, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source_commit": "116e84f", "source_commit_provenance": "user-provided base; Git not invoked",
-        "source_scope": "working tree including OCR-002 Go image service, HTTP boundary, config and runtime wiring",
+        "source_commit": "37d0302", "source_commit_provenance": "reviewed OCR-002 base; Git not invoked",
+        "source_scope": "working tree including OCR-003 version route and shared OCR-002 image service",
         "scope": "local owned cmd/server processes, existing native ONNX models; dev Python driver only",
         "build_env": BUILD_ENV, "all_passed": False, "phases": [],
     }

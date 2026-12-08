@@ -1,6 +1,6 @@
 # OCR-004 支持原生文字 PDF 的完整解析链路
 
-状态：blocked。优先级：P1。标签：dependency-blocked。执行类型：AFK。日期：2026-12-07。
+状态：ready。优先级：P1。标签：ready-for-agent。执行类型：AFK。日期：2026-12-07。
 
 ## Parent
 
@@ -23,7 +23,7 @@
 
 ## Blocked by
 
-[OCR-003](OCR-003-tika-image-adapter.md)，并使用 OCR-001 固定的 PDF 后端。
+无；前置 [OCR-003](OCR-003-tika-image-adapter.md) 已完成图片协议链路。实施时使用 OCR-001 固定的 PDF 后端。
 
 ## 实施记录
 

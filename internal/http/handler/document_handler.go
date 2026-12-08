@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"log"
 	"mime"
 	"net"
 	"net/http"
@@ -25,23 +26,29 @@ type DocumentHandler struct{ svc *document.Service }
 func NewDocumentHandler(svc *document.Service) *DocumentHandler { return &DocumentHandler{svc: svc} }
 
 func (h *DocumentHandler) Document(c *gin.Context) {
+	h.handleDocument(c, readDocumentRequest, writeDocumentError, func(result document.Result) {
+		writeDocumentResponse(c, http.StatusOK, "Success", result, 10*time.Second)
+	})
+}
+
+func (h *DocumentHandler) handleDocument(c *gin.Context, read func(*http.Request, document.Limits) (document.Request, error), writeError func(*gin.Context, error), writeResult func(document.Result)) {
 	if c.Request.MultipartForm != nil {
 		defer c.Request.MultipartForm.RemoveAll()
 	}
 	if h.svc == nil {
-		writeDocumentError(c, document.Fail(document.Unavailable, "", nil))
+		writeError(c, document.Fail(document.Unavailable, "", nil))
 		return
 	}
 	// Admission starts the total budget, before even the first upload byte is read.
 	job, err := h.svc.Acquire(c.Request.Context())
 	if err != nil {
-		writeDocumentError(c, err)
+		writeError(c, err)
 		return
 	}
 	defer job.Close()
 	limits := h.svc.Limits()
 	if c.Request.ContentLength > limits.MaxRequestBytes {
-		writeDocumentError(c, document.Fail(document.TooLarge, "", nil))
+		writeError(c, document.Fail(document.TooLarge, "", nil))
 		return
 	}
 	ctx := job.Context()
@@ -76,10 +83,10 @@ func (h *DocumentHandler) Document(c *gin.Context) {
 	}
 	defer cleanupUpload()
 	if err := ctx.Err(); err != nil {
-		writeDocumentError(c, err)
+		writeError(c, err)
 		return
 	}
-	request, err := readDocumentRequest(c.Request, limits)
+	request, err := read(c.Request, limits)
 	if err != nil {
 		if ctx.Err() != nil {
 			err = ctx.Err()
@@ -92,13 +99,13 @@ func (h *DocumentHandler) Document(c *gin.Context) {
 				err = context.DeadlineExceeded
 			}
 		}
-		writeDocumentError(c, err)
+		writeError(c, err)
 		return
 	}
 	// Do not detach native work: the job retains its slot until Parse returns.
 	result, err := job.Parse(request)
 	if err != nil {
-		writeDocumentError(c, err)
+		writeError(c, err)
 		return
 	}
 	// Stop the upload callback before Close cancels its context; otherwise it
@@ -106,15 +113,25 @@ func (h *DocumentHandler) Document(c *gin.Context) {
 	cleanupUpload()
 	job.Close()
 	// Native admission does not cover response transfer to a slow reader.
-	writeDocumentResponse(c, http.StatusOK, "Success", result, 10*time.Second)
+	writeResult(result)
 }
 
 func writeDocumentResponse(c *gin.Context, code int, message string, data interface{}, budget time.Duration) {
+	payload, err := json.Marshal(model.APIResponse{Code: code, Message: message, Data: data})
+	if err != nil {
+		writeDocumentError(c, err)
+		return
+	}
+	writeDocumentData(c, code, "application/json; charset=utf-8", payload, budget)
+}
+
+func writeDocumentData(c *gin.Context, code int, contentType string, payload []byte, budget time.Duration) {
 	controller := http.NewResponseController(c.Writer)
 	if controller.SetWriteDeadline(time.Now().Add(budget)) == nil {
 		defer controller.SetWriteDeadline(time.Time{})
 	}
-	writeResp(c, code, message, data)
+	c.Header("Content-Length", strconv.Itoa(len(payload)))
+	c.Data(code, contentType, payload)
 	// Small bodies may remain in net/http's buffer. Flush while the deadline is
 	// still active rather than leaving an unbounded write after handler return.
 	_ = controller.Flush()
@@ -277,12 +294,44 @@ func decodeDocumentBase64(value string, limit int64) ([]byte, error) {
 }
 
 func writeDocumentError(c *gin.Context, err error) {
+	writeDocumentFailure(c, err, true)
+}
+
+func writeDocumentFailure(c *gin.Context, err error, jsonResponse bool) {
+	var causes []string
+	for cause := err; cause != nil; cause = errors.Unwrap(cause) {
+		if message := cause.Error(); message != "" {
+			causes = append(causes, message)
+		}
+	}
+	log.Printf("document request failed: kind=%s cause=%q", document.KindOf(err), strings.Join(causes, ": "))
 	// Send the rejection before draining, without net/http's implicit pre-write
 	// drain. Do not close an unread body yet: Windows can reset an uploading peer
 	// before a send-first/read-second client has received the HTTP response.
 	c.Header("Connection", "close")
 	controller := http.NewResponseController(c.Writer)
 	_ = controller.EnableFullDuplex()
+	status, message := documentErrorStatus(err)
+	if status == http.StatusTooManyRequests {
+		c.Header("Retry-After", "1")
+	}
+	if jsonResponse {
+		writeDocumentResponse(c, status, message, nil, time.Second)
+	} else {
+		writeDocumentData(c, status, "text/plain; charset=utf-8", []byte(message), time.Second)
+	}
+	if c.Request.Body != nil {
+		if controller.SetReadDeadline(time.Now().Add(time.Second)) == nil {
+			defer controller.SetReadDeadline(time.Time{})
+			_, _ = io.Copy(io.Discard, io.LimitReader(c.Request.Body, document.DefaultLimits().MaxRequestBytes))
+			// Close may itself try to drain after the byte cap is reached.
+			_ = controller.SetReadDeadline(time.Now())
+		}
+		_ = c.Request.Body.Close()
+	}
+}
+
+func documentErrorStatus(err error) (int, string) {
 	status, message := http.StatusInternalServerError, "Document OCR failed"
 	switch document.KindOf(err) {
 	case document.InvalidInput:
@@ -295,7 +344,6 @@ func writeDocumentError(c *gin.Context, err error) {
 		status, message = http.StatusUnprocessableEntity, "Document could not be processed"
 	case document.Busy:
 		status, message = http.StatusTooManyRequests, "Document OCR is busy"
-		c.Header("Retry-After", "1")
 	case document.Unavailable:
 		status, message = http.StatusServiceUnavailable, "Document OCR is unavailable"
 	case document.Timeout:
@@ -304,18 +352,5 @@ func writeDocumentError(c *gin.Context, err error) {
 		// 408 is an HTTP-level cancellation outcome, unlike nonstandard 499.
 		status, message = http.StatusRequestTimeout, "Document request canceled"
 	}
-	// A fixed length completes the response for the peer even while our bounded
-	// drain is still waiting for an unfinished upload. All fields are fixed scalars.
-	payload, _ := json.Marshal(model.APIResponse{Code: status, Message: message, Data: nil})
-	c.Header("Content-Length", strconv.Itoa(len(payload)))
-	writeDocumentResponse(c, status, message, nil, time.Second)
-	if c.Request.Body != nil {
-		if controller.SetReadDeadline(time.Now().Add(time.Second)) == nil {
-			defer controller.SetReadDeadline(time.Time{})
-			_, _ = io.Copy(io.Discard, io.LimitReader(c.Request.Body, document.DefaultLimits().MaxRequestBytes))
-			// Close may itself try to drain after the byte cap is reached.
-			_ = controller.SetReadDeadline(time.Now())
-		}
-		_ = c.Request.Body.Close()
-	}
+	return status, message
 }
