@@ -1,12 +1,28 @@
-﻿package config
+package config
 
-import "os"
+import (
+	"fmt"
+	"ocr_api/internal/document"
+	"os"
+	"strconv"
+	"time"
+)
+
+type DocumentConfig struct {
+	Enabled      bool
+	DetModelPath string
+	RecModelPath string
+	KeysPath     string
+	Limits       document.Limits
+	Error        error
+}
 
 type Config struct {
-	Addr      string
-	ModelPath string
+	Addr        string
+	ModelPath   string
 	CharsetPath string
-	ORTLib    string
+	ORTLib      string
+	Document    DocumentConfig
 }
 
 func Load() Config {
@@ -31,9 +47,51 @@ func Load() Config {
 	}
 
 	return Config{
-		Addr:      addr,
-		ModelPath: modelPath,
+		Addr:        addr,
+		ModelPath:   modelPath,
 		CharsetPath: charsetPath,
-		ORTLib:    ortLib,
+		ORTLib:      ortLib,
+		Document:    loadDocument(),
 	}
+}
+
+func loadDocument() DocumentConfig {
+	d := DocumentConfig{Limits: document.DefaultLimits(), DetModelPath: os.Getenv("OCR_DET_MODEL_PATH"), RecModelPath: os.Getenv("OCR_REC_MODEL_PATH"), KeysPath: os.Getenv("OCR_KEYS_PATH")}
+	if raw := os.Getenv("OCR_DOCUMENT_ENABLED"); raw != "" {
+		enabled, err := strconv.ParseBool(raw)
+		if err != nil {
+			d.Error = fmt.Errorf("invalid OCR_DOCUMENT_ENABLED")
+			return d
+		}
+		d.Enabled = enabled
+	}
+	if !d.Enabled {
+		return d
+	}
+	if d.DetModelPath == "" || d.RecModelPath == "" || d.KeysPath == "" {
+		d.Error = fmt.Errorf("document detector, recognizer and dictionary paths are required")
+		return d
+	}
+	readLimit := func(name string, fallback, maxValue int64) int64 {
+		raw := os.Getenv(name)
+		if raw == "" {
+			return fallback
+		}
+		value, err := strconv.ParseInt(raw, 10, 64)
+		if err != nil || value <= 0 || value > maxValue {
+			d.Error = fmt.Errorf("invalid %s (must be 1..%d)", name, maxValue)
+			return fallback
+		}
+		return value
+	}
+	d.Limits.MaxFileBytes = readLimit("OCR_MAX_FILE_BYTES", d.Limits.MaxFileBytes, 32<<20)
+	d.Limits.MaxRequestBytes = readLimit("OCR_MAX_REQUEST_BYTES", d.Limits.MaxRequestBytes, 48<<20)
+	d.Limits.MaxImagePixels = readLimit("OCR_MAX_IMAGE_PIXELS", d.Limits.MaxImagePixels, 25000000)
+	d.Limits.MaxPages = int(readLimit("OCR_MAX_PAGES", int64(d.Limits.MaxPages), 20))
+	d.Limits.Concurrency = int(readLimit("OCR_DOCUMENT_CONCURRENCY", int64(d.Limits.Concurrency), 4))
+	d.Limits.Timeout = time.Duration(readLimit("OCR_DOCUMENT_TIMEOUT_SECONDS", int64(d.Limits.Timeout/time.Second), 240)) * time.Second
+	if d.Limits.MaxRequestBytes < d.Limits.MaxFileBytes {
+		d.Error = fmt.Errorf("OCR_MAX_REQUEST_BYTES must cover OCR_MAX_FILE_BYTES")
+	}
+	return d
 }

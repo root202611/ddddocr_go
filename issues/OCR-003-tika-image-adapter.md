@@ -1,6 +1,6 @@
 # OCR-003 打通 DeepTutor Tika 图片 Markdown 链路
 
-状态：blocked。优先级：P1。标签：dependency-blocked。执行类型：AFK。日期：2026-12-07。
+状态：ready。优先级：P1。标签：ready-for-agent。执行类型：AFK。日期：2026-12-07。
 
 ## Parent
 
@@ -23,7 +23,7 @@
 
 ## Blocked by
 
-[OCR-002](OCR-002-image-document-api.md)。
+无；前置 [OCR-002](OCR-002-image-document-api.md) 已完成图片链路及本机验证。后续基于同一文档服务扩展，不复制模型推理流程。
 
 ## 实施记录
 

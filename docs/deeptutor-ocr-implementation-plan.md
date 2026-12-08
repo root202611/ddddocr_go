@@ -1,6 +1,6 @@
 # DeepTutor 多行 OCR 实施计划
 
-日期：2026-12-07。状态：OCR-001 已完成本机选型验证，后续任务待执行；本文件不代表文档业务接口已实现。
+日期：2026-12-07。状态：OCR-001 本机选型与 OCR-002 图片 JSON 链路已完成；OCR-003 可开工，后续任务仍待执行，不代表完整 PDF/Tika 能力已交付。
 
 **Goal:** 在保留旧接口的基础上，提供图片/PDF 单栏中英文解析与 DeepTutor Tika 接入。
 
@@ -18,7 +18,7 @@
 
 ## 2. 文件与责任规划
 
-以下是实施时新增/调整的路径规划。首次建档仅创建文档和工单；当前仅执行 OCR-001 的验证工具与样例，其余生产代码规划仍待实施。
+以下是实施时新增/调整的路径规划，并非所有规划文件都已交付。OCR-001 已完成验证工具与样例；OCR-002 将检测几何拆到 `internal/document/detection.go`、检测推理合入 `internal/onnx/document_recognizer.go`，布局组装放在 `internal/document/service.go`。PDF/Tika 等路径留待后续任务。
 
 | 路径 | 责任 |
 |---|---|
@@ -64,15 +64,17 @@
 
 ### Task 2 / OCR-002：图片上传到结构化多行结果
 
-- [ ] 先补旧 `/ocr` 响应契约测试，再调整运行时所有权，验证关闭全部会话后才销毁环境。
-- [ ] 编写图片入口与伪推理器测试，覆盖文件/Base64、双输入错误、请求大小、像素和无有效文字情况；验证新路由不影响旧接口。
-- [ ] 按报告实现配套检测、透视裁剪、识别和置信度；用原图坐标验证旋转、缩放、padding 还原。
-- [ ] 接通独立文档服务与 `/ocr/document`；本阶段图片可用，PDF 暂返回 415，并在工单中记录阶段性格式范围。
-- [ ] 加入默认单任务无排队、取消检查、240 秒预算和读取限制；文档禁用/初始化失败时新接口 503，旧服务继续运行。
+- [x] 先补旧 `/ocr` 响应契约测试，再调整运行时所有权，验证关闭全部会话后才销毁环境。
+- [x] 编写图片入口与伪推理器测试，覆盖文件/Base64、双输入错误、请求大小、像素和无有效文字情况；验证新路由不影响旧接口。
+- [x] 按报告实现配套检测、透视裁剪、识别和置信度；用原图坐标验证旋转、缩放、padding 还原。
+- [x] 接通独立文档服务与 `/ocr/document`；本阶段图片可用，PDF 暂返回 415，并在工单中记录阶段性格式范围。
+- [x] 加入默认单任务无排队、取消检查、240 秒预算和读取限制；文档禁用/初始化失败时新接口 503，旧服务继续运行。
 
-测试新增到 `internal/document/image_test.go`、`layout_test.go`、`service_test.go`，以及 `internal/http/handler/document_handler_test.go`、`ocr_handler_test.go`；真实推理使用 `document_integration` build tag。
+实际测试位于 `internal/document/image_test.go`、`detection_test.go`、`service_test.go`，以及 `internal/http/handler/document_handler_test.go`、`legacy_contract_test.go`、`internal/onnx/*_test.go`；真实推理和真实模型 HTTP 测试使用 `document_integration` build tag。
 
 验证：`go test ./internal/document ./internal/http/handler ./internal/config -v`，再运行 `go test -tags document_integration ./internal/... -v`，分别要求纯逻辑通过和真实图片 CER 达标。发布阶段不得跳过后者。
+
+执行证据：[图片接口说明](deeptutor-ocr-image-api.md)、[原生机器结果](deeptutor-ocr-image-api-validation.json)、[实际进程联调](deeptutor-ocr-image-api-smoke.json)。全量普通测试、vet、带真实模型的集成测试和 native race 均退出 0；11 图、965 字符、10 编辑，CER 1.0363%，行序通过。实际进程 smoke 连续三次通过。PDF、真实教材、目标干净 Win10、50 文档稳定性与 NAS 验收不计入本阶段完成项。
 
 ### Task 3 / OCR-003：DeepTutor 协议图片链路
 

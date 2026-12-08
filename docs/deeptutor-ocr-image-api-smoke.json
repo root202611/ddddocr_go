@@ -1,0 +1,959 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-07T10:42:31.607041+00:00",
+  "source_commit": "116e84f",
+  "source_commit_provenance": "user-provided base; Git not invoked",
+  "source_scope": "working tree including OCR-002 Go image service, HTTP boundary, config and runtime wiring",
+  "scope": "local owned cmd/server processes, existing native ONNX models; dev Python driver only",
+  "build_env": {
+    "GOTOOLCHAIN": "auto",
+    "GOSUMDB": "sum.golang.org",
+    "CGO_ENABLED": "1",
+    "GOFLAGS": "-buildvcs=false -ldflags=-linkmode=internal"
+  },
+  "all_passed": true,
+  "phases": [
+    {
+      "name": "disabled",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 516.0
+        },
+        "legacy_captcha": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Success",
+            "data": "MtJe"
+          },
+          "retry_after": null,
+          "duration_ms": 15.0
+        },
+        "document": {
+          "http_status": 503,
+          "body": {
+            "code": 503,
+            "message": "Document OCR is unavailable",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 0.0
+        }
+      },
+      "passed": true,
+      "pid": 34856,
+      "loopback_port": 3786,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy remains baseline string",
+          "passed": true
+        },
+        {
+          "name": "document HTTP status",
+          "passed": true
+        },
+        {
+          "name": "document envelope code",
+          "passed": true
+        },
+        {
+          "name": "document envelope message",
+          "passed": true
+        },
+        {
+          "name": "document error data null",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [],
+      "document_ready_logged": false
+    },
+    {
+      "name": "invalid_models",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 500.0
+        },
+        "legacy_captcha": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Success",
+            "data": "MtJe"
+          },
+          "retry_after": null,
+          "duration_ms": 31.0
+        },
+        "document": {
+          "http_status": 503,
+          "body": {
+            "code": 503,
+            "message": "Document OCR is unavailable",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 0.0
+        }
+      },
+      "passed": true,
+      "pid": 32320,
+      "loopback_port": 3790,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy remains baseline string",
+          "passed": true
+        },
+        {
+          "name": "document HTTP status",
+          "passed": true
+        },
+        {
+          "name": "document envelope code",
+          "passed": true
+        },
+        {
+          "name": "document envelope message",
+          "passed": true
+        },
+        {
+          "name": "document error data null",
+          "passed": true
+        },
+        {
+          "name": "startup log includes concrete model failure cause",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [
+        "2026/12/07 18:42:35 document OCR unavailable: open C:\\Users\\Qiu\\AppData\\Local\\Temp\\ocr-image-api-smoke-_90fotkg\\smoke-missing-det.onnx: The system cannot find the file specified."
+      ],
+      "document_ready_logged": false
+    },
+    {
+      "name": "enabled",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Service is healthy",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 15.0
+        },
+        "legacy_captcha": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Success",
+            "data": "MtJe"
+          },
+          "retry_after": null,
+          "duration_ms": 31.0
+        },
+        "document_file": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Success",
+            "data": {
+              "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+              "markdown": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+              "page_count": 1,
+              "elapsed_ms": 1823,
+              "pages": [
+                {
+                  "page": 1,
+                  "width": 1280,
+                  "height": 360,
+                  "method": "ocr",
+                  "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+                  "lines": [
+                    {
+                      "text": "观察日记 Field notes:今天的天空格外明亮。",
+                      "box": [
+                        [
+                          59,
+                          50
+                        ],
+                        [
+                          762,
+                          50
+                        ],
+                        [
+                          762,
+                          98
+                        ],
+                        [
+                          59,
+                          98
+                        ]
+                      ],
+                      "score": 0.96269
+                    },
+                    {
+                      "text": "We planted three seeds，然后给花盆浇了水。",
+                      "box": [
+                        [
+                          59,
+                          139
+                        ],
+                        [
+                          794,
+                          138
+                        ],
+                        [
+                          794,
+                          187
+                        ],
+                        [
+                          59,
+                          188
+                        ]
+                      ],
+                      "score": 0.98711
+                    },
+                    {
+                      "text": "下周再测量高度，并写下每一天的变化。",
+                      "box": [
+                        [
+                          60,
+                          229
+                        ],
+                        [
+                          690,
+                          230
+                        ],
+                        [
+                          690,
+                          279
+                        ],
+                        [
+                          59,
+                          277
+                        ]
+                      ],
+                      "score": 0.99974
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "retry_after": null,
+          "duration_ms": 1829.0
+        },
+        "document_base64": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Success",
+            "data": {
+              "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+              "markdown": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+              "page_count": 1,
+              "elapsed_ms": 1347,
+              "pages": [
+                {
+                  "page": 1,
+                  "width": 1280,
+                  "height": 360,
+                  "method": "ocr",
+                  "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+                  "lines": [
+                    {
+                      "text": "观察日记 Field notes:今天的天空格外明亮。",
+                      "score": 0.96269
+                    },
+                    {
+                      "text": "We planted three seeds，然后给花盆浇了水。",
+                      "score": 0.98711
+                    },
+                    {
+                      "text": "下周再测量高度，并写下每一天的变化。",
+                      "score": 0.99974
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "retry_after": null,
+          "duration_ms": 1344.0
+        },
+        "pdf": {
+          "http_status": 415,
+          "body": {
+            "code": 415,
+            "message": "Unsupported document format",
+            "data": null
+          },
+          "retry_after": null,
+          "duration_ms": 16.0
+        },
+        "/version": {
+          "http_status": 404,
+          "body": "404 page not found",
+          "retry_after": null,
+          "duration_ms": 0.0
+        },
+        "/tika": {
+          "http_status": 404,
+          "body": "404 page not found",
+          "retry_after": null,
+          "duration_ms": 15.0
+        },
+        "concurrent_uploads": [
+          {
+            "http_status": 200,
+            "body": {
+              "code": 200,
+              "message": "Success",
+              "data": {
+                "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+                "markdown": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+                "page_count": 1,
+                "elapsed_ms": 1379,
+                "pages": [
+                  {
+                    "page": 1,
+                    "width": 1280,
+                    "height": 360,
+                    "method": "ocr",
+                    "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+                    "lines": [
+                      {
+                        "text": "观察日记 Field notes:今天的天空格外明亮。",
+                        "box": [
+                          [
+                            59,
+                            50
+                          ],
+                          [
+                            762,
+                            50
+                          ],
+                          [
+                            762,
+                            98
+                          ],
+                          [
+                            59,
+                            98
+                          ]
+                        ],
+                        "score": 0.96269
+                      },
+                      {
+                        "text": "We planted three seeds，然后给花盆浇了水。",
+                        "box": [
+                          [
+                            59,
+                            139
+                          ],
+                          [
+                            794,
+                            138
+                          ],
+                          [
+                            794,
+                            187
+                          ],
+                          [
+                            59,
+                            188
+                          ]
+                        ],
+                        "score": 0.98711
+                      },
+                      {
+                        "text": "下周再测量高度，并写下每一天的变化。",
+                        "box": [
+                          [
+                            60,
+                            229
+                          ],
+                          [
+                            690,
+                            230
+                          ],
+                          [
+                            690,
+                            279
+                          ],
+                          [
+                            59,
+                            277
+                          ]
+                        ],
+                        "score": 0.99974
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "retry_after": null,
+            "duration_ms": 1391.0
+          },
+          {
+            "http_status": 429,
+            "body": {
+              "code": 429,
+              "message": "Document OCR is busy",
+              "data": null
+            },
+            "retry_after": "1",
+            "duration_ms": 0.0
+          }
+        ],
+        "concurrent_0": {
+          "http_status": 200,
+          "body": {
+            "code": 200,
+            "message": "Success",
+            "data": {
+              "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+              "markdown": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+              "page_count": 1,
+              "elapsed_ms": 1379,
+              "pages": [
+                {
+                  "page": 1,
+                  "width": 1280,
+                  "height": 360,
+                  "method": "ocr",
+                  "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+                  "lines": [
+                    {
+                      "text": "观察日记 Field notes:今天的天空格外明亮。",
+                      "box": [
+                        [
+                          59,
+                          50
+                        ],
+                        [
+                          762,
+                          50
+                        ],
+                        [
+                          762,
+                          98
+                        ],
+                        [
+                          59,
+                          98
+                        ]
+                      ],
+                      "score": 0.96269
+                    },
+                    {
+                      "text": "We planted three seeds，然后给花盆浇了水。",
+                      "box": [
+                        [
+                          59,
+                          139
+                        ],
+                        [
+                          794,
+                          138
+                        ],
+                        [
+                          794,
+                          187
+                        ],
+                        [
+                          59,
+                          188
+                        ]
+                      ],
+                      "score": 0.98711
+                    },
+                    {
+                      "text": "下周再测量高度，并写下每一天的变化。",
+                      "box": [
+                        [
+                          60,
+                          229
+                        ],
+                        [
+                          690,
+                          230
+                        ],
+                        [
+                          690,
+                          279
+                        ],
+                        [
+                          59,
+                          277
+                        ]
+                      ],
+                      "score": 0.99974
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "retry_after": null,
+          "duration_ms": 1391.0
+        },
+        "concurrent_1": {
+          "http_status": 429,
+          "body": {
+            "code": 429,
+            "message": "Document OCR is busy",
+            "data": null
+          },
+          "retry_after": "1",
+          "duration_ms": 0.0
+        }
+      },
+      "passed": true,
+      "pid": 35172,
+      "loopback_port": 3794,
+      "alive_at_readiness": true,
+      "checks": [
+        {
+          "name": "health HTTP status",
+          "passed": true
+        },
+        {
+          "name": "health envelope code",
+          "passed": true
+        },
+        {
+          "name": "health envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha HTTP status",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha envelope code",
+          "passed": true
+        },
+        {
+          "name": "legacy_captcha envelope message",
+          "passed": true
+        },
+        {
+          "name": "legacy remains baseline string",
+          "passed": true
+        },
+        {
+          "name": "document_file HTTP status",
+          "passed": true
+        },
+        {
+          "name": "document_file envelope code",
+          "passed": true
+        },
+        {
+          "name": "document_file envelope message",
+          "passed": true
+        },
+        {
+          "name": "document_file result object",
+          "passed": true
+        },
+        {
+          "name": "document_file single image page",
+          "passed": true
+        },
+        {
+          "name": "document_file three recognized lines",
+          "passed": true
+        },
+        {
+          "name": "document_file page metadata",
+          "passed": true
+        },
+        {
+          "name": "document_file line 0 real score",
+          "passed": true
+        },
+        {
+          "name": "document_file line 0 text",
+          "passed": true
+        },
+        {
+          "name": "document_file line 0 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_file line 1 real score",
+          "passed": true
+        },
+        {
+          "name": "document_file line 1 text",
+          "passed": true
+        },
+        {
+          "name": "document_file line 1 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_file line 2 real score",
+          "passed": true
+        },
+        {
+          "name": "document_file line 2 text",
+          "passed": true
+        },
+        {
+          "name": "document_file line 2 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "document_file preserves multiline text",
+          "passed": true
+        },
+        {
+          "name": "document_file markdown",
+          "passed": true
+        },
+        {
+          "name": "document_base64 HTTP status",
+          "passed": true
+        },
+        {
+          "name": "document_base64 envelope code",
+          "passed": true
+        },
+        {
+          "name": "document_base64 envelope message",
+          "passed": true
+        },
+        {
+          "name": "document_base64 result object",
+          "passed": true
+        },
+        {
+          "name": "document_base64 single image page",
+          "passed": true
+        },
+        {
+          "name": "document_base64 three recognized lines",
+          "passed": true
+        },
+        {
+          "name": "document_base64 page metadata",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 0 real score",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 0 text",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 0 box omitted",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 1 real score",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 1 text",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 1 box omitted",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 2 real score",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 2 text",
+          "passed": true
+        },
+        {
+          "name": "document_base64 line 2 box omitted",
+          "passed": true
+        },
+        {
+          "name": "document_base64 preserves multiline text",
+          "passed": true
+        },
+        {
+          "name": "document_base64 markdown",
+          "passed": true
+        },
+        {
+          "name": "file and Base64 same text",
+          "passed": true
+        },
+        {
+          "name": "file and Base64 same scores",
+          "passed": true
+        },
+        {
+          "name": "pdf HTTP status",
+          "passed": true
+        },
+        {
+          "name": "pdf envelope code",
+          "passed": true
+        },
+        {
+          "name": "pdf envelope message",
+          "passed": true
+        },
+        {
+          "name": "pdf error data null",
+          "passed": true
+        },
+        {
+          "name": "/version is not advertised",
+          "passed": true
+        },
+        {
+          "name": "/tika is not advertised",
+          "passed": true
+        },
+        {
+          "name": "default concurrency one returns 200 and 429",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 HTTP status",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 envelope code",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 envelope message",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 result object",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 single image page",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 three recognized lines",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 page metadata",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 0 real score",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 0 text",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 0 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 1 real score",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 1 text",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 1 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 2 real score",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 2 text",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 line 2 original image coordinates",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 preserves multiline text",
+          "passed": true
+        },
+        {
+          "name": "concurrent_0 markdown",
+          "passed": true
+        },
+        {
+          "name": "concurrent OCR same text",
+          "passed": true
+        },
+        {
+          "name": "concurrent_1 HTTP status",
+          "passed": true
+        },
+        {
+          "name": "concurrent_1 envelope code",
+          "passed": true
+        },
+        {
+          "name": "concurrent_1 envelope message",
+          "passed": true
+        },
+        {
+          "name": "concurrent_1 error data null",
+          "passed": true
+        },
+        {
+          "name": "busy Retry-After positive seconds",
+          "passed": true
+        },
+        {
+          "name": "owned process still alive after requests",
+          "passed": true
+        }
+      ],
+      "key_counts": {
+        "document_file": {
+          "result": 5,
+          "page": 6,
+          "lines": 3,
+          "line_keys": [
+            3,
+            3,
+            3
+          ],
+          "scores": 3,
+          "boxes": 3
+        },
+        "document_base64": {
+          "result": 5,
+          "page": 6,
+          "lines": 3,
+          "line_keys": [
+            2,
+            2,
+            2
+          ],
+          "scores": 3,
+          "boxes": 0
+        },
+        "concurrent_0": {
+          "result": 5,
+          "page": 6,
+          "lines": 3,
+          "line_keys": [
+            3,
+            3,
+            3
+          ],
+          "scores": 3,
+          "boxes": 3
+        }
+      },
+      "owned_process_stopped": true,
+      "process_exit_code": 1,
+      "startup_causes": [],
+      "document_ready_logged": true
+    }
+  ],
+  "fixture_sha256": "2ad0f23246861c0ab9e5462150aa4d8fa008b1ad975cd055f0bd46e418b663dc",
+  "model_paths": {
+    "det": "D:\\GoP\\ocr_api\\models\\document\\ch_PP-OCRv5_mobile_det.onnx",
+    "rec": "D:\\GoP\\ocr_api\\models\\document\\ch_PP-OCRv5_rec_mobile_infer.onnx",
+    "keys": "D:\\GoP\\ocr_api\\models\\document\\ppocrv5_dict.txt"
+  },
+  "build_output_drive": "C:",
+  "build_exit_code": 0,
+  "binary_sha256": "4d9b2b43bbe2e06ae68416ddd0556d3ea8b0ecd5f2df61b49b097931fb680083",
+  "temporary_directory_removed": true,
+  "finished_utc": "2026-12-07T10:42:41.339042+00:00"
+}

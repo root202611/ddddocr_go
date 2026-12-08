@@ -1,0 +1,1032 @@
+{
+  "cases": [
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1610,
+      "id": "clear_chinese",
+      "order_passed": true,
+      "reference": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+      "reference_chars": 56,
+      "result": {
+        "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "markdown": "## Page 1\n\n清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+        "page_count": 1,
+        "elapsed_ms": 1610,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。\n同学们把昨天读过的故事写在卡片上。\n分享时先听别人说完，再提出自己的问题。",
+            "lines": [
+              {
+                "text": "清晨的阳光照进教室，窗边的绿叶轻轻摇动。",
+                "box": [
+                  [
+                    58,
+                    51
+                  ],
+                  [
+                    761,
+                    51
+                  ],
+                  [
+                    761,
+                    97
+                  ],
+                  [
+                    58,
+                    97
+                  ]
+                ],
+                "score": 0.99951
+              },
+              {
+                "text": "同学们把昨天读过的故事写在卡片上。",
+                "box": [
+                  [
+                    59,
+                    141
+                  ],
+                  [
+                    652,
+                    140
+                  ],
+                  [
+                    652,
+                    187
+                  ],
+                  [
+                    60,
+                    188
+                  ]
+                ],
+                "score": 0.99891
+              },
+              {
+                "text": "分享时先听别人说完，再提出自己的问题。",
+                "box": [
+                  [
+                    60,
+                    232
+                  ],
+                  [
+                    721,
+                    232
+                  ],
+                  [
+                    721,
+                    277
+                  ],
+                  [
+                    60,
+                    277
+                  ]
+                ],
+                "score": 0.99828
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1503,
+      "id": "english_spaces",
+      "order_passed": true,
+      "reference": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+      "reference_chars": 145,
+      "result": {
+        "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+        "markdown": "## Page 1\n\nA quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+        "page_count": 1,
+        "elapsed_ms": 1503,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "A quiet library gives every reader room to think.\nKeep a short note about the book you read today.\nShare one useful idea with a friend after class.",
+            "lines": [
+              {
+                "text": "A quiet library gives every reader room to think.",
+                "box": [
+                  [
+                    56,
+                    47
+                  ],
+                  [
+                    899,
+                    45
+                  ],
+                  [
+                    900,
+                    102
+                  ],
+                  [
+                    56,
+                    104
+                  ]
+                ],
+                "score": 0.98273
+              },
+              {
+                "text": "Keep a short note about the book you read today.",
+                "box": [
+                  [
+                    56,
+                    134
+                  ],
+                  [
+                    934,
+                    136
+                  ],
+                  [
+                    934,
+                    192
+                  ],
+                  [
+                    56,
+                    191
+                  ]
+                ],
+                "score": 0.99198
+              },
+              {
+                "text": "Share one useful idea with a friend after class.",
+                "box": [
+                  [
+                    60,
+                    228
+                  ],
+                  [
+                    859,
+                    230
+                  ],
+                  [
+                    858,
+                    273
+                  ],
+                  [
+                    60,
+                    272
+                  ]
+                ],
+                "score": 0.97239
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0.0379746835443038,
+      "edits": 3,
+      "elapsed_ms": 1311,
+      "id": "mixed",
+      "order_passed": true,
+      "reference": "观察日记 Field notes: 今天的天空格外明亮。\nWe planted three seeds, 然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+      "reference_chars": 79,
+      "result": {
+        "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+        "markdown": "## Page 1\n\n观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+        "page_count": 1,
+        "elapsed_ms": 1311,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "观察日记 Field notes:今天的天空格外明亮。\nWe planted three seeds，然后给花盆浇了水。\n下周再测量高度，并写下每一天的变化。",
+            "lines": [
+              {
+                "text": "观察日记 Field notes:今天的天空格外明亮。",
+                "box": [
+                  [
+                    59,
+                    50
+                  ],
+                  [
+                    762,
+                    50
+                  ],
+                  [
+                    762,
+                    98
+                  ],
+                  [
+                    59,
+                    98
+                  ]
+                ],
+                "score": 0.96269
+              },
+              {
+                "text": "We planted three seeds，然后给花盆浇了水。",
+                "box": [
+                  [
+                    59,
+                    139
+                  ],
+                  [
+                    794,
+                    138
+                  ],
+                  [
+                    794,
+                    187
+                  ],
+                  [
+                    59,
+                    188
+                  ]
+                ],
+                "score": 0.98711
+              },
+              {
+                "text": "下周再测量高度，并写下每一天的变化。",
+                "box": [
+                  [
+                    60,
+                    229
+                  ],
+                  [
+                    690,
+                    230
+                  ],
+                  [
+                    690,
+                    279
+                  ],
+                  [
+                    59,
+                    277
+                  ]
+                ],
+                "score": 0.99974
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0.06666666666666667,
+      "edits": 6,
+      "elapsed_ms": 1215,
+      "id": "punctuation",
+      "order_passed": true,
+      "reference": "老师问：“这片叶子为什么会变黄？”\nRead \"Small Gardens\", then ask: What changed?\n记录：温度 21.5 C；湿度 60%；样本（甲、乙）。",
+      "reference_chars": 90,
+      "result": {
+        "text": "老师问：“这片叶子为什么会变黄？\nRead \"Small Gardens\", then ask: What changed?\n记录：温度21.5C；湿度 60%；样本(甲、乙)",
+        "markdown": "## Page 1\n\n老师问：“这片叶子为什么会变黄？\nRead \"Small Gardens\", then ask: What changed?\n记录：温度21.5C；湿度 60%；样本(甲、乙)",
+        "page_count": 1,
+        "elapsed_ms": 1214,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "老师问：“这片叶子为什么会变黄？\nRead \"Small Gardens\", then ask: What changed?\n记录：温度21.5C；湿度 60%；样本(甲、乙)",
+            "lines": [
+              {
+                "text": "老师问：“这片叶子为什么会变黄？",
+                "box": [
+                  [
+                    59,
+                    47
+                  ],
+                  [
+                    626,
+                    47
+                  ],
+                  [
+                    626,
+                    98
+                  ],
+                  [
+                    59,
+                    98
+                  ]
+                ],
+                "score": 0.97286
+              },
+              {
+                "text": "Read \"Small Gardens\", then ask: What changed?",
+                "box": [
+                  [
+                    58,
+                    137
+                  ],
+                  [
+                    902,
+                    138
+                  ],
+                  [
+                    902,
+                    189
+                  ],
+                  [
+                    58,
+                    188
+                  ]
+                ],
+                "score": 0.98723
+              },
+              {
+                "text": "记录：温度21.5C；湿度 60%；样本(甲、乙)",
+                "box": [
+                  [
+                    56,
+                    226
+                  ],
+                  [
+                    828,
+                    228
+                  ],
+                  [
+                    828,
+                    280
+                  ],
+                  [
+                    56,
+                    278
+                  ]
+                ],
+                "score": 0.95612
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1171,
+      "id": "grayscale",
+      "order_passed": true,
+      "reference": "雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+      "reference_chars": 82,
+      "result": {
+        "text": "雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+        "markdown": "## Page 1\n\n雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+        "page_count": 1,
+        "elapsed_ms": 1171,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "雨后的石板路映着天空，远处传来鸟鸣。\nA small stream runs beside the village school.\n我们画出水流的方向，并标注桥的位置。",
+            "lines": [
+              {
+                "text": "雨后的石板路映着天空，远处传来鸟鸣。",
+                "box": [
+                  [
+                    59,
+                    51
+                  ],
+                  [
+                    686,
+                    50
+                  ],
+                  [
+                    686,
+                    97
+                  ],
+                  [
+                    60,
+                    98
+                  ]
+                ],
+                "score": 0.99667
+              },
+              {
+                "text": "A small stream runs beside the village school.",
+                "box": [
+                  [
+                    58,
+                    137
+                  ],
+                  [
+                    857,
+                    139
+                  ],
+                  [
+                    857,
+                    186
+                  ],
+                  [
+                    58,
+                    184
+                  ]
+                ],
+                "score": 0.97884
+              },
+              {
+                "text": "我们画出水流的方向，并标注桥的位置。",
+                "box": [
+                  [
+                    60,
+                    233
+                  ],
+                  [
+                    685,
+                    233
+                  ],
+                  [
+                    685,
+                    276
+                  ],
+                  [
+                    60,
+                    276
+                  ]
+                ],
+                "score": 0.99884
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1173,
+      "id": "jpeg",
+      "order_passed": true,
+      "reference": "午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+      "reference_chars": 85,
+      "result": {
+        "text": "午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+        "markdown": "## Page 1\n\n午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+        "page_count": 1,
+        "elapsed_ms": 1173,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "午后的阅读角很安静，每个人都在认真翻书。\nThe story begins with a walk through the woods.\n读完这一页，请用自己的话描述主人公。",
+            "lines": [
+              {
+                "text": "午后的阅读角很安静，每个人都在认真翻书。",
+                "box": [
+                  [
+                    60,
+                    50
+                  ],
+                  [
+                    761,
+                    50
+                  ],
+                  [
+                    761,
+                    98
+                  ],
+                  [
+                    60,
+                    98
+                  ]
+                ],
+                "score": 0.99961
+              },
+              {
+                "text": "The story begins with a walk through the woods.",
+                "box": [
+                  [
+                    58,
+                    137
+                  ],
+                  [
+                    909,
+                    138
+                  ],
+                  [
+                    909,
+                    189
+                  ],
+                  [
+                    58,
+                    188
+                  ]
+                ],
+                "score": 0.9745
+              },
+              {
+                "text": "读完这一页，请用自己的话描述主人公。",
+                "box": [
+                  [
+                    57,
+                    228
+                  ],
+                  [
+                    691,
+                    231
+                  ],
+                  [
+                    691,
+                    281
+                  ],
+                  [
+                    57,
+                    278
+                  ]
+                ],
+                "score": 0.99788
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1159,
+      "id": "transparent",
+      "order_passed": true,
+      "reference": "地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+      "reference_chars": 90,
+      "result": {
+        "text": "地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+        "markdown": "## Page 1\n\n地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+        "page_count": 1,
+        "elapsed_ms": 1159,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "地图上的细线连接着村庄、河流和山谷。\nFollow the river east until you reach the old bridge.\n出发前检查路线，回来后整理沿途的见闻。",
+            "lines": [
+              {
+                "text": "地图上的细线连接着村庄、河流和山谷。",
+                "box": [
+                  [
+                    58,
+                    49
+                  ],
+                  [
+                    688,
+                    51
+                  ],
+                  [
+                    688,
+                    98
+                  ],
+                  [
+                    58,
+                    96
+                  ]
+                ],
+                "score": 0.99834
+              },
+              {
+                "text": "Follow the river east until you reach the old bridge.",
+                "box": [
+                  [
+                    58,
+                    132
+                  ],
+                  [
+                    951,
+                    140
+                  ],
+                  [
+                    951,
+                    191
+                  ],
+                  [
+                    57,
+                    184
+                  ]
+                ],
+                "score": 0.9881
+              },
+              {
+                "text": "出发前检查路线，回来后整理沿途的见闻。",
+                "box": [
+                  [
+                    61,
+                    232
+                  ],
+                  [
+                    727,
+                    232
+                  ],
+                  [
+                    727,
+                    278
+                  ],
+                  [
+                    61,
+                    278
+                  ]
+                ],
+                "score": 0.99982
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1350,
+      "id": "slight_skew",
+      "order_passed": true,
+      "reference": "今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+      "reference_chars": 86,
+      "result": {
+        "text": "今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+        "markdown": "## Page 1\n\n今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+        "page_count": 1,
+        "elapsed_ms": 1350,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1294,
+            "height": 410,
+            "method": "ocr",
+            "text": "今天的小实验用到了清水、食盐和两个杯子。\nStir slowly and watch the salt dissolve in water.\n比较前后的变化，不要急着写下结论。",
+            "lines": [
+              {
+                "text": "今天的小实验用到了清水、食盐和两个杯子。",
+                "box": [
+                  [
+                    62,
+                    95
+                  ],
+                  [
+                    766,
+                    69
+                  ],
+                  [
+                    767,
+                    118
+                  ],
+                  [
+                    64,
+                    144
+                  ]
+                ],
+                "score": 0.99983
+              },
+              {
+                "text": "Stir slowly and watch the salt dissolve in water.",
+                "box": [
+                  [
+                    65,
+                    184
+                  ],
+                  [
+                    884,
+                    153
+                  ],
+                  [
+                    885,
+                    203
+                  ],
+                  [
+                    66,
+                    233
+                  ]
+                ],
+                "score": 0.9819
+              },
+              {
+                "text": "比较前后的变化，不要急着写下结论。",
+                "box": [
+                  [
+                    68,
+                    276
+                  ],
+                  [
+                    664,
+                    254
+                  ],
+                  [
+                    666,
+                    304
+                  ],
+                  [
+                    69,
+                    325
+                  ]
+                ],
+                "score": 0.99976
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1196,
+      "id": "exif_orientation",
+      "order_passed": true,
+      "reference": "周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+      "reference_chars": 82,
+      "result": {
+        "text": "周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+        "markdown": "## Page 1\n\n周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+        "page_count": 1,
+        "elapsed_ms": 1196,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "周末的自然课从校园里的一棵老树开始。\nLook up and count the branches above the path.\n照片转正后，仍应从上到下阅读这三行。",
+            "lines": [
+              {
+                "text": "周末的自然课从校园里的一棵老树开始。",
+                "box": [
+                  [
+                    60,
+                    51
+                  ],
+                  [
+                    685,
+                    51
+                  ],
+                  [
+                    685,
+                    96
+                  ],
+                  [
+                    60,
+                    96
+                  ]
+                ],
+                "score": 0.99747
+              },
+              {
+                "text": "Look up and count the branches above the path.",
+                "box": [
+                  [
+                    59,
+                    137
+                  ],
+                  [
+                    905,
+                    139
+                  ],
+                  [
+                    905,
+                    187
+                  ],
+                  [
+                    59,
+                    186
+                  ]
+                ],
+                "score": 0.98039
+              },
+              {
+                "text": "照片转正后，仍应从上到下阅读这三行。",
+                "box": [
+                  [
+                    60,
+                    231
+                  ],
+                  [
+                    688,
+                    231
+                  ],
+                  [
+                    688,
+                    277
+                  ],
+                  [
+                    60,
+                    277
+                  ]
+                ],
+                "score": 0.99916
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0.011627906976744186,
+      "edits": 1,
+      "elapsed_ms": 1301,
+      "id": "simhei",
+      "order_passed": true,
+      "reference": "傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the list before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+      "reference_chars": 86,
+      "result": {
+        "text": "傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the Iist before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+        "markdown": "## Page 1\n\n傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the Iist before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+        "page_count": 1,
+        "elapsed_ms": 1301,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "傍晚的操场渐渐安静，值日生收好运动器材。\nOur team checks the Iist before leaving school.\n把借来的书放回原处，是一种良好的习惯。",
+            "lines": [
+              {
+                "text": "傍晚的操场渐渐安静，值日生收好运动器材。",
+                "box": [
+                  [
+                    61,
+                    51
+                  ],
+                  [
+                    807,
+                    51
+                  ],
+                  [
+                    807,
+                    97
+                  ],
+                  [
+                    61,
+                    97
+                  ]
+                ],
+                "score": 0.99854
+              },
+              {
+                "text": "Our team checks the Iist before leaving school.",
+                "box": [
+                  [
+                    60,
+                    140
+                  ],
+                  [
+                    952,
+                    140
+                  ],
+                  [
+                    952,
+                    181
+                  ],
+                  [
+                    60,
+                    181
+                  ]
+                ],
+                "score": 0.96272
+              },
+              {
+                "text": "把借来的书放回原处，是一种良好的习惯。",
+                "box": [
+                  [
+                    60,
+                    231
+                  ],
+                  [
+                    766,
+                    231
+                  ],
+                  [
+                    766,
+                    278
+                  ],
+                  [
+                    60,
+                    278
+                  ]
+                ],
+                "score": 0.99953
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cer": 0,
+      "edits": 0,
+      "elapsed_ms": 1196,
+      "id": "light_contrast",
+      "order_passed": true,
+      "reference": "冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+      "reference_chars": 84,
+      "result": {
+        "text": "冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+        "markdown": "## Page 1\n\n冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+        "page_count": 1,
+        "elapsed_ms": 1196,
+        "pages": [
+          {
+            "page": 1,
+            "width": 1280,
+            "height": 360,
+            "method": "ocr",
+            "text": "冬天的早晨，玻璃上凝着一层薄薄的水汽。\nWarm air meets the cold window and forms drops.\n用干净的布擦去水滴，看看窗外的景色。",
+            "lines": [
+              {
+                "text": "冬天的早晨，玻璃上凝着一层薄薄的水汽。",
+                "box": [
+                  [
+                    59,
+                    51
+                  ],
+                  [
+                    721,
+                    50
+                  ],
+                  [
+                    721,
+                    97
+                  ],
+                  [
+                    60,
+                    98
+                  ]
+                ],
+                "score": 0.99854
+              },
+              {
+                "text": "Warm air meets the cold window and forms drops.",
+                "box": [
+                  [
+                    56,
+                    131
+                  ],
+                  [
+                    948,
+                    139
+                  ],
+                  [
+                    948,
+                    191
+                  ],
+                  [
+                    55,
+                    184
+                  ]
+                ],
+                "score": 0.97713
+              },
+              {
+                "text": "用干净的布擦去水滴，看看窗外的景色。",
+                "box": [
+                  [
+                    60,
+                    233
+                  ],
+                  [
+                    688,
+                    231
+                  ],
+                  [
+                    688,
+                    276
+                  ],
+                  [
+                    60,
+                    278
+                  ]
+                ],
+                "score": 0.99694
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cer": 0.010362694300518135,
+  "created_utc": "2026-12-07T10:42:11Z",
+  "dll_sha256": "581b3c87f7944a3cdeeaa3dd048e3f4261aa4dc777a57ea154674ece1d04c575",
+  "edits": 10,
+  "go_version": "go1.25.0",
+  "image_cases": 11,
+  "legacy_after_document_close": "MtJe",
+  "max_page_cer": 0.06666666666666667,
+  "native_cancellation_passed": true,
+  "order_passed": true,
+  "parallel_session_reuse_passed": true,
+  "passed": true,
+  "platform": "windows/amd64",
+  "reference_chars": 965,
+  "runtime_version": "1.25.0",
+  "scope": "OCR-002 native Go image pipeline on fixed synthetic corpus; no PDF/NAS claim"
+}

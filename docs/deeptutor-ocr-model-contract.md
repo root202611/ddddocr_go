@@ -66,4 +66,6 @@ PDF 适配器本轮仅供资格测试：单次子进程限制 30 秒，渲染前
 
 已保存 [旧服务基线](deeptutor-ocr-legacy-baseline.json)，使用当前源码单独编译、启动独立回环端口，验证健康、验证码上传和缺参行为。文件与 multipart Base64 均返回 code=200、字符串 data。发现原服务对于 application/x-www-form-urlencoded Base64 当前会返回 400（FormFile 的 multipart 校验），该事实保留在基线中；本轮没有改变它，也不将其误写为可用能力。
 
-未完成项：生产 Go 检测/图像/CTC/PDF 业务实现、新 HTTP 接口、真实教材质量、另一台干净 Win10、50 文档稳定性与 NAS DeepTutor 知识库验收。这些按 OCR-002 至 OCR-008 继续执行，不影响本轮本机合成样例选型验收。
+以上为 OCR-001 完成时的选型快照。当时尚未完成生产 Go 检测/图像/CTC/PDF 业务实现、新 HTTP 接口、真实教材质量、另一台干净 Win10、50 文档稳定性与 NAS DeepTutor 知识库验收，不影响 OCR-001 本机合成样例选型验收。
+
+OCR-002 的 Go 图片链路、接口启用方式、与参考实现的边界差异及最新实测结果见 [图片文档接口](deeptutor-ocr-image-api.md)。PDF、Tika、可分发包和外部环境验收仍按后续工单执行；不要把本节历史快照当成当前功能状态。

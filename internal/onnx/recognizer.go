@@ -1,4 +1,4 @@
-﻿package onnx
+package onnx
 
 import (
 	"bytes"
@@ -10,11 +10,10 @@ import (
 	_ "image/png"
 	"math"
 	"os"
-	"path/filepath"
 	"sync"
 
-	"golang.org/x/image/draw"
 	ort "github.com/yalue/onnxruntime_go"
+	"golang.org/x/image/draw"
 )
 
 type Recognizer struct {
@@ -27,60 +26,57 @@ type Recognizer struct {
 	charset    []string
 	blankIndex int64
 
-	session *ort.DynamicAdvancedSession
+	session      *Session
+	ownedRuntime *Runtime
+	closed       bool
 }
 
 func NewRecognizer(modelPath, charsetPath, ortLib string) (*Recognizer, error) {
 	if _, err := os.Stat(modelPath); err != nil {
 		return nil, fmt.Errorf("model not found: %w", err)
 	}
-	if ortLib == "" {
-		if _, err := os.Stat("onnxruntime.dll"); err == nil {
-			absDLL, absErr := filepath.Abs("onnxruntime.dll")
-			if absErr == nil {
-				ortLib = absDLL
-			}
-		}
-	}
-	if ortLib != "" && !filepath.IsAbs(ortLib) {
-		if absPath, err := filepath.Abs(ortLib); err == nil {
-			ortLib = absPath
-		}
-	}
-	if ortLib != "" {
-		ort.SetSharedLibraryPath(ortLib)
-	}
-	if err := ort.InitializeEnvironment(); err != nil {
-		return nil, fmt.Errorf("init onnx runtime: %w (hint: set ORT_LIB_PATH to a 1.25.x onnxruntime.dll)", err)
-	}
-
-	inputs, outputs, err := ort.GetInputOutputInfo(modelPath)
+	runtime, err := NewRuntime(ortLib)
 	if err != nil {
-		_ = ort.DestroyEnvironment()
+		return nil, err
+	}
+	recognizer, err := NewRecognizerWithRuntime(runtime, modelPath, charsetPath)
+	if err != nil {
+		_ = runtime.Close()
+		return nil, err
+	}
+	recognizer.ownedRuntime = runtime
+	return recognizer, nil
+}
+
+func NewRecognizerWithRuntime(runtime *Runtime, modelPath, charsetPath string) (*Recognizer, error) {
+	if runtime == nil {
+		return nil, fmt.Errorf("recognizer requires an owned runtime")
+	}
+	if _, err := os.Stat(modelPath); err != nil {
+		return nil, fmt.Errorf("model not found: %w", err)
+	}
+	inputs, outputs, err := runtime.Info(modelPath)
+	if err != nil {
 		return nil, fmt.Errorf("inspect model io: %w", err)
 	}
 	if len(inputs) == 0 || len(outputs) == 0 {
-		_ = ort.DestroyEnvironment()
 		return nil, fmt.Errorf("invalid model io info")
 	}
 
-	sess, err := ort.NewDynamicAdvancedSession(modelPath, []string{inputs[0].Name}, []string{outputs[0].Name}, nil)
+	sess, err := runtime.NewSession(modelPath, []string{inputs[0].Name}, []string{outputs[0].Name}, nil)
 	if err != nil {
-		_ = ort.DestroyEnvironment()
 		return nil, fmt.Errorf("create session: %w", err)
 	}
 
 	inDims := normalizeDims(inputs[0].Dimensions)
 	if len(inDims) != 4 {
-		sess.Destroy()
-		_ = ort.DestroyEnvironment()
+		_ = sess.Close()
 		return nil, fmt.Errorf("unsupported input dims: %v", inDims)
 	}
 
 	charset, err := loadCharset(charsetPath)
 	if err != nil {
-		sess.Destroy()
-		_ = ort.DestroyEnvironment()
+		_ = sess.Close()
 		return nil, fmt.Errorf("load charset failed: %w", err)
 	}
 
@@ -95,9 +91,12 @@ func NewRecognizer(modelPath, charsetPath, ortLib string) (*Recognizer, error) {
 	}, nil
 }
 
-func (r *Recognizer) Recognize(_ context.Context, imageBytes []byte, probability bool, charsets string, pngFix bool) (string, []float32, error) {
+func (r *Recognizer) Recognize(ctx context.Context, imageBytes []byte, probability bool, charsets string, pngFix bool) (string, []float32, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if r.closed {
+		return "", nil, fmt.Errorf("recognizer is closed")
+	}
 
 	img, _, err := image.Decode(bytes.NewReader(imageBytes))
 	if err != nil {
@@ -118,7 +117,7 @@ func (r *Recognizer) Recognize(_ context.Context, imageBytes []byte, probability
 	}
 	defer outTensor.Destroy()
 
-	if err := r.session.Run([]ort.Value{inTensor}, []ort.Value{outTensor}); err != nil {
+	if err := r.session.RunContext(ctx, []ort.Value{inTensor}, []ort.Value{outTensor}); err != nil {
 		return "", nil, fmt.Errorf("run session: %w", err)
 	}
 
@@ -135,10 +134,21 @@ func (r *Recognizer) Recognize(_ context.Context, imageBytes []byte, probability
 }
 
 func (r *Recognizer) Close() error {
-	if r.session != nil {
-		_ = r.session.Destroy()
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.closed {
+		return nil
 	}
-	return ort.DestroyEnvironment()
+	if r.session != nil {
+		if err := r.session.Close(); err != nil {
+			return err
+		}
+	}
+	r.closed = true
+	if r.ownedRuntime != nil {
+		return r.ownedRuntime.Close()
+	}
+	return nil
 }
 
 func normalizeDims(s ort.Shape) []int64 {
@@ -172,9 +182,9 @@ func preprocess(src image.Image, h, c int, pngFix bool) ([]float32, int) {
 			if pngFix {
 				af := float32(av>>8) / 255.0
 				// Match legacy behavior intent: blend transparent pixels onto white background.
-				rf = rf*af + (1.0-af)
-				gf = gf*af + (1.0-af)
-				bf = bf*af + (1.0-af)
+				rf = rf*af + (1.0 - af)
+				gf = gf*af + (1.0 - af)
+				bf = bf*af + (1.0 - af)
 			}
 			idx := y*w + x
 			if c == 1 {
